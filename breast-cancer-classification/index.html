@@ -1,0 +1,900 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Breast Cancer Classification - Ozaner’s Notes</title>
+<meta name="description" content="A tutorial and explanation of my breast cancer neural network.">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+  <meta property="article:author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="Breast Cancer Classification">
+<meta property="og:url" content="https://ozaner.github.io/breast-cancer-classification/">
+
+
+  <meta property="og:description" content="A tutorial and explanation of my breast cancer neural network.">
+
+
+
+  <meta property="og:image" content="https://ozaner.github.io/assets/images/projects/breast-cancer/splash.jpg">
+  
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2018-01-15T00:00:00+00:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/breast-cancer-classification/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+  
+
+
+
+
+
+
+
+
+<div class="page__hero--overlay"
+  style=" background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('/assets/images/projects/breast-cancer/splash.jpg');"
+>
+  
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">
+        
+          Breast Cancer Classification
+
+        
+      </h1>
+      
+        <p class="page__lead">A tutorial and explanation of my breast cancer neural network.
+</p>
+      
+      
+
+
+
+      
+    </div>
+  
+  
+</div>
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person">
+
+  
+    <div class="author__avatar">
+      
+
+      
+        <img src="/assets/images/bio.gif" alt="Ozaner Hansha" itemprop="image">
+      
+    </div>
+  
+
+  <div class="author__content">
+    
+      <!-- <h3 class="author__name" itemprop="name">Ozaner Hansha</h3> -->
+      <p></p>
+      \(\displaystyle{\LARGE{\text {Oz}}\mkern-1mu{\tiny\underbrace{\LARGE {\text {∀n∈ℝ}}}_{\small {\text {For all real n...}}}}}\)
+    
+    
+      <p class="author__bio" itemprop="description">
+        My notes on math, computer science, philosophy, personal projects, and more.
+      </p>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">Follow</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+        <li>
+          <a href="https://github.com/ozaner" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+      
+
+      
+        <li>
+          <a href="https://medium.com/@ozanerhansha" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-medium" aria-hidden="true"></i> Medium
+          </a>
+        </li>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Breast Cancer Classification">
+    <meta itemprop="description" content="A tutorial and explanation of my breast cancer neural network.">
+    <meta itemprop="datePublished" content="2018-01-15T00:00:00+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc" aria-label="Table of contents">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Overview</h4></header>
+              <ul class="toc__menu"><li><a href="#background">Background</a></li><li><a href="#the-training-data">The Training Data</a></li><li><a href="#cleaning-the-data">Cleaning the Data</a></li><li><a href="#constructing-the-network">Constructing the Network</a></li><li><a href="#training-the-network">Training the Network</a></li><li><a href="#assessing-the-network">Assessing the Network</a></li><li><a href="#the-full-code">The Full Code</a></li></ul>
+            </nav>
+          </aside>
+        
+        <h2 id="background">Background</h2>
+<p>The goal of this project was to implement a <strong>neural network</strong> from scratch and to train it on a real world dataset pulled from the internet. In this post I’ll attempt to explain the code block by block, as well as a bit of the underlying math, and then finish off by measuring the accuracy of the model.</p>
+
+<p>The model was made with Google’s <a href="https://www.tensorflow.org/"><em>TensorFlow</em></a> library, and the <a href="https://github.com/ozaner/NeuralNetworks/blob/master/src/test/bcDiagnosis.py">entire program</a> is in my <a href="https://github.com/ozaner/NeuralNetworks">NeuralNetwork</a> repository on GitHub as well as at the end of this post.</p>
+
+<h2 id="the-training-data">The Training Data</h2>
+<p>All the training data comes from the <a href="http://archive.ics.uci.edu/ml/datasets/breast+cancer+wisconsin+%28diagnostic%29">Wisconsin Breast Cancer Data Set</a>, hosted by the University of California’s <a href="http://archive.ics.uci.edu/ml/index.php">Machine Learning Repository</a>.</p>
+
+<p>The training data consists of 569 subjects (i.e. breast cancer samples). Each sample is given by a label, benign or malignant, and 30 other values. These values are the mean, worst value, and standard error for each of 10 measurements of the sample:</p>
+
+<ul>
+  <li>Radius (mean of distances from center to points on the perimeter)</li>
+  <li>Texture (standard deviation of gray-scale values)</li>
+  <li>Perimeter</li>
+  <li>Area</li>
+  <li>Smoothness (local variation in radius lengths)</li>
+  <li>Compactness $(\frac{perimeter^2}{area} - 1)$</li>
+  <li>Concavity (severity of concave portions of the contour)</li>
+  <li>Concave points (number of concave portions of the contour)</li>
+  <li>Symmetry</li>
+  <li>Fractal dimension (measure of edge complexity)</li>
+</ul>
+
+<p>It is interesting to note that we don’t really need to know what these values mean and how exactly, if at all, they coorespond to the label of the sample. All we need to know is that they are correlated in some way. Given enough training examples, the neural network will learn how the various variables are related to whether the cell is malignant or benign. This self learning is the essence of machine learning.</p>
+
+<!-- *The meaning of these values is irrelevant to our purpose. All we need to know is that we can use these $10\times3=30$ values to predict whether the given breast cancer sample is malignant or benign.* -->
+
+<p>All the training examples are stored in a CSV (Comma Separated Value) file called <code class="language-plaintext highlighter-rouge">wdbc.data</code>, so our first job is to import the file into our program:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">os</span> <span class="c1">#Used for finding file path
+</span>
+<span class="c1">#Get dataset file path
+</span><span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="p">.</span><span class="n">path</span><span class="p">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">__file__</span><span class="p">)</span>
+<span class="n">file_name</span> <span class="o">=</span> <span class="n">os</span><span class="p">.</span><span class="n">path</span><span class="p">.</span><span class="n">join</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s">'wdbc.data'</span><span class="p">)</span>
+<span class="n">file_object</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="s">'r'</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h2 id="cleaning-the-data">Cleaning the Data</h2>
+<p>Now that it’s imported, we can start ‘cleaning’ the data. That is, turning this large string of numbers into a list of training examples labeled  <strong>benign</strong> or <strong>malignant</strong>.</p>
+
+<p>First off we have to split up the dataset, which is currently just one massive string, into a bunch of strings. One for each subject (patient):</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">#Split dataset into separate points (as strings)
+</span><span class="n">string_points</span> <span class="o">=</span> <span class="n">file_object</span><span class="p">.</span><span class="n">read</span><span class="p">().</span><span class="n">split</span><span class="p">(</span><span class="s">'</span><span class="se">\n</span><span class="s">'</span><span class="p">)</span>
+<span class="n">string_points</span><span class="p">.</span><span class="n">pop</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>If you take a look at the actual <a href="https://github.com/ozaner/NeuralNetworks/blob/master/src/test/wdbc.data"><code class="language-plaintext highlighter-rouge">wdbc.data</code></a> file, you’ll see that some of the subjects are clustered in groups of benign and malignant. If we trained the network with the subjects in this order, it would bias the network’s guesses. To avoid this, we’ll shuffle the subjects:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">random</span><span class="p">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">string_points</span><span class="p">)</span> <span class="c1">#Randomize (avoid bias)
+</span></code></pre></div></div>
+
+<p>Next we create a list of <strong>feature vectors</strong>, each with 30 entries. A feature vector is simply a list of all the data we have about a particular problem, or in this case a particular subject. Its purpose is to be transformed into the desired answer by the neural network. It’s the <strong>input</strong>.</p>
+
+<p>We will also create a list of $y$ labels (<code class="language-plaintext highlighter-rouge">[0,1]</code> for benign and <code class="language-plaintext highlighter-rouge">[1,0]</code> for malignant) that correspond with the list of feature vectors. This is the desired <strong>output</strong>.</p>
+
+<p>We’ll be using the <a href="http://www.numpy.org">numpy</a> library here, so let’s import it as well:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="n">np</span>
+
+<span class="n">num_input_features</span> <span class="o">=</span> <span class="mi">30</span> <span class="c1">#30 data points per subject
+</span>
+<span class="c1">#Initialize dataset class arrays
+</span><span class="n">point_array</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="n">num_input_features</span><span class="p">))</span>
+<span class="n">y_labels</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="c1">#Trim data points
+#Format as np.arrays
+#Add to class arrays (Benign or Malignant)
+</span><span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">string_points</span><span class="p">:</span>
+    <span class="n">point</span> <span class="o">=</span> <span class="n">point</span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="s">','</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s">'M'</span> <span class="ow">in</span> <span class="n">point</span><span class="p">:</span> <span class="c1">#if malignant
+</span>        <span class="n">y_labels</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">y_labels</span><span class="p">,</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span> <span class="c1">#if benign (can only be labeled 'B' or 'M')
+</span>        <span class="n">y_labels</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">y_labels</span><span class="p">,</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">point</span> <span class="o">=</span> <span class="n">point</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span> <span class="c1">#trim for only the 10 important features
+</span>    <span class="n">temp</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">array</span><span class="p">(</span><span class="n">point</span><span class="p">)</span> <span class="c1">#convert to numpy array
+</span>    <span class="n">temp</span> <span class="o">=</span> <span class="n">temp</span><span class="p">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span> <span class="c1">#cast as float array
+</span>    <span class="n">point_array</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">point_array</span><span class="p">,</span> <span class="p">[</span><span class="n">temp</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>All that’s left is to split up the subjects (the list of feature vectors) into training and testing sets. Testing using the same data the network was trained on encourages the network to memorize the data rather than generalize the dataset and make meaningful predictions.</p>
+
+<p>Of the 569 subjects, the first 400 will be used to train the network while the remaining 169 will be used to test the network’s accuracy:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">#Split training and testing data
+</span><span class="n">experience_matrix</span> <span class="o">=</span> <span class="n">point_array</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">400</span><span class="p">]</span>
+<span class="n">experience_matrix_y</span> <span class="o">=</span> <span class="n">y_labels</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">400</span><span class="p">]</span>
+<span class="n">test_matrix</span> <span class="o">=</span> <span class="n">point_array</span><span class="p">[</span><span class="mi">400</span><span class="p">:]</span>
+<span class="n">test_matrix_y</span> <span class="o">=</span> <span class="n">y_labels</span><span class="p">[</span><span class="mi">400</span><span class="p">:]</span>
+</code></pre></div></div>
+
+<h2 id="constructing-the-network">Constructing the Network</h2>
+<p>A single layer perceptron network seems to do well enough in fitting the test data, so we’ll build one here. The standard model for such a network is given by:</p>
+
+\[\hat{y}=\text{softmax}(Wx+b)\]
+
+<ul>
+  <li>$x$ is the input (a 30 dimensional vector of all the cancer cell’s statistical values).</li>
+  <li>$\hat{y}$ is the network’s approximation of $y$, the right answer. (a $2$D vector with the first/second value corresponding to its confidence that the cell is benign/malignant).</li>
+  <li>$W$ is a matrix of weights (the matrix is $30\times2$ so that it transforms $30$ dimensional vectors into $2$ dimensional ones).</li>
+  <li>$b$ is a vector of ‘bias’ values (a $2$D vector that allows the network more freedom when training, similar to the y-intercept in a linear equation).</li>
+  <li>The $\text{softmax}$ function is the network’s <a href="https://en.wikipedia.org/wiki/Activation_function">activation function</a>, which introduces a nonlinearity to the network. This is integral for any neural network to learn from the data it’s provided. The function also equalizes the network’s confidence predictions so that they add up to 100%. The mathematical description of softmax is:</li>
+</ul>
+
+<p><img src="/assets/images/projects/breast-cancer/softmax.png" alt="softmax graph" class="align-center" /></p>
+
+<p>Here’s what the model looks like in python with <a href="https://www.tensorflow.org/">TensorFlow</a>:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">tensorflow</span> <span class="k">as</span> <span class="n">tf</span>
+
+<span class="c1">#nx10 Matrix (Input)
+</span>  <span class="n">x</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">placeholder</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="bp">None</span><span class="p">,</span> <span class="n">num_input_features</span><span class="p">])</span>
+<span class="c1">#10x1 Matrix (Weights)
+</span>  <span class="n">W</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">num_input_features</span><span class="p">,</span><span class="mi">2</span><span class="p">]))</span>
+<span class="c1">#1x2 vector (Bias)
+</span>  <span class="n">b</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">2</span><span class="p">]))</span>
+<span class="c1">#A scalar (x*W + b)
+</span>  <span class="n">y_noSoftmax</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">W</span><span class="p">)</span> <span class="o">+</span> <span class="n">b</span>
+
+<span class="c1">#Apply softmax (scales y_noSoftmax to be between 0 &amp; 1)
+</span><span class="n">y_hat</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">nn</span><span class="p">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">y_noSoftmax</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s">'y_Hat'</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><em>Note that we’ve computed $Wx+b$ first before computing its $\text{softmax}$. Separating these steps will allow us to compute the error function more easily with the TensorFlow library later on.</em></p>
+
+<h2 id="training-the-network">Training the Network</h2>
+<p>Now that we’ve assembled the network, we need to train it using the training data, or <code class="language-plaintext highlighter-rouge">experience_matrix</code>, and the associated training labels we made earlier.</p>
+
+<p>TensorFlow works by creating what is called a computational graph from which it can calculate and find derivatives of every value in the network, thereby allowing it to optimize (i.e teach) the neural network via backpropagation <a href="http://colah.github.io/posts/2015-08-Backprop/">(Christopher Olah’s blog has a great post on this)</a>.</p>
+
+<p>And so, the network won’t start until we create a new graph (session) on which all the training calculations can run:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">#Session
+</span><span class="n">sess</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">InteractiveSession</span><span class="p">()</span> <span class="c1">#Create Session
+</span><span class="n">sess</span><span class="p">.</span><span class="n">run</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">global_variables_initializer</span><span class="p">())</span> <span class="c1">#Init Variables
+</span></code></pre></div></div>
+
+<p>Next we create the actual training model. First we create a placeholder for the labels of the training data, $y$.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">#nx2 Matrix (One-Hot Vector, Label Data)
+</span><span class="n">y</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">placeholder</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="bp">None</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span><span class="n">name</span><span class="o">=</span><span class="s">'y_Labeled'</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>Then we create a loss function. A loss function is basically a measure of how off the network is in its guesses. This means the smaller the output of this function, the more accurate our network becomes. So, naturally, if we minimize this function we will have effectively <em>trained</em> the network. This is deep learning in a nutshell. Here we use <strong><a href="https://en.wikipedia.org/wiki/Cross_entropy">Cross Entropy</a></strong>, as it works nicely with the softmax layer we have at the end.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">#Loss Function (cross entropy between y and y_hat)
+</span><span class="n">cross_entropy</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">reduce_mean</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">nn</span><span class="p">.</span><span class="n">softmax_cross_entropy_with_logits</span>
+  <span class="p">(</span><span class="n">logits</span> <span class="o">=</span> <span class="n">y_noSoftmax</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">y</span><span class="p">),</span><span class="n">name</span><span class="o">=</span><span class="s">'Loss_Function'</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>Finally we create the training step. This is where we choose what optimization method to use. In this case we’ll use the tried and true <strong><a href="https://en.wikipedia.org/wiki/Gradient_descent">Gradient Descent</a></strong>. I reccommend you look into it yourself, but the gist is that we take partial derivatives of the cost function with respect to every weight variable in the network then slightly adjust them in the direction that would minimize the cost.</p>
+
+<p>This algorithm approaches the local minimum rapidly at first but then slows down once it has gotten close. Here’s a visualization:</p>
+
+<p><img src="/assets/images/projects/breast-cancer/gradient_descent_3D_alpha.gif" alt="SGD" class="align-center" /></p>
+
+<p>And here it is in tensorflow:</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">#Performs Gradient Descent on loss function
+</span><span class="n">train_step</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">train</span><span class="p">.</span><span class="n">GradientDescentOptimizer</span><span class="p">(</span><span class="mf">0.5</span><span class="p">).</span><span class="n">minimize</span><span class="p">(</span>
+    <span class="n">cross_entropy</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s">'Train_Step'</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>Now that we have a training step (a single iteration of gradient descent) we can just run that operation, say, 1000 times for each of the 400 training examples.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">#Run train step repeatedly
+</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
+  <span class="c1">#Run training step on the entire batch
+</span>    <span class="n">train_step</span><span class="p">.</span><span class="n">run</span><span class="p">(</span><span class="n">feed_dict</span><span class="o">=</span><span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="n">experience_matrix</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">experience_matrix_y</span><span class="p">})</span>
+</code></pre></div></div>
+
+<p>Also note that in the code above, this is where we finally plug our training data (<code class="language-plaintext highlighter-rouge">experience_matrix</code>) and labels (<code class="language-plaintext highlighter-rouge">experience_matrix_y</code>) into the network. That means that everything we’ve done (in terms of constructing/training the model) can be generalized to many other machine learning problems.</p>
+
+<h2 id="assessing-the-network">Assessing the Network</h2>
+<p>To assess how accurate our network is, we simply have to plug in our testing data (<code class="language-plaintext highlighter-rouge">test_matrix</code>) and labels (<code class="language-plaintext highlighter-rouge">test_matrix_y</code>) into the network and pick the catagory, benign or malignant, that it is most confident in.</p>
+
+<p>First we’ll make a list of Booleans which represent whether the network got the right answer or not:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">#Returns whether model made correct prediction (List of booleans)
+</span><span class="n">correct_prediction</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">equal</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">y_hat</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span>
+    <span class="n">tf</span><span class="p">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s">'isCorrect'</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>Then we average all the results together to arrive at an percent accuracy:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">#Average of correct prediction (%Accuracy)
+</span><span class="n">accuracy</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">reduce_mean</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">cast</span>
+    <span class="p">(</span><span class="n">correct_prediction</span><span class="p">,</span><span class="n">tf</span><span class="p">.</span><span class="n">float32</span><span class="p">),</span><span class="n">name</span><span class="o">=</span><span class="s">'Accuracy'</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>Finally, we just plug in our testing data and labels and print the accuracy (with a bit of pretty formatting) to the console.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">#Print Accuracy
+</span><span class="k">print</span><span class="p">(</span><span class="s">"Accuracy:"</span><span class="p">,</span> <span class="s">'{0:.2%}'</span><span class="p">.</span><span class="nb">format</span><span class="p">(</span><span class="n">accuracy</span><span class="p">.</span><span class="nb">eval</span>
+  <span class="p">(</span><span class="n">feed_dict</span><span class="o">=</span><span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="n">test_matrix</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">test_matrix_y</span><span class="p">})))</span>
+</code></pre></div></div>
+
+<p>When we finally run the code our output should look something like this:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Accuracy: 90.53%</code></li>
+  <li><code class="language-plaintext highlighter-rouge">Accuracy: 91.12%</code></li>
+  <li><code class="language-plaintext highlighter-rouge">Accuracy: 88.17%</code></li>
+</ul>
+
+<p>Because we randomized our sample at the start, the accuracy of the network varies slightly each run.</p>
+
+<p>That said the slight increase/decrease in accuracy are just products of how the weights work out with the examples. As such any perceived improvement is probably coincidental and don’t reflect how accurate the network will be in the face of new samples. To get an accurate view of the network’s ability, running it multiple times and taking the average of its accuracy is probably your best bet.</p>
+
+<p>Doing this for our network yields about a <strong>90% accuracy</strong>. Not bad. For reference, a monkey (that is, a random process) would classify the cells correctly 50% of the time (there are only two categories). That’s a 40% increase over randomly guessing!</p>
+
+<h2 id="the-full-code">The Full Code</h2>
+<p>This is all the code put together and is how it appears on my <a href="https://github.com/ozaner/NeuralNetworks">NeuralNetwork</a> repository. All the imports have been moved to the top of the program:</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="s">'''
+Created on Jun 6, 2017
+@author: Ozaner Hansha
+'''</span>
+<span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="n">np</span>
+<span class="kn">import</span> <span class="nn">tensorflow</span> <span class="k">as</span> <span class="n">tf</span>
+<span class="kn">import</span> <span class="nn">random</span>
+
+<span class="c1">#Get dataset file path
+</span><span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="p">.</span><span class="n">path</span><span class="p">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">__file__</span><span class="p">)</span>
+<span class="n">file_name</span> <span class="o">=</span> <span class="n">os</span><span class="p">.</span><span class="n">path</span><span class="p">.</span><span class="n">join</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s">'wdbc.data'</span><span class="p">)</span>
+<span class="n">file_object</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="s">'r'</span><span class="p">)</span>
+
+<span class="c1">#Split dataset into separate points (as strings)
+</span><span class="n">string_points</span> <span class="o">=</span> <span class="n">file_object</span><span class="p">.</span><span class="n">read</span><span class="p">().</span><span class="n">split</span><span class="p">(</span><span class="s">'</span><span class="se">\n</span><span class="s">'</span><span class="p">)</span>
+<span class="n">string_points</span><span class="p">.</span><span class="n">pop</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">random</span><span class="p">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">string_points</span><span class="p">)</span> <span class="c1">#Randomize (avoid bias)
+</span>
+<span class="n">num_input_features</span> <span class="o">=</span> <span class="mi">30</span>
+
+<span class="c1">#Initialize dataset class arrays
+</span><span class="n">point_array</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="n">num_input_features</span><span class="p">))</span>
+<span class="n">y_labels</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="c1">#Trim data points
+#Format as np.arrays
+#Add to class arrays (Benign or Malignant)
+</span><span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">string_points</span><span class="p">:</span>
+    <span class="n">point</span> <span class="o">=</span> <span class="n">point</span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="s">','</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s">'M'</span> <span class="ow">in</span> <span class="n">point</span><span class="p">:</span> <span class="c1">#if malignant
+</span>        <span class="n">y_labels</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">y_labels</span><span class="p">,</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span> <span class="c1">#if benign (can only be labeled 'B' or 'M')
+</span>        <span class="n">y_labels</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">y_labels</span><span class="p">,</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">point</span> <span class="o">=</span> <span class="n">point</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span> <span class="c1">#trim for only the 10 important features
+</span>    <span class="n">temp</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">array</span><span class="p">(</span><span class="n">point</span><span class="p">)</span> <span class="c1">#convert to numpy array
+</span>    <span class="n">temp</span> <span class="o">=</span> <span class="n">temp</span><span class="p">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span> <span class="c1">#cast as float array
+</span>    <span class="n">point_array</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">point_array</span><span class="p">,</span> <span class="p">[</span><span class="n">temp</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="c1">#Split training and testing data
+</span><span class="n">experience_matrix</span> <span class="o">=</span> <span class="n">point_array</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">400</span><span class="p">]</span>
+<span class="n">experience_matrix_y</span> <span class="o">=</span> <span class="n">y_labels</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">400</span><span class="p">]</span>
+<span class="n">test_matrix</span> <span class="o">=</span> <span class="n">point_array</span><span class="p">[</span><span class="mi">400</span><span class="p">:]</span>
+<span class="n">test_matrix_y</span> <span class="o">=</span> <span class="n">y_labels</span><span class="p">[</span><span class="mi">400</span><span class="p">:]</span>
+
+<span class="c1"># End of data import/cleanup. Begin construction of neural network
+</span><span class="k">with</span> <span class="n">tf</span><span class="p">.</span><span class="n">name_scope</span><span class="p">(</span><span class="s">'Hidden_Layer'</span><span class="p">):</span>
+  <span class="c1">#nx10 Matrix (Input)
+</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">placeholder</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="bp">None</span><span class="p">,</span> <span class="n">num_input_features</span><span class="p">])</span>
+  <span class="c1">#10x1 Matrix (Weights)
+</span>    <span class="n">W</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">num_input_features</span><span class="p">,</span><span class="mi">2</span><span class="p">]))</span>
+  <span class="c1">#1x2 vector (Bias)
+</span>    <span class="n">b</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">2</span><span class="p">]))</span>
+  <span class="c1">#A scalar (x*W + b)
+</span>    <span class="n">y_noSoftmax</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">W</span><span class="p">)</span> <span class="o">+</span> <span class="n">b</span>
+
+<span class="c1">#Apply softmax (scales y_noSoftmax to be between 0 &amp; 1)
+</span><span class="n">y_hat</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">nn</span><span class="p">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">y_noSoftmax</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s">'y_Hat'</span><span class="p">)</span>
+
+<span class="c1">#Session
+</span><span class="n">sess</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">InteractiveSession</span><span class="p">()</span> <span class="c1">#Create Session
+</span><span class="n">sess</span><span class="p">.</span><span class="n">run</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">global_variables_initializer</span><span class="p">())</span> <span class="c1">#Init Variables
+</span>
+<span class="c1">#Training Model
+</span><span class="k">with</span> <span class="n">tf</span><span class="p">.</span><span class="n">name_scope</span><span class="p">(</span><span class="s">'Training'</span><span class="p">):</span>
+  <span class="c1">#nx2 Matrix (One-Hot Vector, Label Data)
+</span>    <span class="n">y</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">placeholder</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="bp">None</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span><span class="n">name</span><span class="o">=</span><span class="s">'y_Labeled'</span><span class="p">)</span>
+  <span class="c1">#Loss Function (cross entropy between y and y_hat)
+</span>    <span class="n">cross_entropy</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">reduce_mean</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">nn</span><span class="p">.</span><span class="n">softmax_cross_entropy_with_logits</span>
+    <span class="p">(</span><span class="n">logits</span> <span class="o">=</span> <span class="n">y_noSoftmax</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">y</span><span class="p">),</span><span class="n">name</span><span class="o">=</span><span class="s">'Loss_Function'</span><span class="p">)</span>
+  <span class="c1">#Performs Gradient Descent on loss function
+</span>    <span class="n">train_step</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">train</span><span class="p">.</span><span class="n">GradientDescentOptimizer</span><span class="p">(</span><span class="mf">0.5</span><span class="p">).</span><span class="n">minimize</span><span class="p">(</span>
+        <span class="n">cross_entropy</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s">'Train_Step'</span><span class="p">)</span>
+
+<span class="c1">#Run train step repeatedly
+</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
+  <span class="c1">#Run training step on that batch
+</span>    <span class="n">train_step</span><span class="p">.</span><span class="n">run</span><span class="p">(</span><span class="n">feed_dict</span><span class="o">=</span><span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="n">experience_matrix</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">experience_matrix_y</span><span class="p">})</span>
+
+<span class="c1">#Evaluation
+</span><span class="k">with</span> <span class="n">tf</span><span class="p">.</span><span class="n">name_scope</span><span class="p">(</span><span class="s">'Validation'</span><span class="p">):</span>
+  <span class="c1">#Returns whether model made correct prediction (List of booleans)
+</span>    <span class="n">correct_prediction</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">equal</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">y_hat</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span>
+        <span class="n">tf</span><span class="p">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s">'isCorrect'</span><span class="p">)</span>
+  <span class="c1">#Average of correct prediction (%Accuracy)
+</span>    <span class="n">accuracy</span> <span class="o">=</span> <span class="n">tf</span><span class="p">.</span><span class="n">reduce_mean</span><span class="p">(</span><span class="n">tf</span><span class="p">.</span><span class="n">cast</span>
+        <span class="p">(</span><span class="n">correct_prediction</span><span class="p">,</span><span class="n">tf</span><span class="p">.</span><span class="n">float32</span><span class="p">),</span><span class="n">name</span><span class="o">=</span><span class="s">'Accuracy'</span><span class="p">)</span>
+
+<span class="c1">#Print Accuracy
+</span><span class="k">print</span><span class="p">(</span><span class="s">"Accuracy:"</span><span class="p">,</span> <span class="s">'{0:.2%}'</span><span class="p">.</span><span class="nb">format</span><span class="p">(</span><span class="n">accuracy</span><span class="p">.</span><span class="nb">eval</span>
+  <span class="p">(</span><span class="n">feed_dict</span><span class="o">=</span><span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="n">test_matrix</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">test_matrix_y</span><span class="p">})))</span>
+</code></pre></div></div>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+    
+
+
+
+  
+
+  <p class="page__taxonomy">
+    <strong><i class="fas fa-fw fa-tags" aria-hidden="true"></i> Tags: </strong>
+    <span itemprop="keywords">
+    
+      <a href="/tags/#artificial-intelligence" class="page__taxonomy-item p-category" rel="tag">artificial-intelligence</a><span class="sep">, </span>
+    
+      <a href="/tags/#computer-science" class="page__taxonomy-item p-category" rel="tag">computer-science</a><span class="sep">, </span>
+    
+      <a href="/tags/#projects" class="page__taxonomy-item p-category" rel="tag">projects</a>
+    
+    </span>
+  </p>
+
+
+  
+
+  
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2018-01-15T00:00:00+00:00">January 15, 2018</time></p>
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+    
+
+<div class="page__related">
+  
+  <h2 class="page__related-title">You May Also Enjoy</h2>
+  <div class="grid__wrapper">
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/binomial-coefficient/" rel="permalink">Combinations &amp; Binomial Coefficients
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Notes on combinations, binomial coefficients, and their variants.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/inclusion-exclusion-principle/" rel="permalink">The Inclusion-Exclusion Principle
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Generalizing a key theorem of set theory and probability theory to measure theory.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/permutations/" rel="permalink">Permutations
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Notes on the definition, notation, and variants of the permutation.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/autonomous-equations/" rel="permalink">Autonomous Differential Equations
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">An overview of the class of differential equations that are invariant over time.
+</p>
+  </article>
+</div>
+
+    
+  </div>
+</div>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

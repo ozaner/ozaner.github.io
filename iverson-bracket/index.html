@@ -1,0 +1,703 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Iverson Bracket - Ozaner’s Notes</title>
+<meta name="description" content="A rigorous treatment of the Iverson bracket along with an overview of its properties and uses.">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+  <meta property="article:author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="Iverson Bracket">
+<meta property="og:url" content="https://ozaner.github.io/iverson-bracket/">
+
+
+  <meta property="og:description" content="A rigorous treatment of the Iverson bracket along with an overview of its properties and uses.">
+
+
+
+  <meta property="og:image" content="https://ozaner.github.io/assets/images/math/set-theory-splash.png">
+  
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2018-08-27T00:00:00+00:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/iverson-bracket/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+  
+
+
+
+
+
+
+
+
+<div class="page__hero--overlay"
+  style=" background-image: url('/assets/images/math/set-theory-splash.png');"
+>
+  
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">
+        
+          Iverson Bracket
+
+        
+      </h1>
+      
+        <p class="page__lead">A rigorous treatment of the Iverson bracket along with an overview of its properties and uses.
+</p>
+      
+      
+
+
+
+      
+    </div>
+  
+  
+</div>
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person">
+
+  
+    <div class="author__avatar">
+      
+
+      
+        <img src="/assets/images/bio.gif" alt="Ozaner Hansha" itemprop="image">
+      
+    </div>
+  
+
+  <div class="author__content">
+    
+      <!-- <h3 class="author__name" itemprop="name">Ozaner Hansha</h3> -->
+      <p></p>
+      \(\displaystyle{\LARGE{\text {Oz}}\mkern-1mu{\tiny\underbrace{\LARGE {\text {∀n∈ℝ}}}_{\small {\text {For all real n...}}}}}\)
+    
+    
+      <p class="author__bio" itemprop="description">
+        My notes on math, computer science, philosophy, personal projects, and more.
+      </p>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">Follow</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+        <li>
+          <a href="https://github.com/ozaner" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+      
+
+      
+        <li>
+          <a href="https://medium.com/@ozanerhansha" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-medium" aria-hidden="true"></i> Medium
+          </a>
+        </li>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Iverson Bracket">
+    <meta itemprop="description" content="A rigorous treatment of the Iverson bracket along with an overview of its properties and uses.">
+    <meta itemprop="datePublished" content="2018-08-27T00:00:00+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc" aria-label="Table of contents">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Overview</h4></header>
+              <ul class="toc__menu"><li><a href="#propositional-definition">Propositional Definition</a></li><li><a href="#predicate-definition">Predicate Definition</a></li><li><a href="#arithmetic-properties">Arithmetic Properties</a></li><li><a href="#examples">Examples</a></li></ul>
+            </nav>
+          </aside>
+        
+        <p>The Iverson bracket, denoted $[P]$, is a “function” that evaluates to $1$ if the given proposition $P$ is true and $0$ if it’s false. That is to say:</p>
+
+\[[P]={\begin{cases}1,&amp;{P}\\0,&amp;{\neg P}\end{cases}}\]
+
+<p>The bracket notation can also be used with predicates:</p>
+
+\[[P(x)]={\begin{cases}1,&amp;{P(x)}\\0,&amp;{\neg P(x)}\end{cases}}\]
+
+<p>Below I give two set-theoretic definitions of the Iverson bracket. One for the propositional case and one for the predicate case.</p>
+
+<h2 id="propositional-definition">Propositional Definition</h2>
+<p>The Iverson bracket is not a true function as there is no such set of all propositions to be its domain. We can instead think of the notation $[P]$ as being shorthand for the following set:</p>
+
+\[[P]\equiv\bigcup\{x\in \{0,1\}\mid(x=1\wedge P) \vee (x=0\wedge\neg P)\}\]
+
+<!-- *Where $2=\\{0,1\\}$ as per its construction in the [natural numbers](\natural-numbers).* -->
+
+<p class="notice--info">The set builder notation above will end up being $\{0\}$ or $\{1\}$, depending on whether $P$ is true, and the arbitrary union $\bigcup$ outside of the set ‘unwraps’ the resulting singleton, leaving us with just $0$ or $1$.</p>
+
+<p>This definition allows us to truly equate $[P]$ with the values $0$ and $1$ in the set-theoretic sense.</p>
+
+<h2 id="predicate-definition">Predicate Definition</h2>
+<p>For the predicate version of the Iverson bracket, we’d like $[P(x)]$ to be some function of $x$ and always return either $0$ or $1$. To this end, we must limit our $x$ to some domain $S$.</p>
+
+<p>Also, to aid in defining $[P(x)]$ we’ll call it $Q(x)$ for the time being and define $Q$ as:</p>
+
+\[\begin{gather*}
+Q\equiv(S\times\{0,1\}, G_Q)\\
+G_Q=\{(x,y)\in S\times\{0,1\}\mid(P(x)\wedge y=1)\vee(\neg P(x)\wedge y=0)\}
+\end{gather*}\]
+
+<p>Where $S$ is the domain, ${0,1}$ the codomain, and $G_Q$ the graph of the function $Q$.</p>
+
+<!-- While we could simply use the same definition above and replace all instances of $P$ with $P(x)$, it might instead be more useful to define $[P(x)]$ as a full blown set-theoretic function. -->
+
+<details class="bordered">
+<summary><strong>Proof of Function</strong></summary>
+Clearly $Q$ is a relation as $G_Q\subseteq S\times\{0,1\}$. But to show that $Q$ is a function, we must show that it is right-unique. This should be clear as for any $x\in S$, $P(x)\oplus\neg P(x)$ due to the law of the excluded middle, meaning there is only a single pair $(x,y)\in G_Q$.
+</details>
+<p></p>
+
+<p>And so $Q:S\to \{0,1\}$ is a function. We can now define $Q(x)\equiv [P(x)]$, to return to our original notation. Note that due to the <a href="/relations/#simultaneity-of-arity">simultaneity of arity</a>, this definition works just as well for $n$-ary predicates, netting $n$-ary functions.</p>
+
+<p class="notice--info">Also note that while we do limit ourselves to some domain $S$ rather than the whole universe, this is unavoidable if we are to identify the notation $[P(x)]$ with (not just a function) but any set, where $x$ is a free variable. At least in ZFC, that is.</p>
+
+<h2 id="arithmetic-properties">Arithmetic Properties</h2>
+<p>Below are some of the immediate properties of the Iverson bracket. We can think of these equalities as bridges between the first order logic notions of truth (true vs. false) and the arithmetic/computational notion of booleans ($0$ vs. $1$).</p>
+
+<ul>
+  <li>$[\neg P]=1-[P]$</li>
+  <li>$[P\wedge Q]=[P][Q]$</li>
+  <li>$[P\vee Q]=[P]+[Q]-[P][Q]$</li>
+  <li>$[P\oplus Q]=([P]-[Q])^2$</li>
+  <li>$[P\rightarrow Q]=1-[P]+[P][Q]$</li>
+  <li>$[P\equiv Q]=1-([P]-[Q])^2$</li>
+</ul>
+
+<!-- Note that these properties apply to predicates $P(x), Q(y)$ as well, as long as we hold the inputs $x,y$ constant.
+{: .notice--info} -->
+
+<!-- *The last three can be solved via substitution of the first three and normal propositional calculus.* -->
+
+<h2 id="examples">Examples</h2>
+<p>Iverson brackets are, in many cases, a more natural way to express certain conditional functions or properties.</p>
+
+<details open="">
+<summary><strong>Kronecker Delta</strong></summary>
+The Iverson bracket generalizes the Kronecker delta function $\delta_{ij}$ to any proposition $P$ rather than the specific proposition $i=j$. We can express the Kronecker delta function in terms of the Iverson bracket as so:
+
+$$\delta_{ij}=[i=j]$$
+</details>
+
+<details open="">
+<summary><strong>Trichotomy of $\mathbb{R}$</strong></summary>
+Iverson brackets afford a much simpler way to convey the property of trichotomy, or any list of mutually exclusive conditions:
+
+$$[a&lt;b]+[a=b]+[a&gt;b]=1$$
+</details>
+
+<details>
+<summary><strong>Sign Function</strong></summary>
+$$\operatorname{sgn}(x)=[x&gt;0]-[x&lt;0]\ \ \ \ \ \ (\text{For $x\not=0$})$$
+</details>
+
+<details>
+<summary><strong>Absolute Value</strong></summary>
+$$ {\begin{aligned}|x|&amp;=x\cdot \operatorname {sgn}(x)\\&amp;=x([x&gt;0]-[x&lt;0])\end{aligned}}$$
+</details>
+
+<details>
+<summary><strong>Heaviside Step Function</strong></summary>
+$$H(x)=[x&gt;0]$$
+</details>
+
+<details>
+<summary><strong>Min and Max</strong></summary>
+$$\min(x,y)=x[x\leq y]+y[x&gt;y]$$
+
+$$\max(x,y)=x[x&gt;y]+y[x\leq y]$$
+</details>
+
+<details>
+<summary><strong>Ceiling and Floor</strong></summary>
+$$\lceil x\rceil =\sum _{n\in\mathbb Z}n[n-1&lt;x\le n]$$
+
+$$\lfloor x\rfloor =\sum _{n\in\mathbb Z}n[n\le x&lt;n+1]$$
+</details>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+    
+
+
+
+  
+
+  <p class="page__taxonomy">
+    <strong><i class="fas fa-fw fa-tags" aria-hidden="true"></i> Tags: </strong>
+    <span itemprop="keywords">
+    
+      <a href="/tags/#logic" class="page__taxonomy-item p-category" rel="tag">logic</a><span class="sep">, </span>
+    
+      <a href="/tags/#math" class="page__taxonomy-item p-category" rel="tag">math</a><span class="sep">, </span>
+    
+      <a href="/tags/#set-theory" class="page__taxonomy-item p-category" rel="tag">set-theory</a>
+    
+    </span>
+  </p>
+
+
+  
+
+  
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2018-08-27T00:00:00+00:00">August 27, 2018</time></p>
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+    
+
+<div class="page__related">
+  
+  <h2 class="page__related-title">You May Also Enjoy</h2>
+  <div class="grid__wrapper">
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/binomial-coefficient/" rel="permalink">Combinations &amp; Binomial Coefficients
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Notes on combinations, binomial coefficients, and their variants.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/inclusion-exclusion-principle/" rel="permalink">The Inclusion-Exclusion Principle
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Generalizing a key theorem of set theory and probability theory to measure theory.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/permutations/" rel="permalink">Permutations
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Notes on the definition, notation, and variants of the permutation.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/autonomous-equations/" rel="permalink">Autonomous Differential Equations
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">An overview of the class of differential equations that are invariant over time.
+</p>
+  </article>
+</div>
+
+    
+  </div>
+</div>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

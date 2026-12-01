@@ -1,0 +1,1026 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>The Dottie Number - Ozaner’s Notes</title>
+<meta name="description" content="An overview of an interesting, but oft-overlooked, real constant: the Dottie Number.">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+  <meta property="article:author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="The Dottie Number">
+<meta property="og:url" content="https://ozaner.github.io/dottie-number/">
+
+
+  <meta property="og:description" content="An overview of an interesting, but oft-overlooked, real constant: the Dottie Number.">
+
+
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2018-04-16T00:00:00+00:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/dottie-number/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person">
+
+  
+    <div class="author__avatar">
+      
+
+      
+        <img src="/assets/images/bio.gif" alt="Ozaner Hansha" itemprop="image">
+      
+    </div>
+  
+
+  <div class="author__content">
+    
+      <!-- <h3 class="author__name" itemprop="name">Ozaner Hansha</h3> -->
+      <p></p>
+      \(\displaystyle{\LARGE{\text {Oz}}\mkern-1mu{\tiny\underbrace{\LARGE {\text {∀n∈ℝ}}}_{\small {\text {For all real n...}}}}}\)
+    
+    
+      <p class="author__bio" itemprop="description">
+        My notes on math, computer science, philosophy, personal projects, and more.
+      </p>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">Follow</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+        <li>
+          <a href="https://github.com/ozaner" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+      
+
+      
+        <li>
+          <a href="https://medium.com/@ozanerhansha" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-medium" aria-hidden="true"></i> Medium
+          </a>
+        </li>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="The Dottie Number">
+    <meta itemprop="description" content="An overview of an interesting, but oft-overlooked, real constant: the Dottie Number.">
+    <meta itemprop="datePublished" content="2018-04-16T00:00:00+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="https://ozaner.github.io/dottie-number/" itemprop="url">The Dottie Number
+</a>
+          </h1>
+          
+
+
+
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc" aria-label="Table of contents">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Overview</h4></header>
+              <ul class="toc__menu"><li><a href="#fixed-point">Fixed Point</a></li><li><a href="#universal-attractor">Universal Attractor</a><ul><li><a href="#julia-set">Julia Set</a></li></ul></li><li><a href="#transcendence">Transcendence</a></li><li><a href="#kaplans-series">Kaplan’s Series</a></li><li><a href="#calculating-the-dottie-number">Calculating the Dottie Number</a><ul><li><a href="#solve-kaplans-series">Solve Kaplan’s series</a></li><li><a href="#general-root-finding-algorithm">General Root Finding Algorithm</a></li><li><a href="#analytic-solution">Analytic Solution</a></li></ul></li></ul>
+            </nav>
+          </aside>
+        
+        <p>The Dottie number, which I will denote as $\textbf{d}$, is the only real solution to the equation: $\cos x = x$</p>
+
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Dottie_number.svg/800px-Dottie_number.svg.png" alt="graph" width="460px" class="align-center" /></p>
+
+<p>The above is what’s known as a transcendental equation. Equations like these <em>usually</em> have transcendental solutions and indeed, $\textbf{d}$ is transcendental. It’s decimal expansion<sup id="fnref:f1" role="doc-noteref"><a href="#fn:f1" class="footnote" rel="footnote">1</a></sup> is as follows:</p>
+
+\[\textbf{d}=0.7390851332151606...\]
+
+<h2 id="fixed-point">Fixed Point</h2>
+<p>$\textbf{d}$ is what’s called a fixed point of $\cos x$, because the cosine function maps $\textbf{d}$ to itself. As a result, repeatedly taking the cosine of $\textbf{d}$ returns the same result:</p>
+
+<!-- $$\cos \textbf{d} = \textbf{d} \implies (\forall n\in\mathbb{N})\  \underbrace{\cos\circ\cos\circ\cdots\circ\cos}_{n}\ \textbf{d}=\textbf{d}$$ -->
+
+\[\cos \textbf{d} = \textbf{d} \implies \forall n\in\mathbb{N}\  \left(\underbrace{\cos\circ\cos\circ\cdots\circ\cos}_{n}\ \textbf{d}=\textbf{d}\right)\]
+
+<p>While $\textbf{d}$ is the $\cos$ function’s only <em>real</em> fixed point, there exists infinitely many solutions to $\cos z=z$ for the complex numbers. Those solutions, however, are not attractors.</p>
+
+<h2 id="universal-attractor">Universal Attractor</h2>
+<p>What’s interesting about $\textbf{d}$ is that it’s not just the unique real fixed point of $\cos$ but that it’s also a <strong>universal attractor</strong> over the reals. That is to say, if you take the cosine of any real number and repeatedly take the cosine of the result, the result always converges to $\textbf{d}$:</p>
+
+\[\forall x_0\in\mathbb{R} \left(\lim_{n\to\infty} \underbrace{\cos\circ\cos\circ\cdots\circ\cos}_{n}\ x_0=\textbf{d}\right)\]
+
+<p>Alternatively, put in terms of a sequence $x_n$:</p>
+
+\[\begin{align*}
+x_0&amp;\in\mathbb R\\
+x_{n+1}&amp;=\cos x_n
+\end{align*}\]
+
+<p>we have the following equivalent result:</p>
+
+\[\lim_{n\to\infty}x_n=\textbf{d}\]
+
+<h3 id="julia-set">Julia Set</h3>
+<p>In fact, the above is true not just for $\mathbb R$ but a larger subset of $\mathbb C$ as well. We call this the <strong>fillied-in Julia set</strong><sup id="fnref:f2" role="doc-noteref"><a href="#fn:f2" class="footnote" rel="footnote">2</a></sup> of $\cos$. This is the set $J_{\cos}$ of all complex numbers that converge under the aforementioned iteration, i.e.:</p>
+
+\[J_{\cos}=\{z_0\in\mathbb C: \left|\lim_{n\to\infty}z_n\right|&lt;\infty\}\]
+
+<p>As it turns out, the only number that can be converged to under this iteration is $\mathbf d$. Thus the set $J_{\cos}$ is the Dottie number’s <strong>basin of attraction</strong>, i.e. the set of all points that converge to a particular attractor.</p>
+
+<p>We can visualize $J_{\cos}$ by coloring its members black on the complex plane, producing the fractal below<sup id="fnref:f3" role="doc-noteref"><a href="#fn:f3" class="footnote" rel="footnote">3</a></sup>:</p>
+
+<figure class=""><img src="/assets/images/math/juliacos.png" alt="Julia cos" /><figcaption>
+      The black area represents the fillied-in Julia set.
+
+    </figcaption></figure>
+
+<h2 id="transcendence">Transcendence</h2>
+<p>Yet another interesting fact about $\textbf{d}$ is that it is a <strong>transcendental</strong> number, which is to say it is not the root of a polynomial with integer coefficients. This is quite the find as there only a handful of interesting constants proven to be transcendental. Below we present a proof of $\textbf{d}$’s transcendence:</p>
+
+<details class="bordered">
+<summary><strong>Proof</strong></summary>
+
+<b>Lemma 1: LWT</b><p>
+To prove $\textbf{d}$'s transcendence, we'll need to make use of the <b><a href="https://en.wikipedia.org/wiki/Lindemann%E2%80%93Weierstrass_theorem">Lindemann–Weierstrass theorem</a></b> (LWT) which states:
+
+$$\forall x\in \mathbb{A}\left(x\not= 0\implies e^x\notin\mathbb{A} \right)$$
+
+Or in English: $e$ to the power of any non-zero algebraic number is not algebraic (i.e. transcendental).
+</p>
+
+<b>Lemma 2</b><p>
+We will also wish to separately establish the following identity:
+
+$$\begin{align*}
+\sin^2 \textbf{d}+\cos^2 \textbf{d} &amp;= 1&amp;\text{(Pythagorean theorem)}\\
+\sin^2 \textbf{d}+ \textbf{d}^2 &amp;= 1&amp;\text{($\textbf{d}$ is a fixed point)}\\
+\sin \textbf{d} &amp;= \sqrt{1-\textbf{d}^2}&amp;
+\end{align*}$$
+</p>
+
+<b>The Proof</b><p>
+Now we can prove $\textbf{d}$'s transcendence using the LWT and Lemma 2:
+
+$$\begin{align*}
+e^{i\textbf{d}}&amp;=\cos \textbf{d} + i \sin \textbf{d}&amp;\text{(Euler's formula)}\\
+&amp;=\textbf{d}+i\sin \textbf{d} &amp;\text{(\(\textbf{d}\) is a fixed point)}\\
+&amp;=\textbf{d}+i\sqrt{1-\textbf{d}^2} &amp;\text{(Lemma 2)}
+\end{align*}
+$$
+
+$$\boxed{e^{i\textbf{d}}=\textbf{d}+i\sqrt{1-\textbf{d}^2}}$$
+
+Let us assume that $\textbf{d}$ is algebraic. If this is the case then:
+
+$$\left(\textbf{d}+i\sqrt{1-\textbf{d}^2}\right)\in \mathbb{A}$$
+
+This is because it consists solely of algebraic numbers $\left(\textbf{d},i,1\right)$ and basic algebraic operations $\left(+,-,\times,x^2,\sqrt{x}\right)$ and thus must be root of a polynomial with rational coefficients (i.e. algebraic).<p></p>
+
+However, also assuming $\textbf{d}$ is algebraic, LWT tells us:
+
+$$e^{i\textbf{d}}\notin \mathbb{A}$$
+
+Since the right side of the boxed equation is algebraic yet LWT guarantees that the left side is transcendental (because $i\textbf{d}$ is algebraic), we are left with a contradiction. Meaning our initial assumption, that $\textbf{d}$ is algebraic, was false. We then have the following proof by contradiction:
+
+$$\begin{align}
+&amp;\textbf{d}\in\mathbb{A}\implies \left(\textbf{d}+i\sqrt{1-\textbf{d}^2}\right) \in \mathbb{A} &amp;\text{(def. of algebraic number)}\\
+&amp;\textbf{d}\in\mathbb{A}\implies e^{i\textbf{d}}\notin \mathbb{A} &amp;\text{(LWT)}\\
+&amp;e^{i\textbf{d}}=\textbf{d}+i\sqrt{1-\textbf{d}^2} &amp;\text{(Euler's formula)}\\
+\therefore\ &amp;\hline{\textbf{d}\notin \mathbb{A}} &amp;\blacksquare\\
+\end{align}$$
+</p></details>
+
+<h2 id="kaplans-series">Kaplan’s Series</h2>
+<p>Kaplan<sup id="fnref:f4" role="doc-noteref"><a href="#fn:f4" class="footnote" rel="footnote">4</a></sup> proved that $\textbf{d}$ is equivalent to the following series:</p>
+
+\[\textbf{d} = \sum_{n=0}^{\infty}\ g^{\left(n\right)}\left(\frac{\pi}{2}\right)\frac{\left(-\pi\right)^n}{2^nn!}\]
+
+<p>Where $g^{\left(n\right)}$ is the $n$th derivative of $f^{-1}$:</p>
+
+\[g^{\left(n\right)}\left(x\right)=\frac{d^n}{dx^n}f^{-1}\left(x\right)\]
+
+<p>and $f^{-1}$ is the inverse of the function $f$ which is defined as:</p>
+
+\[f\left(x\right)=x-\cos x\]
+
+<p class="notice--info">We define it in this roundabout way because there is no explicit definition of $f^{-1}\left(x\right)$, making the construction of Kaplan’s series all the more interesting.</p>
+
+<p>Included below is a step by step derivation/proof of Kaplan’s series, along with how to calculate new terms manually:</p>
+<details class="bordered">
+<summary><strong>Derivation and Proof</strong></summary>
+<p></p>
+<b>Taylor Series of $f^{-1}$</b>
+<p>
+  To start off with, consider a function $f$ that is defined as such:
+
+  $$f\left(x\right)=x-\cos x$$
+
+  Kaplan was able to construct his series by noticing a few interesting properties of this function and it's inverse $f^{-1}$ (which has no explicit definition). The first of which was it's zero:
+
+  $$\begin{align}
+  f\left(\textbf{d}\right)&amp;=\textbf{d}-\cos \textbf{d}\\
+  &amp;= \textbf{d}-\textbf{d}\\
+  &amp;= 0
+  \end{align}$$
+
+  This implies the following about $f^{-1}$ it's inverse:
+
+  $$f^{-1}\left(0\right) = \textbf{d}$$
+
+  And before we move on let's rename $f^{-1}$ to $g$ to make things less cluttered:
+
+  $$f^{-1}\left(x\right) = g\left(x\right)$$
+
+  We now have an expression for $\textbf{d}$. It is simply the value of $g\left(0\right)$. We currently do not have an explicit definition of $g\left(x\right)$ but we can create one via a Taylor series:
+
+  $$g\left(x\right)=\sum_{n=0}^{\infty}g^{\left(n\right)}\left(c\right)\frac{\left(x-c\right)^n}{n!}$$
+
+  Where $g^{\left(n\right)}\left(x\right)$ is the $n$th derivative of $g\left(x\right)$ and $c$ is the point we are constructing the Taylor series about. Since we are letting $n\to\infty$ the choice of constant won't affect the outcome.
+</p>
+
+<!-- Fixed Point -->
+<b>Fixed point of $f$ and $g$</b>
+<p>
+  So now let us choose a value of $c$ that will be easy to compute. Notice that:
+
+  $$\begin{align}
+  f\left(\frac{\pi}{2}\right)&amp;=\frac{\pi}{2}-\cos \frac{\pi}{2}\\
+  &amp;= \frac{\pi}{2}-0\\
+  &amp;= \frac{\pi}{2}
+  \end{align}$$
+
+  This means that $\frac{\pi}{2}$ is a fixed point of $f$ and that the following is also true of its inverse $g$:
+
+  $$g\left(\frac{\pi}{2}\right)=\frac{\pi}{2}$$
+</p>
+
+<!-- nth Derivative of f -->
+<b>$n$th derivative of $f$</b>
+<p>
+  Also notice that finding the $n$th derivative of $f$ at $\frac{\pi}{2}$ is simple:
+
+  $$\begin{align}
+  f\left(x\right)&amp;=x-\cos x\\
+  f'\left(x\right)&amp;=1+\sin x\\
+  f''\left(x\right)&amp;=\cos x\\
+  &amp;\vdots\\
+  \left(\forall n&gt;1\right)\ f^{(n)}\left(x\right)&amp;=\frac{d^{n-2}}{dx^{n-2}}\cos x
+  \end{align}$$
+
+  Because the derivatives of $\cos x$ are cyclical, we only need to evaluate the next 3 derivatives after $f''\left(\frac{\pi}{2}\right)$. Doing this we can see the pattern:
+
+  $$f^{(n)}\left(\frac{\pi}{2}\right)=\{\frac{\pi}{2}, 2,0,-1,0,1,0,-1,\cdots\}$$
+
+  <!-- <table style="width:100%">
+  <tr>
+    <th>$n$</th>
+    <th>$f^{(n)}\left(\frac{\pi}{2}\right)$</th>
+  </tr>
+  <tr>
+    <td>$0$</td>
+    <td>$\frac{\pi}{2}$</td>
+  </tr>
+  <tr>
+    <td>$1$</td>
+    <td>$2$</td>
+  </tr>
+  <tr>
+    <td>$2$</td>
+    <td>$0$</td>
+  </tr>
+  <tr>
+    <td>$3$</td>
+    <td>$-1$</td>
+  </tr>
+  <tr>
+    <td>$4$</td>
+    <td>$0$</td>
+  </tr>
+  <tr>
+    <td>$3$</td>
+    <td>$1$</td>
+  </tr>
+  <tr>
+    <td>$4$</td>
+    <td>$0$</td>
+  </tr>
+  <tr>
+    <td>$5$</td>
+    <td>$-1$</td>
+  </tr>
+  <tr>
+    <td>$\vdots$</td>
+    <td></td>
+  </tr>
+</table> -->
+</p>
+
+<!-- nth Derivative of g -->
+<b>$n$th derivative of $g$</b>
+<p>
+  Now knowing the $n$th derivative of $f$ at $\frac{\pi}{2}$, we can calculate the $n$th derivative of $g$ at $\frac{\pi}{2}$:
+
+  $$\begin{align}
+  f\left(g\left(x\right)\right)&amp;=x &amp;\text{(inverse func.)}\\
+  f'\left(g\left(x\right)\right)g'\left(x\right)&amp;=1 &amp;\text{(chain rule)}\\
+  g'\left(x\right)&amp;=\frac{1}{f'\left(g\left(x\right)\right)}
+  \end{align}$$
+
+  We can use the chain and product rules repeatedly to find the $n$th derivative of $g$. The second derivative, for example, can be computed by differentiating both sides of the above equation:
+
+  $$\begin{align}
+  f'\left(g\left(x\right)\right)g'\left(x\right)=1\\
+  f'(g(x))g''(x) + f''(g(x))g'(x)^2 = 0\\
+  f'(g(x))g''(x) = - f''(g(x))g'(x)^2\\
+  g''(x) = \frac{-f''(g(x))g'(x)^2}{f'(g(x))}
+  \end{align}$$
+
+  <i>Repeated use of the chain rule can be generalized via <a href="https://en.wikipedia.org/wiki/Faà_di_Bruno%27s_formula">Faà di Bruno's formula.</a></i>
+</p>
+
+<b>Solving the Taylor Series</b>
+<p>
+  Using $\frac{\pi}{2}$ as our value of $c$, because $g^{(n)}(\frac{\pi}{2})$ is easy to compute, we can rewrite the Taylor series for $g$ as so:
+
+  $$g\left(x\right)=\sum_{n=0}^{\infty}g^{\left(n\right)}\left(\frac{\pi}{2}\right)\frac{\left(x-\frac{\pi}{2}\right)^n}{n!}$$
+
+  Since we are solving for $g(0)$ which equals $\textbf{d}$ we can plug it into the above series to arrive at:
+
+  $$\textbf{d}=\sum_{n=0}^{\infty}g^{\left(n\right)}\left(\frac{\pi}{2}\right)\frac{\left(-\pi\right)^n}{2^nn!}$$
+
+  Now we just have to solve for each of the terms in this sequence.
+
+  <details>
+    <summary>The zeroth term is equal to:</summary>
+    $$g\left(\frac{\pi}{2}\right)\frac{\left(-\pi\right)^0}{2^00!}=\frac{\pi}{2}$$
+  </details>
+
+  <details>
+    <summary>The first term is equal to:</summary>
+    $$g'\left(\frac{\pi}{2}\right)\frac{\left(-\pi\right)^1}{2^11!}=\frac{-\pi}{4}$$
+
+    Because $g'\left(\frac{\pi}{2}\right)$ can be found by plugging $\frac{\pi}{2}$ into the equation we solved earlier:
+
+    $$\begin{align}
+    g'\left(\frac{\pi}{2}\right)&amp;=\frac{1}{f'\left(g\left(\frac{\pi}{2}\right)\right)}\\
+    &amp;=\frac{1}{f'\left(\frac{\pi}{2}\right)}\\
+    &amp;=\frac{1}{2}\\
+    \end{align}$$
+  </details>
+
+  <details>
+    <summary>The second term equals:</summary>
+
+    $$g''\left(\frac{\pi}{2}\right)\frac{\left(-\pi\right)^2}{2^22!}=0$$
+
+    Because $g''\left(\frac{\pi}{2}\right)$ can be found as such:
+
+    $$\begin{align}
+    g''(x) &amp;= \frac{-f''(g(x))g'(x)^2}{f'(g(x))}\\
+    &amp;=\frac{-f''(\frac{\pi}{2})g'(\frac{\pi}{2})^2}{f'(\frac{\pi}{2})}\\
+    &amp;=-\frac{0 (\frac{1}{2})}{2}\\
+    &amp;=0
+    \end{align}$$
+  </details>
+
+  Putting these terms together we find the following sequence:
+
+  $$\textbf{d} = \frac{\pi}{2} - \frac{\pi}{4} + 0 - \frac{\pi^3}{768} + 0 - \frac{\pi^5}{61440} - \cdots$$
+
+  One thing to note here are that all the even derivatives of $g(\frac{\pi}{2})$ are always $0$ meaning we can ignore all the even terms of the sequence.
+  <p></p>
+  Another thing to note is that we can simplify the first two terms in the series:
+
+  $$\frac{\pi}{2}-\frac{\pi}{4}=\frac{\pi}{4}$$
+
+  This allows us to rewrite the series like so:
+
+  $$\textbf{d} = \frac{\pi}{4} - \frac{\pi^3}{768} - \frac{\pi^5}{61440} - \cdots$$
+
+  This is what allows us (and Kaplan) to state the following:
+
+  $$\textbf{d} = \sum_{n=0}^{\infty}a_n\pi^{2n+1}$$
+
+  Where $a_n$ is a sequence of rational numbers.
+  <p></p>
+
+  <i>As a side note, the reason we were able to assume that $g$ was analytic at $0$ (and thus expand its taylor series) was because $f$ was analytic at $0$ and the inverse of an analytic function is at least locally analytic.</i>
+</p>
+</details>
+<p></p>
+
+<p>Written out, the series looks something like this:</p>
+
+\[\textbf{d} = \frac{\pi}{4} - \frac{\pi^3}{768} - \frac{\pi^5}{61440} - \frac{43\pi^7}{165150720} - \cdots\]
+
+<p>We can write this more succinctly, and as Kaplan originally formulated, like so:</p>
+
+\[\textbf{d} = \sum_{n=0}^{\infty}a_n\pi^{2n+1}\]
+
+<p>Where $a_n$ is a sequence of rational numbers given by the above series:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>$n$</th>
+      <th>$a_n$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>$0$</td>
+      <td>$\frac{1}{4}$</td>
+    </tr>
+    <tr>
+      <td>$1$</td>
+      <td>$-\frac{1}{768}$</td>
+    </tr>
+    <tr>
+      <td>$2$</td>
+      <td>$-\frac{1}{61440}$</td>
+    </tr>
+    <tr>
+      <td>$3$</td>
+      <td>$-\frac{43}{165150720}$</td>
+    </tr>
+    <tr>
+      <td>$4$</td>
+      <td>$-\frac{233}{47563407360}$</td>
+    </tr>
+    <tr>
+      <td>$\vdots$</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The sequence $a_n$ can be found on the OEIS, with entry <a href="https://oeis.org/A302977">A302977</a> corresponding to the numerators and <a href="https://oeis.org/A306254">A306254</a> to the denominators.<sup id="fnref:f5" role="doc-noteref"><a href="#fn:f5" class="footnote" rel="footnote">5</a></sup></p>
+
+<h2 id="calculating-the-dottie-number">Calculating the Dottie Number</h2>
+<h3 id="solve-kaplans-series">Solve Kaplan’s series</h3>
+<p>One way is to simply calculate a specified number of terms in Kaplan’s series and sum them.</p>
+
+\[\begin{align}
+\textbf{d} \approx \frac{\pi}{4} &amp;= 0.7\color{red}{854\cdots}\\
+\textbf{d} \approx \frac{\pi}{4} - \frac{\pi^3}{768} &amp;= 0.7\color{red}{450\cdots}\\
+\textbf{d} \approx \frac{\pi}{4} - \frac{\pi^3}{768} - \frac{\pi^5}{61440} &amp;= 0.7\color{red}{400\cdots}\\
+\textbf{d} \approx \frac{\pi}{4} - \frac{\pi^3}{768} - \frac{\pi^5}{61440} - \frac{43\pi^7}{165150720} &amp;= 0.739\color{red}{2\cdots}
+\end{align}\]
+
+<p>While this can provide a decent approximation, it is a very time consuming process and doesn’t allow the approximator to skip ahead to a desired accuracy (e.g. to within .01%). Moreover, while this series converges to $\textbf{d}$, it does so relatively slowly. To get just 17 decimal places of accuracy, one would need to solve for 25 terms of the series:</p>
+
+\[\textbf{d}\approx 0.73908 51332 15160 64\color{red}{570 711495 ...}\]
+
+<!-- <details markdown="1">
+<summary><h3 class="inline">Taylor Series of Cosine</h3></summary>
+Another way to approximate $\textbf{d}$ is to simply substitute Taylor polynomials of $\cos x$ for $\cos x = x$ and solve for the zero of the resulting polynomial:
+
+$$\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!}- \frac{x^6}{6!}+\cdots$$
+
+For the **second** degree Taylor polynomial:
+
+$$\begin{align}
+1-\frac{x^2}{2!}=x\\
+-\frac{x^2}{2}-x+1=0
+\end{align}$$
+
+Using the quadratic formula we find:
+
+$$x = \sqrt{3}-1 = 0.73\color{red}{205\cdots}$$
+
+For the **fourth** degree Taylor polynomial:
+
+$$\begin{align}
+1-\frac{x^2}{2!}+\frac{x^4}{4!}=x \\
+\frac{x^4}{24}-\frac{x^2}{2}-x+1=0
+\end{align}$$
+
+Using the quartic formula[^f5] we find:
+
+$$x = 0.73\color{red}{557\cdots}$$
+
+However, after the 3rd term, we run into a problem. [Abel's impossibility theorem](https://en.wikipedia.org/wiki/Abel–Ruffini_theorem) states that there is no generic solution to polynomial equations above degree 4. For these polynomials a root finding algorithm has to be applied to approximate the zeros of the function. But if we have to use an approximation (root finder) just to calculate our approximation (Taylor polynomial) we might as well use the root finder on the original function: $\cos x - x = 0$.
+</details> -->
+
+<h3 id="general-root-finding-algorithm">General Root Finding Algorithm</h3>
+<p>Instead we might as well use a general root finding algorithm like <a href="https://en.wikipedia.org/wiki/Newton%27s_method">Newton’s method</a> or the <a href="https://en.wikipedia.org/wiki/Bisection_method">bisection method</a>, which allows us to calculate $\textbf{d}$ to a desired accuracy.</p>
+
+<h3 id="analytic-solution">Analytic Solution</h3>
+<p>Since the writing of this article, a paper published by <a href="https://arxiv.org/abs/2207.00707">Stoutemyer</a> has produced an analytic expression for the Dottie number:</p>
+
+\[\textbf{d}=\text{Inv}_1 y_0(-1)\]
+
+<p>Where $y_0$ denotes the 0th order <a href="https://mathworld.wolfram.com/SphericalBesselFunctionoftheSecondKind.html">Spherical Bessel Function of the 2nd Kind</a> and $\text{Inv}_1$ denotes branch 1 of it’s inverse.</p>
+
+<!-- One might also call this a closed-form expression but Bessel functions are not usually considered 'elementary' functions, thus disqualifying this expression. That said, the phrase ['closed-form'](https://en.wikipedia.org/wiki/Closed-form_expression) is vague and can mean different things in different contexts. -->
+
+<!-- ### Integral Form
+Alternatively, while there is no **closed-form expression** (i.e. an expression using a finite number of elementary functions and operations) for $\textbf{d}$, there is an integral representation[^f6] of the constant:
+
+$$\frac{1}{8+8\sqrt{1-\textbf{d}^2}}=\int_{0}^\infty \frac{3\pi^2+4(z-\sinh z)^2}{(3\pi^2+4(z-\sinh z)^2)^2+16\pi^2(z-\sinh z)^2}dz$$
+
+Which can be approximated by numerical integration methods to obtain the digits of $\textbf{d}$. -->
+
+<!-- footnotes -->
+
+<!-- [^f5]: You may have noticed I didn't include an exact representation of the solution to the quartic equation. This is because, even though there exists a generic solution to quartic polynomials, it is crazily complex and not worth using practically. Click [here](https://upload.wikimedia.org/wikipedia/commons/9/95/Quartic_Formula.jpg) to see the equation in its entirety. -->
+
+<!-- [^f6]: The definite integral is courtesy of Franklin Dyer's [question](https://math.stackexchange.com/questions/2446725/integral-representation-of-the-dottie-number) on the math StackExchange, which also includes his derivation. -->
+
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:f1" role="doc-endnote">
+      <p>The decimal expansion of the Dottie number is sequence <a href="https://oeis.org/A003957">A003957</a> in the OEIS. <a href="#fnref:f1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:f2" role="doc-endnote">
+      <p>Note that, unlike the <em>filled-in</em> Julia Set which includes points in the interior, the Julia Set includes only the points on the boundary of the fractal. <a href="#fnref:f2" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:f3" role="doc-endnote">
+      <p>This image was taken from <a href="https://arxiv.org/pdf/1212.1027.pdf">this</a> paper by Valerii Salov. I recommend reading it if you’re interested in the Dottie number. <a href="#fnref:f3" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:f4" role="doc-endnote">
+      <p>While not the first to discover the constant, Samuel Kaplan was the one who named the constant after a French Professor at his university in <a href="https://www.maa.org/sites/default/files/Kaplan2007-131105.pdf">this</a> issue of Mathematics Magazine. This paper is also where he references the now called Kaplan series, yet doesn’t prove or elaborate on it. As a result I made this post to do just that. <a href="#fnref:f4" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:f5" role="doc-endnote">
+      <p>As it turns out, I was the one who added the numerator sequence into the OEIS, but it was <a href="https://oeis.org/wiki/User:Amiram_Eldar">Amiram Eldar</a> who both added more terms to the entry as well as added the corresponding denominator sequence. <a href="#fnref:f5" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+    
+
+
+
+  
+
+  <p class="page__taxonomy">
+    <strong><i class="fas fa-fw fa-tags" aria-hidden="true"></i> Tags: </strong>
+    <span itemprop="keywords">
+    
+      <a href="/tags/#analysis" class="page__taxonomy-item p-category" rel="tag">analysis</a><span class="sep">, </span>
+    
+      <a href="/tags/#math" class="page__taxonomy-item p-category" rel="tag">math</a>
+    
+    </span>
+  </p>
+
+
+  
+
+  
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2018-04-16T00:00:00+00:00">April 16, 2018</time></p>
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+    
+
+<div class="page__related">
+  
+  <h2 class="page__related-title">You May Also Enjoy</h2>
+  <div class="grid__wrapper">
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/binomial-coefficient/" rel="permalink">Combinations &amp; Binomial Coefficients
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Notes on combinations, binomial coefficients, and their variants.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/inclusion-exclusion-principle/" rel="permalink">The Inclusion-Exclusion Principle
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Generalizing a key theorem of set theory and probability theory to measure theory.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/permutations/" rel="permalink">Permutations
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Notes on the definition, notation, and variants of the permutation.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/autonomous-equations/" rel="permalink">Autonomous Differential Equations
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">An overview of the class of differential equations that are invariant over time.
+</p>
+  </article>
+</div>
+
+    
+  </div>
+</div>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

@@ -1,0 +1,599 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Intro Probability Notes Ch. 3 - Ozaner’s Notes</title>
+<meta name="description" content="My notes on Ross’ A First Course in Probability. Chapter 3 - Conditional Probability and Independence">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+  <meta property="article:author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="Intro Probability Notes Ch. 3">
+<meta property="og:url" content="https://ozaner.github.io/prob-notes-3/">
+
+
+  <meta property="og:description" content="My notes on Ross’ A First Course in Probability. Chapter 3 - Conditional Probability and Independence">
+
+
+
+  <meta property="og:image" content="https://ozaner.github.io/assets/images/math/probability-splash.jpg">
+  
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2019-01-21T00:00:00+00:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/prob-notes-3/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+  
+
+
+
+
+
+
+
+
+<div class="page__hero--overlay"
+  style=" background-image: url('/assets/images/math/probability-splash.jpg');"
+>
+  
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">
+        
+          Intro Probability Notes Ch. 3
+
+        
+      </h1>
+      
+        <p class="page__lead">My notes on Ross’ <em>A First Course in Probability</em>. Chapter 3 - Conditional Probability and Independence
+</p>
+      
+      
+
+
+
+      
+    </div>
+  
+  
+</div>
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+<nav class="nav__list">
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">Toggle Menu</label>
+  <ul class="nav__items">
+    
+      
+      
+        <li>
+          
+            <span class="nav__sub-title">Spring 2019 Papers</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/hw/Spring%202019/Ghost%20in%20Machine/ctdpaper/main.pdf">• On the CTD Principle's Implications for the Mind</a></li>
+            
+              <li><a href="/hw/Spring%202019/Ghost%20in%20Machine/pongpaper/pongpaper.pdf">• Atari Pong AI via Reinforcement Learning</a></li>
+            
+              <li><a href="/hw/Spring%202019/humannaturepaper/paper.pdf">• On Bloom's "Is God an Accident"</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">Fall 2018 Papers</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/hw/Fall%202018/Intro%20to%20Philosophy/philosophypaper1.pdf">• On Clark's "Without Evidence or Argument"</a></li>
+            
+              <li><a href="/hw/Fall%202018/Intro%20to%20Philosophy/philosophypaper2.pdf">• On Pereboom's Argument Against Moral Responsibility</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">Rough Notes</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/linear-ODEs/">• Linear ODEs</a></li>
+            
+              <li><a href="/contraction-maps/">• Contraction Maps</a></li>
+            
+              <li><a href="/drag-force/">• Drag Force</a></li>
+            
+              <li><a href="/probability-problems/">• Misc. Probability Problems</a></li>
+            
+              <li><a href="/principle-of-counting/">• The Basic Principle of Counting</a></li>
+            
+              <li><a href="/prob-notes-2/">• Intro Probability Notes Ch. 2</a></li>
+            
+              <li><a href="/prob-notes-3/" class="active">• Intro Probability Notes Ch. 3</a></li>
+            
+          </ul>
+          
+        </li>
+      
+    
+  </ul>
+</nav>
+
+    
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Intro Probability Notes Ch. 3">
+    <meta itemprop="description" content="My notes on Ross’ A First Course in Probability. Chapter 3 - Conditional Probability and Independence">
+    <meta itemprop="datePublished" content="2019-01-21T00:00:00+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc" aria-label="Table of contents">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Overview</h4></header>
+              <ul class="toc__menu"><li><a href="#conditional-probabilities">Conditional Probabilities</a></li><li><a href="#multiplication-rule">Multiplication Rule</a></li><li><a href="#law-of-total-probability">Law of Total Probability</a></li><li><a href="#bayes-theorem">Bayes’ Theorem</a></li><li><a href="#odds-of-an-event">Odds of an Event</a></li><li><a href="#independent-events">Independent Events</a></li></ul>
+            </nav>
+          </aside>
+        
+        <h2 id="conditional-probabilities">Conditional Probabilities</h2>
+<p>Conditional probabilities arise when we have partial information about an experiment. That is, given that an event $F$ has occurred, the probability that an event $E$ occurs is denoted and given by:</p>
+
+\[P(E|F)=\frac{P(EF)}{P(F)}\]
+
+<p>Note that the conditional probability is not defined when $P(F)=0$, which should make sense considering an event that cannot happen cannot possibly be a precondition for another.</p>
+
+<details class="bordered">
+<summary><strong>Example</strong></summary>
+For example, suppose our sample space $S$ is the set of all outcomes of rolling two fair dice:
+
+$$S=[1..6]\times[1..6]$$
+
+What is the probability that the sum of the dice is 8, given that the first die we rolled was a 3? Here, event $E$ is rolling a 3 on the first die and event $F$ is getting a pair that adds to 8:
+
+$$\begin{align*}
+E&amp;=\{(3,1),(3,2),(3,3),(3,4),(3,5),(3,6)\}\\
+F&amp;=\{(2,6),(3,5),(4,4),(5,3),(6,2)\}\\
+EF&amp;=\{(3,5)\}
+\end{align*}$$
+
+Remember that each dice roll is equally likely (i.e. this is a uniform distribution) and so the probabilities of the relevant events are:
+
+$$\begin{align*}
+P(F)&amp;=\frac{|F|}{|S|}=\frac{5}{36}\\
+P(EF)&amp;=\frac{|EF|}{|S|}=\frac{1}{36}
+\end{align*}$$
+
+This leaves us with:
+
+$$P(E|F)=\frac{P(EF)}{P(F)}=\frac{1}{5}$$
+</details>
+
+<p>Note that since the sample space itself always has a probability of $1$, it serves as a sort of identity for the conditional probability of any event:</p>
+
+\[P(E|\Omega)=\frac{P(E\Omega)}{P(\Omega)}=P(E)\]
+
+<!-- Conversely, the conditional probability formula is undefined for events having $0$ probability:
+
+$$P(F)=0\implies P(E|F)=\frac{P(EF)}{P(F)}=\frac{0}{0}$$
+
+This jives with our intuition as it doesn't make sense to consider the probability of an event $E$ under the precondition that an impossible event $F$ occurred. -->
+
+<h2 id="multiplication-rule">Multiplication Rule</h2>
+<p>Note that we can rearrange the conditional probability formula like so:</p>
+
+\[P(EF)=P(F)P(E|F)\]
+
+<p>giving us a formula for the probability of the intersection of events.
+We can extend this formula to the intersection of multiple events like so:</p>
+
+\[P(E_1E_2E_3\cdots E_n)=P(E_1)P(E_2|E_1)P(E_3|E_1E_2)\cdots P(E_n|E_1E_2\cdots E_{n-1})\]
+
+<p>Or more succinctly:</p>
+
+\[P\left(\bigcap_{i=1}^n E_i\right)=\prod_{i=1}^nP\left(E_i\mid\bigcap_{j=1}^{i-1} E_i\right)\]
+
+<h2 id="law-of-total-probability">Law of Total Probability</h2>
+<p>The law of total probability states that for any countable partition $(F_i)_{i\in I}$ of the sample space $\Omega$, an event $E$ satisfies:</p>
+
+\[\begin{align*}
+P(E)&amp;=\sum_{i\in I}P(EF_i)\\
+&amp;=P(EF_1)+P(EF_2)\cdots
+\end{align*}\]
+
+<p>We can think of the sum as a weighted average of the probability of $E$ which should, if the weights sum to 1 (i.e. partition $\Omega$), equal that same probability. Also, note that the multiplication rule allows us to phrase this law as:</p>
+
+\[\begin{align*}
+P(E)&amp;=\sum_{i\in I}P(E|F_i)P(F_i)\\
+&amp;=P(E|F_1)P(F_1)+P(E|F_2)P(F_2)\cdots
+\end{align*}\]
+
+<p><em>Where $i$ such that $P(F_i)=0$ are omitted from the sum, to avoid the undefined conditional probability.</em></p>
+
+<p>A particular case of this law is when the partition consists of two sets, this necessitates that the sets be complements of each other in order to partition the whole sample space:</p>
+
+\[\begin{align*}
+P(E)&amp;=P(E|F)P(F)+P(E|F^\complement)P(F^\complement)\\
+&amp;=P(E|F)P(F)+P(E|F^\complement)(1-P(F))
+\end{align*}\]
+
+<h2 id="bayes-theorem">Bayes’ Theorem</h2>
+<p>Bayes’ Theorem is the simple observation that for any two events $E$ and $F$:</p>
+
+\[P(F|E)=\frac{P(E|F)P(F)}{P(E)}\]
+
+<!-- We can remove the discontinuity when $P(F)=0$ by writing it like so:
+
+$$P(E|F)P(F)=P(F|E)P(E)$$ -->
+
+<details class="bordered">
+<summary><strong>Proof</strong></summary>
+$$\begin{align*}
+P(FE)&amp;=P(F|E)P(E)\tag{Multiplication Rule}\\
+P(E|F)&amp;=\frac{P(EF)}{P(F)}\tag{Def. of conditional prob.}\\
+&amp;=\frac{P(FE)}{P(F)}\tag{Commutativity of intersection}\\
+&amp;=\frac{P(F|E)P(E)}{P(F)}\tag{substitution}\\
+\end{align*}$$
+</details>
+
+<p>Using the law of total probability, we can generalize Bayes’ Theorem. Given some countable partition $(F_i)_{i\in I}$ of the sample space, we can replace the $P(E)$ in the denominator with:</p>
+
+\[P(F_i|E)=\frac{P(F_i|E)P(F_i)}{\sum_{i\in I}P(E|F_i)P(F_i)}\]
+
+<p>Bayes Theorem is also useful, and is often phrased, in the following form where the law of total probability is used in the 2 set partition case:</p>
+
+\[P(F|E)=\frac{P(E|F)P(F)}{P(E|F)P(F)+P(E|F^\complement)P(F^\complement)}\]
+
+<h2 id="odds-of-an-event">Odds of an Event</h2>
+<p>When we use the phrase “The odds $E$ happens” we mean how much more times likely it is that $E$ occurs rather than doesn’t occur (i.e. $E^\complement$ occurs):</p>
+
+\[\operatorname{odds}(E)=\frac{P(E)}{P(E^\complement)}=\frac{P(E)}{1-P(E)}\]
+
+<p>We can use Bayes’ Theorem to describe how the odds of a hypothesis $H$ are affected by the introduction of some new evidence $E$:</p>
+
+\[\begin{align*}
+\operatorname{odds}(H|E)&amp;=\frac{P(H|E)}{P(H|E^\complement)}&amp;\text{(def. of odds)}\\
+&amp;=\frac{P(E|H)P(H)/P(E)}{P(E|H^\complement)P(H^\complement)/P(E)}&amp;\text{(Bayes' Theorem)}\\
+&amp;=\frac{P(E|H)P(H)}{P(E|H^\complement)P(H^\complement)}&amp;\\
+&amp;=\operatorname{odds}(H)\frac{P(E|H)}{P(E|H^\complement)}&amp;\text{(def. of odds)}
+\end{align*}\]
+
+<p>Or in words, the odds that a hypothesis $H$ is true in light of some new evidence $E$ is simply given by the old odds of the hypothesis times the probability that the evidence ocurred given the hypothesis is true over the probability that it occurred given the hypothesis was false.</p>
+
+<h2 id="independent-events">Independent Events</h2>
+<p>When the probability of an event $E$ does not change when another event $F$ is known to have occurred, the events are called <strong>independent</strong>. They are called <strong>dependent</strong> otherwise. In other words, the event $E$ is independent of $F$ when:</p>
+
+\[P(E|F)=P(F)\]
+
+<p>Note that from the definition of conditional probability, this tells us that for two independent events $E$ and $F$:</p>
+
+\[P(EF)=P(E)P(F)\]
+
+<p>Note that the above equation is a more common definition of independence than the first one given. Also note that if $E$ and $F$ are independent then so too are their complements:</p>
+
+\[P(EF)=P(E)P(F)\rightarrow P(EF^\complement)=P(E)P(F^\complement)\]
+
+<p>We can generalize independence to any set of events $A$, even infinite, in the following way:</p>
+
+\[(\forall S\subseteq A)\ |S|\lt\aleph_0\rightarrow P\left(\bigcap_{E\in S} E\right)=\prod_{E\in S} P\left(E\right)\]
+
+<p>Or in other words, a set of events is mutually independent iff the intersection of every finite subset of that set has the same probability of the product of those set’s probabilities taken separately.</p>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+    
+
+
+
+  
+
+  <p class="page__taxonomy">
+    <strong><i class="fas fa-fw fa-tags" aria-hidden="true"></i> Tags: </strong>
+    <span itemprop="keywords">
+    
+      <a href="/tags/#math" class="page__taxonomy-item p-category" rel="tag">math</a><span class="sep">, </span>
+    
+      <a href="/tags/#probability-theory" class="page__taxonomy-item p-category" rel="tag">probability-theory</a>
+    
+    </span>
+  </p>
+
+
+  
+
+  
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2019-01-21T00:00:00+00:00">January 21, 2019</time></p>
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

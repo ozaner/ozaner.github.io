@@ -1,0 +1,1739 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="https://ozaner.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://ozaner.github.io/" rel="alternate" type="text/html" /><updated>2026-12-01T07:42:17+00:00</updated><id>https://ozaner.github.io/feed.xml</id><title type="html">Ozaner’s Notes</title><subtitle>My notes on math, computer science, philosophy, personal projects, and more.</subtitle><author><name>Ozaner Hansha</name></author><entry><title type="html">Combinations &amp;amp; Binomial Coefficients</title><link href="https://ozaner.github.io/binomial-coefficient/" rel="alternate" type="text/html" title="Combinations &amp;amp; Binomial Coefficients" /><published>2019-09-09T00:00:00+00:00</published><updated>2019-09-09T00:00:00+00:00</updated><id>https://ozaner.github.io/binomial-coefficient</id><content type="html" xml:base="https://ozaner.github.io/binomial-coefficient/"><![CDATA[<h2 id="combinations">Combinations</h2>
+<p>A <strong>$k$-combination</strong> of a set $S$ is a set $A$ such that:</p>
+
+\[A\subseteq S,\,\,\,|A|=k\]
+
+<p>As we can see, combinations themselves aren’t all too interesting. Instead it is the enumeration of all combinations of a set that is of interest, as we’ll see below.</p>
+
+<!--more-->
+
+<h2 id="binomial-coefficient">Binomial Coefficient</h2>
+<p>The number of $k$-combinations of a set $S$ with $n$ elements is given by the <strong>binomial coefficient</strong>:</p>
+
+\[\binom{n}{k}=|\{A\subseteq S: |A|=k\}|=\frac{n^{\underline {k}}}{k!}=\underbrace{\frac{n!}{k!(n-k)!}}_{\text{only if } 0\le k\le n}\]
+
+<p class="notice--info">Note this definition implies that $n&lt;k\implies\binom{n}{k}=0$. Also note the special case $\binom{0}{0}=1$, since $\emptyset$ has exactly one subset: itself.</p>
+
+<details class="bordered">
+<summary><strong>Proof</strong></summary>
+Note that the number of ways we can pick $k$ elements from $n$ is given by <a href="/principle-of-counting/">principle of counting</a>, resulting in the following falling factorial:
+
+<!-- Note that the number of ways we can arrange $k$ elements from $n$ is given by <a href="the-basic-principle-of-counting">the principle of counting</a>: -->
+
+$$n(n-1)(n-2)\cdots(n-k)=n^{\underline {k}}$$
+
+However, this count includes all $k!$ <a href="/permutations">permutations</a> of each possible choice of $k$ elements. So, to get the count of distinct sets of $k$ elements, we simply divide by $k!$:
+
+$$\binom{n}{k}=\frac{n^{\underline {k}}}{k!}$$
+
+Further, recalling the identity $n^{\underline {k}}=\frac{n!}{(n-k)!}$ and stipulating that $0\le k\le n$, as the factorial is not defined for negative integers, we have:
+
+$$\frac{n^{\underline {k}}}{k!}=\frac{n!}{k!(n-k)!}$$
+
+</details>
+<p></p>
+<p>With the binary function $\binom{n}{k}$ being read as <em>“$n$ choose $k$”</em>. Complementary to the notation for <a href="/permutations#partial-permutations">partial permutations</a>, the binomial coefficient is also denoted $_nC_k$ and <code class="language-plaintext highlighter-rouge">nCr(n,k)</code>.</p>
+
+<p>The binomial coefficient has combinatorial significance in that it gives the number of ways to choose $k$ elements from a group of $n$ where order doesn’t matter.</p>
+
+<h3 id="binomial-theorem">Binomial Theorem</h3>
+<p>This eponymous theorem tells us that the expansion of a binomial raised to a power $n\in\mathbb N$ is given by:</p>
+
+\[(x+y)^n=\sum_{k=0}^n\binom{n}{k}x^{n-k}y^k\]
+
+<p>While powerful, we’ll see below that this theorem can be generalized to arbitrary polynomials.</p>
+
+<h3 id="identities">Identities</h3>
+<p>The binomial coefficient has associated with it a mountain of identities, theorems, and equalities. Listing them all here would be superfluous, but we’ll prove two popular ones:</p>
+
+<details>
+<summary><strong>Sum of all Binomial Coefficients</strong></summary>
+The sum of all binomial coefficients for a given $n$ is given by:
+
+$$\sum_{k=0}^n\binom{n}{k}=2^n$$
+
+We can prove this directly via binomial theorem:
+
+<!-- $$2^n=(1+1)^n=\sum_{k=0}^n\binom{n}{k}1^{n-k}1^k=\sum_{k=0}^n\binom{n}{k}$$ -->
+
+$$\begin{align*}
+2^n&amp;=(1+1)^n\\
+&amp;=\sum_{k=0}^n\binom{n}{k}1^{n-k}1^k\\
+&amp;=\sum_{k=0}^n\binom{n}{k}
+\end{align*}$$
+
+This identity becomes even clearer when we recall that $\binom{n}{k}$ gives the number of $k$ sized subsets of a set $S$ with $n$ elements. And so summing the number of subsets from $0$ to $n$ gives us the number of all subsets of an $n$ element set, or the size of its power set:
+
+$$|\mathcal{P}(S)|=2^n$$
+
+</details>
+
+<details>
+<summary><strong>Pascal's Rule</strong></summary>
+Pascal's rule is the following recurrence relation:
+
+$$\binom{n-1}{k}+\binom{n-1}{k-1}=\binom{n}{k}$$
+
+We can prove this via the following chain of equalities:
+
+$$\begin{align*}
+\binom{n-1}{k}+\binom{n-1}{k-1}&amp;=\frac{(n-1)!}{k!(n-k-1)!}+\frac{(n-1)!}{(k-1)!(n-1-k+1)!}&amp;\text{(def. of binomial coefficient)}\\
+&amp;=(n-1)!\left(\frac{1}{k!(n-k-1)!}+\frac{1}{(k-1)!(n-k)!}\right)&amp;\text{(algebra)}\\
+&amp;=(n-1)!\left(\frac{n-k}{k!(n-k)!}+\frac{k}{k!(n-k)!}\right)&amp;\text{($(n+1)!=(n+1)\cdot n!$)}\\
+&amp;=(n-1)!\left(\frac{n}{k!(n-k)!}\right)&amp;\text{(algebra)}\\
+&amp;=\frac{n!}{k!(n-k)!}=\binom{n}{k}&amp;\text{(def. of binomial coefficient)}
+
+\end{align*}$$
+
+Note an alternate form of this identity is given by increasing both $n$ and $k$ by $1$:
+
+$$\binom{n}{k+1}+\binom{n}{k}=\binom{n+1}{k+1}$$
+
+As we'll see in the next section, this identity provides the basis for a particularly interesting visualization of the binomial coefficient.
+</details>
+
+<!-- fib, hyperfactorial -->
+
+<h3 id="infinite-cardinals">Infinite Cardinals</h3>
+<p>Up until now, we’ve only been counting combinations of finite sets. Despite this, however, the definition of the binomial coefficient generalizes to infinite cardinals as well. For a set $A$ with cardinality $\alpha$ and a cardinal $\beta$:</p>
+
+\[\binom{\alpha}{\beta}=|\{B\subseteq A:|B|=\beta\}|=
+  \begin{cases}
+     \alpha^\beta, &amp; \beta\le\tiny\underbrace{\normalsize\alpha}_ {\small\text{infinite}}\normalsize\\
+     \frac{\alpha^{\underline\beta}}{\beta!}, &amp; \beta\le\tiny\underbrace{\normalsize\alpha}_ {\small\text{finite}}\normalsize\\
+     0, &amp; \beta&gt;\alpha
+  \end{cases}\]
+
+<!-- $$\binom{\alpha}{\beta}=|\{B\subseteq A:|B|=\beta\}|=
+  \begin{cases}
+     \alpha^\beta, & \beta\le\alpha\wedge\aleph_0\le\alpha\\
+     \frac{\alpha^{\underline\beta}}{\beta!}, & \beta\le\alpha\le\aleph_0\\
+     0, & \beta>\alpha
+  \end{cases}
+$$ -->
+
+<p>There are 2 special cases of this definition not seen in the finite case:</p>
+<ul>
+  <li>if $\alpha$ is infinite and $\beta$ is finite, we have $\binom{\alpha}{\beta}=\alpha^\beta=\alpha$</li>
+  <li>if $\alpha=\beta$ and are infinite, we have $\binom{\alpha}{\beta}=\alpha^\beta=2^\alpha=2^\beta$</li>
+</ul>
+
+<!-- ### generalization over complexes C (also over negative integers) maintains binomial theorem -->
+
+<h2 id="pascals-triangle">Pascal’s Triangle</h2>
+<p><strong>Pascal’s triangle</strong> is a visual representation of the binomial coefficients that not only serves as an easy to construct lookup table, but also as a visualization of a variety of identities relating to the binomial coefficient:</p>
+
+<p><img src="/assets/images/math/pascals-rule.png" alt="pascal" class="align-center" /></p>
+
+<p>Each row and column is represented by a natural number starting from $0$. The number in row $n$ and column $k$ is given by $\binom{n}{k}$.</p>
+
+<p class="notice--info">While the staggering of the columns may make this unclear, the $k$th element from the left of row $n$ is said to be in column $k$.</p>
+
+<p>As we can see, by starting with just the first two rows we can iteratively construct Pascal’s triangle using Pascal’s rule (which we proved earlier).</p>
+
+<p>We can generalize Pascal’s triangle to a pyramid and, more generally, an $n$ dimensional <a href="https://en.wikipedia.org/wiki/Simplex">simplex</a> via the multinomial version of Pascal’s rule discussed further below.</p>
+
+<!-- fib identity shallow -->
+
+<h2 id="multinomial-coefficient">Multinomial Coefficient</h2>
+<p>Recall that the binomial coefficient gives us the number of ways to pick $k$ items from a group of $n$, leaving $n-k$ items left over. As such, we could also interpret this as being the number of ways to split a group of $n$ into two groups of size $k$ and $n-k$ respectively.</p>
+
+<p>The <strong>multinomial coefficient</strong> generalizes this combinatorial problem, giving the number of ways to split a group of $n$ into $r$ groups of sizes $k_1,k_2,\cdots,k_r$ where $\sum_{i=0}^r k_i=n$. It is denoted and given by the following:</p>
+
+\[\binom{n}{k_1,k_2,\cdots,k_r}=\frac{n!}{k_1!k_2!\cdots k_r!}\]
+
+<details class="bordered">
+<summary><strong>Proof</strong></summary>
+We have $n$ choose $k_1$ combinations for the first group, $n-k_1$ choose $k_2$ for the second, and so on. The principle of counting tells us then that the number is:
+
+$$\binom{n}{k_1}\binom{n-k_1}{k_2}\cdots\binom{n-k_1-k_2-\cdots k_{r-1}}{k_r}$$
+
+This gives us a sort of telescoping product where we can cancel out the previous denominator with the next numerator leaving us with:
+
+$\require{cancel}$
+
+$$\frac{n!}{k_1!\cancel{(n-k_1)!}}\frac{\cancel{(n-k_1)!}}{k_2!\cancel{(n-k_1-k_2)!}}\cdots\frac{\cancel{(n-k_1-\cdots-k_{r-1})!}}{0!k_r!}=\frac{n!}{k_1!k_2!\cdots k_r!}$$
+
+</details>
+<p></p>
+<p>It’s easy to see that the binomial coefficient is just a special case of the multinomial coefficient:</p>
+
+\[\binom{n}{k}=\frac{n!}{k!(n-k)!}=\binom{n}{k,n-k}\]
+
+<!-- =\binom{n}{k_1,k_2} -->
+<p>The multinomial coefficient can also be interpreted as the number <a href="/permutations#multiset-permutations">permutations of a multiset</a>, where each element $x_i$ has multiplicity $k_i$.</p>
+
+<h3 id="multinomial-theorem">Multinomial Theorem</h3>
+<p>This generalization of the binomial theorem allows us to expand any multinomial raised to some nonnegative integer power $n$ in the following manner:</p>
+
+\[(x_1+x_2+\cdots+x_r)^n=\sum_{k_1+k_2+\cdots k_r=n}\binom{n}{k_1,k_2,\cdots, k_r}x_1^{k_1}x_2^{k_2}\cdots x_r^{k_r}\]
+
+<p><em>Where the sum is over all tuples $(k_1,k_2,\cdots,k_r)\in\mathbb{N}^r$ whose elements sum to $n$.</em></p>
+
+<h3 id="identities-1">Identities</h3>
+<p>Below we state and prove the same two identities we proved earlier but generalized for the multinomial coefficient.</p>
+
+<details>
+<summary><strong>Sum of all Multinomial Coefficients</strong></summary>
+The sum of all multinomial coefficients with $r$ terms for a given $n$ is:
+
+$$\sum_{k_1+k_2+\cdots k_r=n}\binom{n}{k_1,k_2,\cdots,k_r}=r^n$$
+
+Analogous to the binomial case, we can prove this directly via multinomial theorem:
+
+$$\begin{align*}
+r^n&amp;=(1+1+\cdots+1)^n\\
+&amp;=\sum_{k_1+k_2+\cdots k_r=n}\binom{n}{k_1,k_2,\cdots, k_r}1^{k_1}1^{k_2}\cdots 1^{k_r}\\
+&amp;=\sum_{k_1+k_2+\cdots k_r=n}\binom{n}{k_1,k_2,\cdots, k_r}
+\end{align*}$$
+</details>
+
+<details>
+<summary><strong>Multinomial Pascal's Rule</strong></summary>
+$$\begin{gather*}
+\binom{n-1}{k_1-1,k_2,\cdots,k_r}+\binom{n-1}{k_1,k_2-1,\cdots,k_r}+\cdots+\binom{n-1}{k_1,k_2,\cdots,k_r-1}
+\\=\binom{n}{k_1,k_2,\cdots,k_r}
+\end{gather*}$$
+
+We prove this in a similar way as the binomial case:
+
+$$\begin{align*}
+&amp;\phantom{=}\binom{n-1}{k_1-1,k_2,\cdots,k_r}+\binom{n-1}{k_1,k_2-1,\cdots,k_r}+\cdots+\binom{n-1}{k_1,k_2,\cdots,k_r-1}\\
+&amp;=\frac{(n-1)!}{(k_1-1)!k_2!\cdots k_r!}+\frac{(n-1)!}{k_1!(k_2-1)!\cdots k_r!}+\cdots+\frac{(n-1)!}{k_1!k_2!\cdots (k_r-1)!}\\
+&amp;=(n-1)!\left(\frac{1}{(k_1-1)!k_2!\cdots k_r!}+\frac{1}{k_1!(k_2-1)!\cdots k_r!}+\cdots+\frac{1}{k_1!k_2!\cdots (k_r-1)!}\right)\\
+&amp;=(n-1)!\left(\frac{k_1}{k_1!k_2!\cdots k_r!}+\frac{k_2}{k_1!k_2!\cdots k_r!}+\cdots+\frac{k_r}{k_1!k_2!\cdots k_r!}\right)\\
+&amp;=(n-1)!\left(\frac{k_1+k_2+\cdots+k_r}{k_1!k_2!\cdots k_r!}\right)=(n-1)!\left(\frac{n}{k_1!k_2!\cdots k_r!}\right)\\
+&amp;=\frac{n!}{k_1!k_2!\cdots k_r!}=\binom{n}{k_1,k_2,\cdots,k_r}
+\end{align*}$$
+
+Using the multinomial coefficient and the recurrence relation above, we can create Pascal's pyramid for trinomials or, more generally, Pascal's simplex for some arbitrary number of dimensions.
+</details>
+
+<h2 id="multiset-coefficient">Multiset Coefficient</h2>
+<p>A <strong>$k$-multicombination</strong> of a set $S$ is a multiset $A$ such that<sup id="fnref:f1" role="doc-noteref"><a href="#fn:f1" class="footnote" rel="footnote">1</a></sup>:</p>
+
+\[A\subseteq S,\,\,\,|A|=k\]
+
+<p>The number of possible $k$-multicombinations of a set with $n$ elements is given by the <strong>multiset coefficient</strong>:</p>
+
+\[\left(\!\!{n \choose k}\!\!\right)=\binom{n+k-1}{k}=\frac{n^{\overline {k}}}{k!}=\underbrace{\frac{(n+k-1)!}{k!(n-1)!}}_{\text{only if } 0\le k,n}\]
+
+<p>Where $\left(\hskip -.2em{n \choose k}\hskip -.2em\right)$ is read <em>“$n$ multichoose $k$”</em>.</p>
+
+<p class="notice--info">Note that unlike normal combinations, $n&lt;k\mathrel{\rlap{\hskip .5em/}}\Longrightarrow\left(\hskip -.2em{n \choose k}\hskip -.2em\right)=0$ since $A$ can contain an arbitrary number of copies of any single element.</p>
+
+<p>The multiset coefficient comes in handy for a variety of combinatoric problems, and we can phrase it as either:</p>
+
+<ul>
+  <li>The number of ways we can split a group of $k$ things into $n$ groups (with groups of $0$ being allowed).</li>
+  <li>The number of ways to choose $k$ elements from a group of $n$ <em>with</em> replacement, as opposed to <em>without</em> for a normal combination.</li>
+</ul>
+
+<!-- https://en.wikipedia.org/wiki/Stars_and_bars_(combinatorics) -->
+
+<!-- Just like with the normal binomial coefficient, a variety of identities can be proved with the multiset coefficient, such as the multiset version of Pascal's rule. We'll shelve the exploration of said identities however. -->
+
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:f1" role="doc-endnote">
+      <p>Note that this notation is a little sloppy. A multiset like $A$ is usually represented as an ordered pair, and so it is not <em>literally</em> a subset of the set $S$ nor does it <em>literally</em> have set cardinality $k$. This particular abuse of notation, however, is common and so we use it anyway. <a href="#fnref:f1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>]]></content><author><name>Ozaner Hansha</name></author><category term="posts" /><category term="math" /><category term="combinatorics" /><summary type="html"><![CDATA[Notes on combinations, binomial coefficients, and their variants.]]></summary></entry><entry><title type="html">The Inclusion-Exclusion Principle</title><link href="https://ozaner.github.io/inclusion-exclusion-principle/" rel="alternate" type="text/html" title="The Inclusion-Exclusion Principle" /><published>2019-08-30T00:00:00+00:00</published><updated>2019-08-30T00:00:00+00:00</updated><id>https://ozaner.github.io/inclusion-exclusion-principle</id><content type="html" xml:base="https://ozaner.github.io/inclusion-exclusion-principle/"><![CDATA[<p>The inclusion-exclusion principle is usually introduced as a way to compute the cardinalities/probabilities of a union of sets/events. However, instead of treating both the cardinality and probabilistic cases separately, we will introduce the principle in a more general form, that is, as it applies to any finite measure. We will then show that this gives us both the cardinality and probability interpretations for free.</p>
+
+<h2 id="theorem">Theorem</h2>
+<p>Given a finite measure space $(X,\Sigma,\mu)$ and a finite collection of sets $(S_i)_{i=1}^n$, with each $S_i\in\Sigma$, the <strong>inclusion-exclusion principle</strong> states the following:</p>
+
+\[\mu\left(\bigcup_{i=1}^nS_i\right)=\sum _{I\subseteq [1..n] \atop I\not=\emptyset}\left((-1)^{|I|-1}\mu\left(\bigcap_{i\in I}S_i\right)\right)\]
+
+<p><em>By finite measure space we mean $\mu(X)\lt\infty$.</em></p>
+
+<details class="bordered">
+<summary><h3 class="inline">Proof</h3></summary>
+<!-- http://aleph.math.louisville.edu/teaching/2009FA-681/notes-090901.pdf -->
+
+We can prove the this via induction. We let $P(n)$ denote the following proposition for any positive integer $n$:
+
+$$P(n)\equiv\mu\left(\bigcup_{i=1}^nS_i\right)=\sum _{I\subseteq [1..n] \atop I\not=\emptyset}\left((-1)^{|I|-1}\mu\left(\bigcap_{i\in I}S_i\right)\right)$$
+
+$P(1)$ is trivial as it amounts to the following:
+
+$$P(1)\equiv\mu(S_1)=\mu(S_1)$$
+
+$P(2)$ is the familiar inclusion-exclusion identity:
+
+$$P(2)\equiv \mu(S_1\cup S_2)=\mu(S_1)+\mu(S_2)-\mu(S_1S_2)$$
+
+We can prove $P(2)$ by noting the following 3 statements:
+
+$$\begin{align*}
+S_1&amp;=\underbrace{(S_1\setminus S_2)\cup (S_1S_2)}_{\text{Disjoint Sets}}\\
+S_2&amp;=\underbrace{(S_2\setminus S_1)\cup (S_1S_2)}_{\text{Disjoint Sets}}\\
+S_1\cup S_2&amp;=\underbrace{(S_1\setminus S_2)\cup (S_2\setminus S_1)\cup (S_1S_2)}_{\text{Disjoint Sets}}
+\end{align*}$$
+
+Recognizing that these are unions of disjoint sets, we can apply the additivity axiom of measure spaces giving us:
+
+$$\begin{align*}
+\mu(S_1)&amp;=\mu(S_1\setminus S_2)+\mu(S_1S_2)\\
+\mu(S_2)&amp;=\mu(S_2\setminus S_1)+\mu(S_1S_2)\\
+\mu(S_1\cup S_2)&amp;=\mu(S_1\setminus S_2)+\mu(S_2\setminus S_1)+\mu(S_1S_2)
+\end{align*}$$
+
+Solving for $\mu(S_1\setminus S_2)$ and $\mu(S_2\setminus S_1)$ respectively and plugging them in to the last equation we arrive at:
+
+$$\mu(S_1\cup S_2)=\mu(S_1)+\mu(S_2)-\mu(S_1S_2)\equiv P(2)$$
+
+With $P(1)$ and $P(2)$ proved, all that's left is to prove $P(n+1)$ assuming the inductive hypothesis $P(n)$. We can do this via the following chain of equalities:
+
+$$\begin{align*}
+\mu\left(\bigcup_{i=1}^{n+1}S_i\right)&amp;=\mu\left(\left(\bigcup_{i=1}^nS_i\right)\cup S_{n+1}\right)&amp;\text{(def. of indexed $\cup$)}\\
+&amp;=\mu\left(\bigcup_{i=1}^nS_i\right)+\mu(S_{n+1})-\mu\left(\left(\bigcup_{i=1}^nS_i\right)\cap S_{n+1}\right)&amp;\text{($P(2)$)}\\
+&amp;=\mu\left(\bigcup_{i=1}^nS_i\right)+\mu(S_{n+1})-\mu\left(\bigcup_{i=1}^n\left(S_i\cap S_{n+1}\right)\right)&amp;\text{(distributivity of $\cap$)}\\
+&amp;=\sum _{I\subseteq [1..n] \atop I\not=\emptyset}\left((-1)^{|I|-1}\mu\left(\bigcap_{i\in I}S_i\right)\right)+\mu(S_{n+1})-\sum _{I\subseteq [1..n] \atop I\not=\emptyset}\left((-1)^{|I|-1}\mu\left(\bigcap_{i\in I}(S_i\cap S_{n+1})\right)\right)&amp;\text{($P(n)$)}\\
+&amp;=\sum _{I\subseteq [1..n] \atop I\not=\emptyset}\left((-1)^{|I|-1}\mu\left(\bigcap_{i\in I}S_i\right)\right)+\mu(S_{n+1})-\sum _{I\subseteq [1..n] \atop I\not=\emptyset}\left((-1)^{|I|-1}\mu\left(\left(\bigcap_{i\in I}S_i\right)\cap S_{n+1}\right)\right)&amp;\text{(distributivity of $\cap$)}\\
+&amp;=\sum _{I\subseteq [1..n] \atop I\not=\emptyset}\left((-1)^{|I|-1}\mu\left(\bigcap_{i\in I}S_i\right)\right)+\mu(S_{n+1})-\sum _{I\subseteq [1..n] \atop I\not=\emptyset}\left((-1)^{|I|-1}\mu\left(\bigcap_{i\in I\cup\{n+1\}}S_i\right)\right)&amp;\text{(def. of indexed $\cap$)}\\
+&amp;=\sum _{I\subseteq [1..n] \atop I\not=\emptyset}\left((-1)^{|I|-1}\mu\left(\bigcap_{i\in I}S_i\right)\right)+\mu(S_{n+1})+\sum _{I\subseteq [1..n] \atop I\not=\emptyset}\left((-1)^{|I|}\mu\left(\bigcap_{i\in I\cup\{n+1\}}S_i\right)\right)&amp;\text{(distribute $-1$)}\\
+&amp;=\sum _{I\subseteq [1..n] \atop I\not=\emptyset}\left((-1)^{|I|-1}\mu\left(\bigcap_{i\in I}S_i\right)\right)+\sum _{I\subseteq [1..n]}\left((-1)^{|I|}\mu\left(\bigcap_{i\in I\cup\{n+1\}}S_i\right)\right)&amp;\text{(reindex to include $\mu(S_{n+1})$)}\\
+&amp;=\sum _{I\subseteq [1..n] \atop I\not=\emptyset}\left((-1)^{|I|-1}\mu\left(\bigcap_{i\in I}S_i\right)\right)+\sum _{I\subseteq [1..n+1]\atop {n+1\in I}}\left((-1)^{|I|-1}\mu\left(\bigcap_{i\in I}S_i\right)\right)&amp;\text{(redefine $I$ to always have $n+1$)}\\
+&amp;=\sum _{I\subseteq [1..n+1] \atop I\not=\emptyset}\left((-1)^{|I|-1}\mu\left(\bigcap_{i\in I}S_i\right)\right)&amp;\text{($P(n+1)$)}
+\end{align*}$$
+
+Note that in the third to last equality, letting $I=\varnothing$ in the right summand makes it equivalent to $\mu(S_{n+1})$.
+<p></p>
+Also note that in the second to last equality, we adjust the exponent of the $-1$ to account for the cardinality of $S$ being $1$ higher than before.
+<p></p>
+Finally, note that the last equality was valid because the index over the first term was mutually exclusive to that of the second since the second always includes $n+1$. Also note that their union indeed produces the desired $\mathcal P([1..n+1])\setminus\{\emptyset\}$ giving us a single index. Trust me... it works.
+
+</details>
+
+<h2 id="derivation-of-alternate-forms">Derivation of Alternate Forms</h2>
+<p>The theorem can be more intuitively phrased in terms of the following sum:</p>
+
+\[\mu\left(\bigcup_{i=1}^nS_i\right)=\sum_{i=1}^n\mu(S_i)-\sum_{j&lt; i}\mu(S_i S_j)+\sum_{k&lt; j&lt; i}\mu(S_i S_j S_k)-\cdots\]
+
+<p>Here we see that the measure of the union of $n$ sets is simply the sum of the measures of all the sets, minus the sum of the measures of all pairwise intersections, plus the sum of the measures of all threeway intersections and so on, alternating the sign.</p>
+
+<p>We can rewrite this sum more explicitly as the sum of all $n$ of the sums of $k$ way intersections, making sure to multiply each by the cooresponding plus or minus sign:</p>
+
+\[\mu\left(\bigcup_{i=1}^nS_i\right)=\sum_{k=1}^{n}\left((-1)^{k-1}\sum_{i_1&lt; i_2&lt;\cdots&lt; i_k}{\mu}(S_{i_1}S_{i_2}\cdots S_{i_k})\right)\]
+
+<p>Removing the ellipses from our formula and instead expressing the intersections in terms of an index set $I$ for each cardinality $k\in[1..n]$ we get a more compact formula:</p>
+
+\[\mu\left(\bigcup_{i=1}^nS_i\right)=\sum _{k=1}^{n}\left((-1)^{k-1}\sum _{I\subseteq [1..n] \atop |I|=k}\mu\left(\bigcap_{i\in I}S_i\right)\right)\]
+
+<p>Taking this formula even further and just considering every subset at once, barring the empty set, we arrive at the formula we first stated, which is even more compact:</p>
+
+\[\mu\left(\bigcup_{i=1}^nS_i\right)=\sum _{I\subseteq [1..n] \atop I\not=\emptyset}\left((-1)^{|I|-1}\mu\left(\bigcap_{i\in I}S_i\right)\right)\]
+
+<h2 id="bounds">Bounds</h2>
+<p>An interesting property of the principle results from the first form given above. That is, the entire sum is bounded either above or below by each additional term like so:</p>
+
+\[\begin{align*}
+\mu\left(\bigcup_{i=1}^nS_i\right)&amp;\le\sum_{i=1}^n\mu(S_i)\\
+&amp;\ge\sum_{i=1}^n\mu(S_i)-\sum_{j&lt; i}\mu(S_i S_j)\\
+&amp;\le\sum_{i=1}^n\mu(S_i)-\sum_{j&lt; i}\mu(S_i S_j)+\sum_{k&lt; j&lt; i}\mu(S_i S_j S_k)
+\end{align*}\]
+
+<p>As more terms are computed the value on the right approaches that of the left. Depending on our desired accuracy, this allows us to get away with summing only some of the terms.</p>
+
+<p class="notice--info">Note that this inequality holds because all measures are nonnegative and because for any sets $S_i$ we have that $\mu(S_1S_2\cdots S_n)\ge\mu(S_1S_2\cdots S_nS_{n+1})$.</p>
+
+<!-- https://en.wikipedia.org/wiki/Inclusion%E2%80%93exclusion_principle#Special_case -->
+
+<!-- ## Intuition -->
+
+<h2 id="probability-case">Probability Case</h2>
+<p>Because a probability space $(\Omega, \mathcal F, P)$ is a finite measure space, in particular $P(\Omega)=1&lt;\infty$, the inclusion-exclusion principle applies. Thus for any finite collection of events $(E_i)_{i=1}^n$, with each $E_i\in\mathcal F$, we have the familiar identity:</p>
+
+\[P\left(\bigcup_{i=1}^nE_i\right)=\sum _{I\subseteq [1..n] \atop I\not=\emptyset}\left((-1)^{|I|-1}P\left(\bigcap_{i\in I}E_i\right)\right)\]
+
+<h2 id="cardinality-case">Cardinality Case</h2>
+<p>To see how the principle applies to cardinality, we define the following measure $\mu:\Sigma\to[0,\infty]$ for an arbitrary measureable space $(X,\Sigma)$:</p>
+
+\[\mu(S)={\begin{cases}\vert S\vert, &amp;|S|&lt;\aleph_0\\\infty, &amp;|S|\ge\aleph_0\end{cases}}\]
+
+<!-- $$\mu (S)={\begin{cases}\vert S\vert &{\text{if }}S{\text{ is finite}}\\+\infty &{\text{if }}S{\text{ is infinite}}\end{cases}}$$ -->
+
+<p>We call $\mu$ the <strong>counting measure</strong>, as it simply gives the cardinality of (finite) members of $\Sigma$. Now consider a finite collection of sets $(S_i)^n_{i=1}$ where each set is itself finite, i.e. $\vert S_i\rvert\in\aleph_0$. If we let:</p>
+
+\[\begin{aligned}
+  X=\bigcup_{i=1}^n S_i\\
+  \Sigma=\mathcal P(X)
+\end{aligned}\]
+
+<p>then we have that $(X,\Sigma,\mu)$ is a finite measure space, since the union of finitely many finite sets is finite, i.e. $\mu(X)&lt;\infty$. Thus, the inclusion-exclusion principle applies. Replacing $\mu$ with $\lvert\cdot\rvert$, since all elements of $\Sigma$ are finite, we have:</p>
+
+\[\left|\bigcup_{i=1}^nS_i\right|=\sum _{I\subseteq [1..n] \atop I\not=\emptyset}\left((-1)^{|I|-1}\left|\bigcap_{i\in I}S_i\right|\right)\]
+
+<!-- ## Infinite Measures
+https://ncatlab.org/nlab/show/inclusion-exclusion
+http://homepages.math.uic.edu/~friedlan/inclexcl8.8.05.pdf -->]]></content><author><name>Ozaner Hansha</name></author><category term="posts" /><category term="math" /><category term="set-theory" /><category term="probability-theory" /><summary type="html"><![CDATA[Generalizing a key theorem of set theory and probability theory to measure theory.]]></summary></entry><entry><title type="html">Permutations</title><link href="https://ozaner.github.io/permutations/" rel="alternate" type="text/html" title="Permutations" /><published>2019-08-25T00:00:00+00:00</published><updated>2019-08-25T00:00:00+00:00</updated><id>https://ozaner.github.io/permutations</id><content type="html" xml:base="https://ozaner.github.io/permutations/"><![CDATA[<h2 id="definition">Definition</h2>
+<p>A <strong>permutation</strong> on a set $S$ is a bijective function $\sigma$ from $S$ to itself:</p>
+
+\[\sigma:S\xrightarrow{\small\rm Bijective} S\]
+
+<p>This, the modern mathematical definition of the term, is opposed to the more common conception of a permutation as an arrangement or <em>sequence</em> of all $n$ elements of $S$ with no repeats:</p>
+
+\[f: [1..n]\xrightarrow{\small\rm Bijective} S\]
+
+<!-- *Where $n=[0..n-1]$ [as per von Neumann](/natural-numbers/#definition). So the zeroth element is $f(0)$, first is $f(1)$, etc.* -->
+
+<!--more-->
+
+<p>We distinguish between these two definitions by calling the function definition an <strong>active</strong> permutation and the arrangement definition a <strong>passive</strong> permutation. In this way we can continue using the word ‘permutation’ in both situations and simply infer the definition from context. That said, we will be using the active definition unless otherwise specified.</p>
+
+<h2 id="notation">Notation</h2>
+<p>Permutations are functions commonly denoted by lowercase greek letters (e.g. $\sigma, \pi, \alpha$) and can be written in a variety of special notations, two of which are covered below.</p>
+
+<h3 id="two-line-notation">Two-Line Notation</h3>
+<p>A common way to define a permutation $\sigma$ on a finite set with $n$ elements, each denoted $s_i\in S$, is via <strong>two-line notation</strong>:</p>
+
+\[\sigma=\begin{pmatrix}s_{1}&amp;s_{2}&amp;\cdots&amp;s_{i}&amp;\cdots &amp;s_{n}\\\sigma (s_{1})&amp;\sigma (s_{2})&amp;\cdots&amp;\sigma (s_{i})&amp;\cdots &amp;\sigma (s_{n})\end{pmatrix}\]
+
+<details>
+<summary>Example</summary>
+For example, a permutation on $\{1,2,3\}$ with $\sigma(1)=3,\sigma(2)=1$, and $\sigma(3)=2$ would be denoted:
+
+$$\sigma=\begin{pmatrix}1&amp;2&amp;3\\3&amp;1&amp;2\end{pmatrix}=\begin{pmatrix}2&amp;1&amp;3\\1&amp;3&amp;2\end{pmatrix}$$
+
+</details>
+
+<p class="notice--info">Note that this notation isn’t unique, i.e. we can express the same permutation in many different ways ($n!$ ways to be precise) by simply rearranging the columns.</p>
+
+<h3 id="one-line-notation">One-Line Notation</h3>
+<p>A more compact notation can be used in liu of the two-line notation if there is some accepted or implied total order $&lt;_S$ of $S$. In this case there is no need to write the first line as it is implied, giving us the <strong>one-line notation</strong>:</p>
+
+\[\begin{gather*}
+\sigma=\begin{pmatrix}\sigma (s_{1})&amp;\sigma (s_{2})&amp;\cdots&amp;\sigma (s_{i})&amp;\cdots &amp;\sigma (s_{n})\end{pmatrix}\\
+i&lt;j\implies s_i&lt;_Ss_j
+\end{gather*}\]
+
+<details>
+<summary>Example</summary>
+For example, we know there is a natural ordering of the positive integers (i.e. $1,2,3,\cdots$) and so we can rewrite our previous example permutation as:
+
+$$\sigma=\underbrace{\begin{pmatrix}1&amp;2&amp;3\\3&amp;1&amp;2\end{pmatrix}}_{\text{two-line}}=\underbrace{\begin{pmatrix}3&amp;1&amp;2\end{pmatrix}}_{\text{one-line}}$$
+
+</details>
+<p></p>
+<p>You’ll notice that in this notation, our active permutations looks similar to passive permutations, i.e. an arrangement of the elements of a set.</p>
+
+<p class="notice--info">Unlike the two-line notation, this notation is unique (up to whatever the ordering of $S$ is).</p>
+
+<h2 id="symmetric-group">Symmetric Group</h2>
+<p>Under function composition, the set of all permutations of a set $S$ forms a group called the <strong>symmetric group</strong> of $S$:</p>
+
+\[\begin{gather*}
+\text{Sym}(S)=(G,\circ)\\
+G=\{\sigma\in S\times S\mid\sigma\text{ is a bijection}\}
+\end{gather*}\]
+
+<p><em>Where $\circ$ denotes function composition over $S\times S$.</em></p>
+
+<p>That this is indeed a group can be seen from the following 4 facts:</p>
+
+<ul>
+  <li>Function composition is <strong>associative</strong>.</li>
+  <li>The <strong>identity</strong> function is a permutation.</li>
+  <li>Because they are bijections, every permutation has an <strong>inverse</strong> which are also permutations since $S=\text{domain}=\text{codomain}$.</li>
+  <li>The composition of a bijection with a bijection is also bijection and, because $S=\text{domain}=\text{codomain}$, we have that permutations are <strong>closed</strong> under function composition.</li>
+</ul>
+
+<h3 id="notation-1">Notation</h3>
+<p>When talking about symmetric groups in general, it is common to denote the symmetric group of an $n$ element set as $S_n$, with the actual elements of the group being unimportant as they are all group isomorphic.</p>
+
+<h2 id="counting-permutations">Counting Permutations</h2>
+<p>The number of different permutations of a set (i.e. the cardinality of it’s symmetric group) is one of the most, arguably <em>the</em> most, fundamental principles of combinatorics.</p>
+
+<p>Note that for a finite set with $n$ elements, we have $n$ choices for what to map the first element to, $n-1$ choices for the second element, and so on until we reach the $n$th element which has only $1$ choice left to map to.</p>
+
+<p>Thus, by the <a href="/principle-of-counting">principle of counting</a>, the number of distinct permutations of an $n$ element set $S$ is given by the <a href="\superfactorial-and-hyperfactorial">factorial</a><sup id="fnref:f1" role="doc-noteref"><a href="#fn:f1" class="footnote" rel="footnote">1</a></sup>:</p>
+
+\[|\text{Sym}(S)|=n(n-1)(n-2)\cdots3\cdot2\cdot1=n!\]
+
+<h3 id="infinite-sets">Infinite Sets</h3>
+<p>The number of permutations of a set, and thus the factorial, can be generalized to infinite cardinals. That is, given an infinite set $S$ with cardinality $|S|=\kappa$:</p>
+
+\[|\text{Sym}(S)|=\kappa^\kappa=2^\kappa=|\mathcal{P}(S)|\]
+
+<h2 id="generalizations">Generalizations</h2>
+<p>We now detail some generalizations of passive permutations which may serve useful in solving combinatorial problems.</p>
+
+<h3 id="partial-permutations">Partial Permutations</h3>
+<p>A <strong>$k$-permutation</strong> of an $n$ element set $S$ is a sequence of $k$ distinct elements of $S$, with $k\le n$:</p>
+
+\[f:[1..k]\to S,\,\,\,\,\,\,i\not=j\Rightarrow\sigma(i)\not=\sigma(j)\]
+
+<p>The number of different $k$-permutations a set with $n$ elements has is denoted $_nP_k$, or more commonly in statistics as <code class="language-plaintext highlighter-rouge">nPr(n,k)</code>. Via the principle of counting, it is given by:</p>
+
+\[_nP_k=n(n-1)(n-2)\cdots(n-k+1)=n^{\underline {k}}\]
+
+<p>Which we can see is just the $k$th falling factorial of $n$. Another way to see this is to recognize that there are $\binom{n}{k}$ <a href="\binomial-coefficient">combinations</a> of $k$ elements each with $k!$ permutations, giving us:</p>
+
+\[_nP_k=\binom{n}{k}k!=\frac{n!}{(n-k)!k!}k!=\frac{n!}{(n-k)!}=n^{\underline{k}}\]
+
+<h3 id="multiset-permutations">Multiset Permutations</h3>
+<p>Given a multiset $S$ of size $n$, a <strong>multiset permutation</strong> is a sequence of $S$ in which each element $s_i$ appears exactly as many times as is their multiplicity $k_i$:</p>
+
+\[f:[1..n]\to S,\,\,\,\,\big|\{i\mid f(i)=s_i\}\big|=k_i\]
+
+<p>The number of different multiset permutations a multiset $S$ of size $n$ has is simply $n!$ divided by the number of permutations of identical elements, i.e. the factorial of each element’s multiplicity:</p>
+
+\[\frac{n!}{k_1!k_2!\cdots k_r!}=\binom{n}{k_1,k_2,\cdots,k_r}\]
+
+<p><em>Where the number of distinct elements in $S$ is $r$.</em></p>
+
+<p>You’ll notice that this is equivalent to the <a href="/binomial-coefficient#multinomial-coefficient">multinomial coefficient</a>, which gives the number of different ways to split a set of $n$ elements into groups of $k_1,k_2,\cdots,k_r$.</p>
+
+<h3 id="partial-multiset-permutations">Partial Multiset Permutations</h3>
+<p>A mixture of the two previous variants, a partial multiset permutation of length $k$ is called a <strong>$k$-multiset permutation</strong>. That is, a sequence of length $k$ on a multiset $S$ where no element $s_i$ appears more times than its multiplicity $k_i$:</p>
+
+\[f:[1..k]\to S,\,\,\,\,\big|\{i\mid f(i)=s_i\}\big|\le k_i\]
+
+<p>To my knowledge, however, there is no concise formula to count these permutations.</p>
+
+<!-- https://math.stackexchange.com/questions/1395657/on-counting-and-generating-all-k-permutations-of-a-multiset -->
+
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:f1" role="doc-endnote">
+      <p>Note that $\vert\text{Sym}(S)\vert$ denotes the cardinality of the symmetric group’s underlying set, not of $\text{Sym}(S)$ which is just an ordered pair. <a href="#fnref:f1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>]]></content><author><name>Ozaner Hansha</name></author><category term="posts" /><category term="math" /><category term="combinatorics" /><summary type="html"><![CDATA[Notes on the definition, notation, and variants of the permutation.]]></summary></entry><entry><title type="html">Autonomous Differential Equations</title><link href="https://ozaner.github.io/autonomous-equations/" rel="alternate" type="text/html" title="Autonomous Differential Equations" /><published>2019-08-10T00:00:00+00:00</published><updated>2019-08-10T00:00:00+00:00</updated><id>https://ozaner.github.io/autonomous-equations</id><content type="html" xml:base="https://ozaner.github.io/autonomous-equations/"><![CDATA[<h2 id="definition">Definition</h2>
+<p>An ODE is called <strong>autonomous</strong> if it is independent of it’s independent variable $t$. This is to say an explicit $n$th order autonomous differential equation is of the following form:</p>
+
+\[\frac{d^ny}{dt}=f(y,y',y'',\cdots,y^{(n-1)})\]
+
+<p>ODEs that <em>are</em> dependent on $t$ are called <strong>non-autonomous</strong>, and a system of autonomous ODEs is called an <strong>autonomous system</strong>.</p>
+
+<!--more-->
+
+<h3 id="solvability">Solvability</h3>
+<p>Despite this simplifying restriction, only first order autonomous equations are solvable in general. Second order autonomous equations are reducible to first order ODEs and can be solved in specific cases. Autonomous equations of higher orders, however, are no more solvable than any other ODE.</p>
+
+<h2 id="first-order-equations">First Order Equations</h2>
+<h3 id="general-solution">General Solution</h3>
+<p>Note that any explicit first order autonomous equation:</p>
+
+\[\frac{dy}{dt}=h(y)\]
+
+<p>is <a href="/separable-equations"><strong>separable</strong></a> and so their solution sets are given by their <strong>equilibrium points</strong>, i.e. the roots of $h(y)$, as well as the solutions to the following integral equation:</p>
+
+\[\int\frac{1}{h(y)}\,dy=t+C\]
+
+<p><em>Where $C$ is the constant of integration.</em></p>
+
+<div class="notice--info">
+  Note that the following four sections only consider the real solutions to real valued autonomous ODEs.
+</div>
+
+<details><summary><h3 class="inline">Limiting Behavior of Solutions</h3></summary>
+<p>Recall that a continuous function $f(y)$ can only change signs after passing through a zero. However, due to the Picard–Lindelöf theorem, no non-equilibrium solution $y$ to the ODE $f(y)$ can pass through an equilibrium point. This means their derivative can't pass through zero, and so the solution is always increasing/decreasing:</p>
+
+<!-- And so, all non-equilibrium solutions are not only bound by their surrounding equilibrium solutions, but must also be monotone functions: -->
+
+<!-- ![time](/assets/images/math/autonomous-equations/behavior1.png?style?=centerme){:width="550px"} -->
+
+<img src="/assets/images/math/autonomous-equations/behavior1.png" alt="monotone" class="align-center" />
+
+<p>Further, all non-equilibrium solutions approach the nearest equilibrium point or, if none bound it, approach infinity:</p>
+
+<!-- ![time](/assets/images/math/autonomous-equations/behavior.png?style?=centerme) -->
+
+<img src="/assets/images/math/autonomous-equations/behavior.png" alt="equilibria" class="align-center" />
+
+<p>And so, more formally, for any solution $y(t)$ to an autonomous equation $f(y)$ we have the following for an arbitrary point $t_0$ in solution's domain:</p>
+
+<ul>
+    <li>if $f(y(t_0))=0$ then $y(t)$ is a equilibrium solution.</li>
+    <li>if $f(y(t_0))&gt;0$ then $y(t)$ is increasing and, as $t\to\infty$, tends to the first equilibrium solution greater than $y(t_0)$ or, if none exist, tends to $\infty$.</li>
+    <li>if $f(y(t_0))&lt;0$ then $y(t)$ is decreasing and, as $t\to\infty$, tends to the first equilibrium solution lesser than $y(t_0)$ or, if none exist, tends to $-\infty$.</li>
+</ul>
+
+<div class="notice--info">
+  Note that the limiting behavior is reversed when $t\to-\infty$, we can see this by simply negating the ODE. Also note that this behavior applies only to solutions that satisfy Picard–Lindelöf.
+</div>
+</details>
+
+<details><summary><h3 class="inline">Phase Line</h3></summary>
+<p>A simple consequence of autonomous ODE's being time independent is that the slopes of the slope field are the same for any time $t$:</p>
+
+<!-- ![time](/assets/images/math/autonomous-equations/time-invariance.png?style?=centerme){:width="550px"} -->
+
+<img src="/assets/images/math/autonomous-equations/time-invariance.png" alt="time-invariance" class="align-center" />
+
+<p>As a result, the graph is redundant in the x-axis and can be encapsulated by a 1-dimensional line parallel to the y-axis. A simplified version of such a plot is called a <b>phase line</b>:</p>
+
+<!-- ![triple](/assets/images/math/autonomous-equations/triple-graph.png?style?=centerme) -->
+
+<img src="/assets/images/math/autonomous-equations/triple-graph.png" alt="triple-graph" class="align-center" />
+
+<p>As we can see, the phase line denotes the equilibrium solutions (i.e. the roots of $f(y)$) with a filled in circle while denoting the intervals with increasing/decreasing solutions (i.e. the intervals where $f(y)$ is above/below the $y$-axis) with an up/down arrow.</p>
+
+<p>Phase lines are useful tools in visualizing the properties of particular solutions to autonomous equations. Just by seeing where a solution falls in it, we can tell whether it is increasing, decreasing, or an equilibrium solution. We can also surmise its limiting behavior since it will approach the nearest equilibrium point in the direction it is growing/shrinking. And, if there is no such equilibrium, the solution must grow unbounded.</p>
+<p></p>
+</details>
+
+<details><summary><h3 class="inline">Classification of Equilibria</h3></summary>
+<p>As a quick refresher, the equilibria of a first order ODE can be put into three catagories:</p>
+
+<ul>
+    <li><b>Stable</b>: Solutions sufficiently close to this equilibrium will asymptotically approach it as $t\to\infty$.</li>
+    <li><b>Unstable</b>: Solutions sufficiently close to this equilibrium will diverge from it.</li>
+    <li><b>Semi-stable</b>: Solutions sufficiently close on one side of this equilibrium will asymptotically approach it as $t\to\infty$, but solutions on the other side will diverge from it.</li>
+</ul>
+
+<p>Thanks to the limiting behavior of solutions we discussed earlier, classifying the equilibria of an autonomous equation is as easy as spotting the pattern on its phase line:</p>
+
+<!-- ![equilibria](/assets/images/math/autonomous-equations/equilibria.png?style?=centerme) -->
+
+<img src="/assets/images/math/autonomous-equations/equilibria.png" alt="equilibria" class="align-center" />
+
+<p>If the surrounding arrows of an equilibrium point point towards it, it is stable (a sink). If they point away from it, it is unstable (a source). And if they point in any other combination, it is semi-stable (a node).</p>
+
+<b>First Derivative Test</b>
+<br />
+For any equilibrium point $y_0$ of an autonomous ODE $f(y)$ we have the following:
+
+<ul>
+    <li>if $f'(y_0)&lt;0$ then $y_0$ is stable (a sink).</li>
+    <li>if $f'(y_0)&gt;0$ then $y_0$ is unstable (a source).</li>
+    <li>if $f'(y_0)=0$ then the test gives us no information.</li>
+</ul>
+</details>
+
+<details><summary><h3 class="inline">Bifurcations</h3></summary>
+<!-- Has a definition of topologically equivalent
+https://kurser.math.su.se/pluginfile.php/4075/mod_resource/content/0/GenericHopfBifurcation.pdf -->
+
+<p>Recall that a <b>bifurcation</b> of a paramaterized family of ODEs $y'=f_\mu(t,y)$ occurs at $\mu=\mu_0$ when the solution set of $f_{\mu_0}(t,y)$ has a different topology than solution sets for values of $\mu$ arbitrarily close to $\mu_0$.</p>
+
+<p>In the case of a family of first order autonomous equations with parameter $\mu$:</p>
+
+$$y'=f_\mu(y)$$
+
+<p>the only kind of bifurcations that can occur are those that change the number/stability of equilibria. And so to visualize these changes, we draw a <b>bifurcation diagram</b> consisting of the following set of points $\mathfrak{B}$ on the $\mu y$ plane:</p>
+
+$$\mathfrak{B}=\{(\mu,y)\in\mathbb R^2\mid f_\mu(y)=0\}$$
+
+<img src="/assets/images/math/autonomous-equations/bifurcation.png" alt="bifurcation" class="align-center" />
+
+<!-- BIFRUCATION DIAGRAM HERE + 3 values of MU around VALUE
+somethig like this:
+http://sosmath.com/diffeq/first/bifurcation/bifurcation.html -->
+
+<p>This is a graph of every equilibrium point for every value of $\mu$ and, like a phase line, it makes it easier to spot values and behaviors of interest. In fact, you'll notice that for any particular parameter $\mu_0$, the line $\mu=\mu_0$ is the phase line of the equation $y'=f_{\mu_0}(y)$. You'll also notice that instead of labeling <i>intervals</i> of increasing/decreasing, we shade <i>sectors</i> of increasing/decreasing.</p>
+
+<p>The <b>bifurcation values</b> of the family are simply the values of $\mu$ for which the number/stability of equilibria change. In this case $\mu=0$ is one such value because for $\mu$ after this there are now 2 equilibria rather than 1. This particular type of bifurcation is called a pitchfork bifurcation, and there are other types as well.</p>
+
+<b>Sketching Bifurcation Diagrams</b><br />
+<p>We can graph the equilibria by setting $f_\mu(y)=0$ and solving for $y$ in terms of $\mu$. We must be careful, though, to not lose any points due to things like division by zero.</p>
+
+<p>To shade the sectors appropriately, we simply plug a point from each sector into the differential equation and label it increasing if it is positive and decreasing if it is negative (i.e. we perform the first derivative test). Note that this test will always be conclusive because the only points that won't be either positive or negative, i.e. zero, are the equilibria.</p>
+
+<!-- First we pick a parameter $\mu_0$ whose phase line that goes through as many sectors as possible, to minimize the number of values we need to check. Then, we find the equilibria of $f_{\mu_0}(y)$ as well as classify them. A quick way to do this is the first derivative test mentioned above, although this doesn't work on nodes.</p> -->
+
+<!-- <p>Armed with this knowledge, we can now shade the areas directly above and below the tested equilibria depending on what classification we found. We repeat this process with other values of $\mu$ until we have all sectors shaded.</p> -->
+<div class="notice--info">
+  Here is a useful <a href="http://www.scholarpedia.org/article/Bifurcation"> article</a> and <a href="https://www.math.univ-toulouse.fr/~gfaye/ENS11/chap_bif.pdf">paper</a> on bifurcations.
+</div>
+</details>
+
+<h2 id="second-order-equations">Second Order Equations</h2>
+<p>As mentioned earlier, higher order autonomous equations are not generally solvable. That said, there are some methods that may work in particular cases. Below we detail one common one for second order autonomous equations.</p>
+
+<h3 id="order-reduction">Order Reduction</h3>
+<p>A useful method of solving second order autonomous ODEs is expressing them as first order ODEs. We do this by first letting $v=y’$ so that we have:</p>
+
+\[\frac{d^2y}{dt^2}=f(y,v)\]
+
+<p>Now note that, due to the chain rule, we can write:</p>
+
+\[\frac{d^2y}{dt^2}=\frac{dv}{dy}\frac{dy}{dt}=\frac{dv}{dy}v\]
+
+<p>Allowing us to express our original equation as the following first order ODE:</p>
+
+\[\frac{dv}{dy}v=f(y,v)\]
+
+<p>If this ODE is solved, we’ll be left with a solution $v(y)$ which we can then use to solve the following first order autonomous equation:</p>
+
+\[\frac{dy}{dt}=v(y)\]
+
+<p class="notice--info">If we make certain assumptions about the function $f$, like it being separable or dependent only on $y$, we can obtain more <a href="https://calculus.subwiki.org/wiki/Second-order_first-degree_autonomous_differential_equation">explicit solutions</a> for second order autonomous equations.</p>
+
+<!-- ## Autonomous System
+<details><summary><h3 class="inline">Phase Plane</h3></summary>
+<p><i>Note that this section only considers real solutions to real valued autonomous systems.</i></p>
+
+<p>Similar to phase lines, we can represent the behavior of solutions to a system of 2 autonomous equations by way of a <b>phase plane</b>:</p>
+
+HERE IS THE PHASE PLANE
+
+<p>Each point in the plane cooresponds to a particular initial condition $(x_0,y_0)$.</p>
+
+<p>As you can see, due to the absence of a time dimension, the direction the solution evolves in as time increases is usually denoted by an arrow.</p>
+
+<p>When Picard-Lindeloff is in play, no two solutions of autonomous systems can solve the same IVP. This is reflected in the phase plane as the fact that no solution can cross over another.</p> -->
+
+<!-- <p>This leads to only 3 types of solutions on the phase plane</p> -->
+
+<!-- <p><i>Note that the phase line and phase plane can be extended to any number of dimensions depending on the number $n$ of differential equations in the system. This forms an $n$-dimensional <b>phase space</b>. Although, past 3 dimensions, the diagram stops being a useful visualization.</i></p>
+</details>
+
+also show that this is equivalent to a first order general ODE or somethign like seond order ode relatinship blah. -->]]></content><author><name>Ozaner Hansha</name></author><category term="posts" /><category term="math" /><category term="analysis" /><category term="differential-equations" /><summary type="html"><![CDATA[An overview of the class of differential equations that are invariant over time.]]></summary></entry><entry><title type="html">Separable Differential Equations</title><link href="https://ozaner.github.io/separable-equations/" rel="alternate" type="text/html" title="Separable Differential Equations" /><published>2019-07-09T00:00:00+00:00</published><updated>2019-07-09T00:00:00+00:00</updated><id>https://ozaner.github.io/separable-equations</id><content type="html" xml:base="https://ozaner.github.io/separable-equations/"><![CDATA[<h2 id="definition">Definition</h2>
+<p>A first order differential equation is called <strong>separable</strong> if the derivative of $y$ can be expressed as the product of a function dependent on $t$ and function dependent on $y$:</p>
+
+\[\frac{dy}{dt}=f(t,y)=g(t)h(y)\]
+
+<p><em>where both $g(t)$ and $h(y)$ are continuous functions.</em></p>
+
+<!--more-->
+
+<h3 id="autonomous-equations">Autonomous Equations</h3>
+<p>Note that in the special case that $g(t)=1$, the separable equation is independent of $t$ and is thus a first order <a href="\autonomous-equations"><strong>autonomous equation</strong></a>.</p>
+
+<!-- Autonomous differential equations are ones that are independent of $t$. Instead they are dependent only on $y$ and, for higher order equations, $y$'s derivatives. -->
+
+<h2 id="solutions-by-integration">Solutions by Integration</h2>
+<p>The reason differential equations of the above form are interesting is because they are equivalent to the following (hopefully simple) integral equation:</p>
+
+\[\int\frac{1}{h(y)} \,dy=\int g(t) \,dt\]
+
+<p>which, when computed, will yield a family of <em>implicit solutions</em> to the differential equation (which can possibly be solved for a family of <em>explicit solutions</em>). We call this technique for solving differential equations the <strong>separation of variables</strong>.</p>
+
+<details class="bordered">
+<summary><strong>Proof</strong></summary>
+
+$$\begin{align*}
+\frac{dy}{dt}&amp;=g(t)h(y)\\
+\frac{1}{h(y)}\frac{dy}{dt}&amp;=g(t)&amp;\text{(algebra)}\\
+\int\frac{1}{h(y)}\frac{dy}{dt}\,dt&amp;=\int g(t)\,dt&amp;\text{(integrate with $dt$)}\\
+\int\frac{1}{h(y)}\,dy&amp;=\int g(t)\,dt&amp;\text{(algebra)}
+\end{align*}$$
+
+<!-- <i>Note that for this proof we used non-standard analysis, which uses the hyperreal numbers to define derivatives and integrals. In particular, since integration is just a infinite summation and $\frac{dy}{dt}$ is just the ratio of infinitesimals, our cancellation of $dt$ in the last step was justified.</i> -->
+<i>In the last step we multiply $\frac{dy}{dt}$ by $dt$ to get $dy$. This can be more directly justified using non-standard analysis where infinitesimal quantities are meaningful.</i>
+</details>
+
+<h2 id="equilibrium-solutions">Equilibrium Solutions</h2>
+<p>Note that the second step of our proof (where we divided both sides by $h(y)$) is not valid for constant $y_0$ such that $h(y_0)=0$ as division by zero is undefined. As such, we must take special care in checking the roots of $h(y)$. In particular, we note that these roots are actually solutions to the separable equation since the derivative of a constant is $0$:</p>
+
+\[\frac{d}{dt}y_0=0\,\,\,\,\,\,\,\,\,\,\,\,\,\frac{dy}{dt}=g(t)h(y_0)=0\]
+
+<p><em>For any constant $y_0$ such that $h(y_0)=0$.</em></p>
+
+<p>These constant solutions for $y$, called <strong>equilibrium solutions</strong>, aren’t present in the solution to the integral equation above. And so the <em>entire</em> solution set of a separable equation consists of the roots of $h(y)$ as well as the solutions of the integral equation.</p>
+
+<!-- The solutions obtained by the separation of variables aren't the only ones. All the roots of $h(y)$ are also solutions to the separable differential equation. This is plain to see as for any constant $y_0$ such that $h(y_0)=0$ we have:
+
+$$\frac{d}{dt}y_0=0\,\,\,\,\,\,\,\,\,\,\,\,\,\frac{dy}{dt}=g(t)h(y_0)=0$$
+
+The reason these constant solutions for $y$, called **equilibrium solutions**, must be accounted for separately is because the left hand side of the integral equation:
+
+$$\int\frac{1}{h(y)}\,dy$$
+
+is undefined for $y$ such that $h(y)=0$ since division by zero is undefined.
+
+As such, the *entire* solution set of a separable equation consists of both the roots of $h(y)$ as well as the solutions of the integral equation. -->]]></content><author><name>Ozaner Hansha</name></author><category term="posts" /><category term="math" /><category term="analysis" /><category term="differential-equations" /><summary type="html"><![CDATA[An overview of separable differential equations]]></summary></entry><entry><title type="html">Relations</title><link href="https://ozaner.github.io/relations/" rel="alternate" type="text/html" title="Relations" /><published>2019-03-17T00:00:00+00:00</published><updated>2019-03-17T00:00:00+00:00</updated><id>https://ozaner.github.io/relations</id><content type="html" xml:base="https://ozaner.github.io/relations/"><![CDATA[<p>Relations are mathematical objects used to encode $n$-way relationships between elements of the same or different sets (e.g. there is a two way relationship between $2$ and $5$ in that $2&lt;5$). Some important types of relations include partial orders, equivalence relations, and functions.</p>
+
+<!-- Relations are some of the most fundamental objects to set theory and mathematics as a whole. They allow us to formalize the relationships between different mathematical objects and concepts in the broadest sense.  -->
+
+<!-- Relations with certain properties can be further collected to form particular mathematical structures like fields, ordered sets, and vector spaces who themselves can be studied. -->
+
+<p>Some examples of relations include:</p>
+<ul>
+  <li>$x\le y$ Less than or equal to</li>
+  <li>$\mathbf v\perp\mathbf u$ Orthogonality</li>
+  <li>$x^2$ Square function</li>
+  <li>$n\mid m$ Divisibility</li>
+</ul>
+
+<!--more-->
+
+<!-- We can call a predicate with $n\ge2$ free variables a **relationship** between those variables. That is, given a particular choice of $n$ variables, the relationship $P$ may or may not hold:
+
+$$P(x_1,x_2,x_3,\cdots,x_n)$$
+
+If we limit the domain of each variable $x_i$ in the predicate as belonging to some corresponding set $S_i$, we can define the solution set $G$ to the relationship $P$ as follows:
+
+$$G=\{(x_1,x_2\cdots,x_n)\in S_1\times S_2\times\cdots\times S_n\mid P(x_1,x_2,\cdots,x_n)\}$$
+
+We can now extend the idea of relationships to set theory by constructing a **relation** between those $n$ sets which will be characterized by the solution set $G$, commonly called its **graph**. -->
+
+<h2 id="definition">Definition</h2>
+<p>An <strong>$n$-ary relation</strong> $R$ is an ordered pair of an $n$-ary <a href="\cartesian-product">Cartesian product</a> $\prod_{i=1}^n$ and a subset of that product $G\text{:}$</p>
+
+\[R\equiv\left(\prod_{i=1}^nS_i,G\right)\]
+
+<p>The set $S_i$ is called the $i$th <strong>domain</strong> of $R$ and the subset $G$ is called the <strong>graph</strong> of $R$. We can always extract the domains of $R$ from the Cartesian product by <a href="\cartesian-product#cartesian-factorization">factoring</a> them out.</p>
+
+<!-- Note that this implies that (for $n\gt1$) any $n$-ary relation can also be considered an $(n-1)$-ary relation. That said, there is always a maximum $n$ for which an $n$-ary relation can be considered (i.e. the number of prime Cartesian factors). -->
+
+<p class="notice--info">In terms of Cartesian factorization, the $i$th domain of an $n$-ary relation $R$ is given by $\operatorname{CF}_i^n(\pi_1(R))$</p>
+
+<p>When the domains of the relation are understood from context, it is common for people to simply identify the relation by its graph. This is analogous to identifying an algebraic structure with just its underlying set.</p>
+
+<!-- #### Indexed & Infinitary Relations
+Note that, since we have already defined [indexed Cartesian products](\cartesian-product#indexed--infinitary-products), this definition of relations covers infinitary relations (i.e. relations with an infinite number of arguments). The arity of such a relation is, as in the finite case, the cardinality of the index set of the Cartesian product.
+
+While first order logic doesn't support predicates with an infinite number of free variables, we can still salvage this connection by simply considering the variable to be the list as a whole rather than its infinite components.
+
+$$P(x_1,x_2,\cdots)\rightarrow P(\{x_i\}_{i\in I})$$
+
+*That said there are some logics, namely [infinitary logic](https://plato.stanford.edu/entries/logic-infinitary/), that allow for predicates with a countably infinite number of free variables.* -->
+
+<h3 id="existence-in-zfc">Existence in ZFC</h3>
+<p>Because <a href="/cartesian-product#existence-in-zfc">Cartesian products exist</a>, invoking the axiom of subset tells us that their subsets exist too (i.e. graphs). This, combined with the <a href="/n-tuples#existence-in-zfc">existence of $n$-tuples</a>, is enough to conclude that relations must also exist.</p>
+
+<h3 id="simultaneity-of-arity">Simultaneity of Arity</h3>
+<p>Recall that any $n$-ary Cartesian product can be <a href="\cartesian-product#simultaneity-of-arity">simultaneously interpreted</a> as a $k$-ary product where $1\le k\le n$. Likewise, this means that an $n$-ary relation can be interpreted as a $k$-ary relation:</p>
+
+\[R=\left(\prod_{i=1}^nS_i,G\right)=\left(\prod_{i=1}^kU_i,G\right)\]
+
+<p>Where the $k$-ary product of domains is given by:</p>
+
+\[\prod_{i=1}^kU_i=\underbrace{\left(\prod^{n-k+1}_{i=1}S_i\right)}_{U_1}\times\underbrace{S_{n-k+2}}_{U_2}\times\cdots\times\underbrace{S_n}_{U_k}\]
+
+<!-- #### Large Relations & Proper Classes
+
+some solution sets are to big to be sets how to phrase that. generalize the reelation
+
+predicate and free vairables but not bounded by some domain. -->
+
+<h2 id="notation">Notation</h2>
+<p>Relations are very fundamental mathematical objects and thus have special notation associated to them. Below are common notations for denoting that $n$-elements are related by some relation, i.e. that a given tuple is in the graph $G$ of a relation $R$:</p>
+
+<h3 id="n-ary-relations">$n$-ary Relations</h3>
+<p>Given an $n$-ary relation $R$, it is common to write the left-hand statement in place of the more formal right-hand one:</p>
+
+\[Rx_1x_2\cdots x_n \equiv (x_1,x_2,\cdots,x_n)\in G\]
+
+<h3 id="binary-relations">Binary Relations</h3>
+<p>While we could use $Rxy$ for binary relations as above, it is often more convenient to write:</p>
+
+\[xRy\equiv (x,y)\in G\]
+
+<p class="notice--info">This notation is ubiquitous, for example: $3\le5$, $ABC \cong ADC$, $\mathbf v\perp\mathbf u$, etc…</p>
+
+<h2 id="empty-universal-and-identity-relations">Empty, Universal, and Identity Relations</h2>
+<h3 id="empty-relation">Empty Relation</h3>
+<p>An $n$-ary <strong>empty relation</strong> is a relation whose graph is the empty set, i.e. any relation of the form:</p>
+
+\[E=\left(\prod_{i=1}^nS_i,\emptyset\right)\]
+
+<p>Thus no combination of elements of $E$’s domains satisfy it:</p>
+
+\[\left(\forall(x_1,x_2,\cdots,x_n)\in\prod_{i=1}^nS_i\right)\neg Ex_1x_2\cdots x_n\]
+
+<p>Note that if any one of the domains $S_i=\emptyset$, then the relation is necessarily an empty relation. This is because the <a href="/cartesian-product#empty-set">zero property of the Carteisan product</a> means that one of the sets $S_i$ being empty forces the entire product to be empty along with, by extension, any subset of that product.</p>
+
+<!-- The corresponding relationship to such a relation is simply one that is never satisfied by any combination of elements $x_i$ from the domains $S_i$:
+
+$$\left(\forall \{x_i\}_{i=1}^n\in \prod_{i=1}^nS_i\right)\ \neg P(x_1,x_2,x_3,\cdots,x_n)$$ -->
+
+<h3 id="universal-relation">Universal Relation</h3>
+<p>Opposite to an empty relation, a universal relation is one whose graph includes every element of the Cartesian product of its domains:</p>
+
+\[U=\left(\prod_{i=1}^nS_i,\prod_{i=1}^nS_i\right)\]
+
+<p>Thus every combination of elements of $U$’s domains satisfy it:</p>
+
+\[\left(\forall(x_1,x_2,\cdots,x_n)\in\prod_{i=1}^nS_i\right) Ux_1x_2\cdots x_n\]
+
+<h3 id="identity-relation">Identity Relation</h3>
+<p>An identity relation is a binary relation on a set where each element is only related to itself:</p>
+
+\[I=\left(S\times S,\{(x,x)\mid x\in S\}\right)\]
+
+<p>Thus the identity relation satisfies the following property:</p>
+
+\[\forall x,y\in S\ \left(xIy\iff x=y\right)\]
+
+<!-- Unlike the empty and universal relations which can be defined for any Cartesian product, the identity relation can only be defined as a *relation on a set* (see below). -->
+
+<h2 id="properties-of-binary-relations">Properties of Binary Relations</h2>
+<p>The most common type of relations are binary. This is in part due to the fact that many higher arity relations can be broken up into a collection of binary relations.</p>
+
+<!-- This is in part because many relations can be [*curried*](https://en.wikipedia.org/wiki/Currying) into several different binary relations -->
+
+<p>A binary relation on two different sets $A$ and $B$ is called <strong>heterogenous</strong> when $A\not=B$ and <strong>homogenous</strong> when $A=B$. Homogenous relations are also called <strong>relations on a set</strong>.</p>
+
+<p>Below is a list of common classifications of binary relations based on what properties they satisfy.<sup id="fnref:f1" role="doc-noteref"><a href="#fn:f1" class="footnote" rel="footnote">1</a></sup> In all the definitions below we will let $R=(A\times B,G)$ where $G\subseteq A\times B$:</p>
+
+<h3 id="uniqueness-properties">Uniqueness Properties</h3>
+
+<details>
+<summary><strong>Injective</strong></summary>
+A relation is called injective if for all $b\in B$, the $a\in A$ is unique in the expression $aRb$. More formally, $R$ is injective if:
+
+$$\forall a_1,a_2\in A, \forall b\in B \left(a_1Rb\wedge a_2Rb\implies a_1=a_2\right)$$
+
+Because of this property, injective relations are also called <b>left-unique</b>.
+<p></p>
+</details>
+
+<details>
+<summary><strong>Functional</strong></summary>
+A relation is functional if for all $a\in A$ on the left side, the $b\in B$ on the right is unique. Relations that fulfill this property are called <b>functions</b> and are said to have a unique output $b$ for a given input $a$. Formally this means:
+
+$$\forall a\in A, \forall b_1,b_2\in B \left(aRb_1\wedge aRb_2\implies b_1=b_2\right)$$
+
+Similar to injective relations, a functional relation is also called <b>right-unique</b>.
+</details>
+
+<!-- <details>
+<summary><strong>One-to-One</strong></summary>
+One-to-One functions are relations that are both functional and injective. These functions map every element in their domain to a unique element in the range. These are also called <b>injective functions</b> because being functional is implied in the classification 'function'.
+</details> -->
+
+<h3 id="totality-properties">Totality Properties</h3>
+
+<details>
+<summary><strong>Left-Total</strong></summary>
+A left-total relation means that for every element in $A$ there is at least one element in $B$ that it is related to:
+
+$$(\forall a\in A,\exists b\in B)\ aRb$$
+
+Note that all functions are automatically left-total, but not all left-total relations are functions.
+<p></p>
+</details>
+
+<details>
+<summary><strong>Surjective</strong></summary>
+A relation is surjective if every element in $B$ is related to at least one element in $A$:
+
+$$(\forall b\in B,\exists a\in A)\ aRb$$
+
+Similar to left-total relations, surjective relations are also called <b>right-total</b>. When a function is both injective and surjective it forms a bijection.
+</details>
+
+<h3 id="homogenous-properties">Homogenous Properties</h3>
+<p>The following properties only apply to homogenous relations, i.e. $A=B=X$.</p>
+<details>
+<summary><strong>Reflexive and Irreflexive</strong></summary>
+A relation is <b>reflexive</b> if all elements relate to themselves:
+
+$$(\forall x\in X)\ xRx$$
+
+Some example of this are the less than or equal to $\le$ and the divides $\mid$ relations. Relations that don't relate <i>any</i> element to themselves are called <b>irreflexive</b>:
+
+$$(\forall x\in X)\ \neg(xRx)$$
+
+An example of this is the $\lt$ relation.
+<p></p>
+</details>
+
+<details>
+<summary><strong>Symmetric</strong></summary>
+A relation is symmetric if $xRy$ implies $yRx$ as well:
+
+$$\forall x,y\in X \left(xRy \implies yRx\right)$$
+
+Some examples of this include the proportionality $\propto$ of functions and similarity $\sim$ of geometric objects.
+<p></p>
+</details>
+
+<details>
+<summary><strong>Anti-Symmetric</strong></summary>
+A relation is anti-symmetric if $xRy$ and $yRx$ imply $x=y$:
+
+$$\forall x,y\in X \left(xRy\wedge yRx \implies x=y\right)$$
+
+All partial orders satisfy this property, e.g. $\le$.
+<p></p>
+</details>
+
+<details>
+<summary><strong>Transitive</strong></summary>
+A relation is transitive if $xRy$ and $yRz$ means $xRz$:
+
+$$\forall x,y,z\in X \left(xRy \wedge yRz\implies xRz\right)$$
+
+All partial orders and equivalence relations, like $\le$ and $\sim$, are transitive.
+<p></p>
+</details>
+
+<details>
+<summary><strong>Trichotomous</strong></summary>
+A relation is trichotomus if for any two elements $x,y\in X$ only one of the following 3 options holds: $xRy$, $yRx$, or $x=y$. More formally:
+
+$$(\forall x,y\in X)\ (xRy \oplus yRx \oplus x=y) \wedge \neg(xRy \wedge yRx \wedge x=y)$$
+
+The most common example of this is as a property of the real numbers under the $\lt$ or $\gt$ relations. In other words, any real number is either greater than, lesser than, <i>xor</i> equal to any other number. All total orders must satisfy this property.
+</details>
+
+<h2 id="calculus-of-relations">Calculus of Relations</h2>
+<p>Below we include a collection of common transformations and operations on relations along with their associated notation and terminology.</p>
+
+<div class="notice--info">Note that the relational operations of union, subset, etc. mentioned below are not true unions, subsets, etc. as defined. Hence the $ * $ above their symbols. This is because we don't define relations as JUST their graphs but as an ordered pair including it, making the formal definition of these operations a little awkward. That said, when the context is clear, the $ * $ can be omitted.</div>
+
+<details>
+<summary><strong>Union and Intersection</strong></summary>
+The union of two relations $R_1,R_2$ with the same domains $\prod S_i$, and corresponding graphs $G_1,G_2$, is the following relation:
+
+$$R_1\cup^* R_2\equiv \left(\prod S_i,G_1\cup G_2\right)$$
+
+The same goes for the intersection of two relations with the same domains:
+
+$$R_1\cap^* R_2\equiv \left(\prod S_i,G_1\cap G_2\right)$$
+
+And of course, we can generalize the relational union and intersection of to a finite number of relations with the same domains $n$:
+
+$$\bigcup_{i=1}^n{\vphantom{\bigcup}}^* R_i\equiv\left(\prod S_i,\bigcup_{i=1}^n G_i\right)$$
+
+$$\bigcap_{i=1}^n{\vphantom{\bigcup}}^* R_i\equiv\left(\prod S_i,\bigcap_{i=1}^n G_i\right)$$
+
+Here are some examples:
+<ul>
+<li>$&lt;\cup^* I=\le$ The union of less than and the identity relation is less than or equal to.</li>
+<li>$\ge\cap^* &gt;=&gt;$ The intersection of greater than or equal to and greater than is greater than.</li>
+<li>The union of "is father of" and "is mother of" gives "is parent of"</li>
+</ul>
+<p></p>
+</details>
+
+<details>
+<summary><strong>Subrelations</strong></summary>
+A <b>subrelation</b> of $R$ is a relation $R_\downarrow$ with the same domains and whose graph $G_\downarrow$ is a subset of $R$'s graph $G$:
+
+$$R_\downarrow=\left(\prod S_i,G_\downarrow\right)$$
+
+$$R_\downarrow\subseteq^* R\equiv G_\downarrow\subseteq G$$
+
+
+Likewise, a <b>superrelation</b> of $R$ is a relation $R_\uparrow$ with the same domains and whose graph $G_\uparrow$ is a superset of $G$:
+
+$$R_\uparrow=\left(\prod S_i,G_\uparrow\right)$$
+
+$$R_\uparrow\supseteq^* R\equiv G_\uparrow\supseteq G$$
+</details>
+
+<details>
+<summary><strong>Complement</strong></summary>
+The complement of a relation $R$ is denoted $\not R$, and sometimes $\bar R$, and is the set of ordered pairs in $\prod S_i$ that are <i>not</i> in $G$:
+
+$$\not R\equiv \left(\prod S_i,\prod S_i\setminus G\right)$$
+
+Some interesting properties of the complement relation are:
+<ul>
+<li>$\bar{(\not R)}=R$, i.e. the complement of $\not R$ is $R$. Another way to phrase this is that the complement is an <i>involution</i></li>
+<li>$R\cup^* \not R=U$, i.e. the union of a relation with its complement gives the universal relation.</li>
+</ul>
+<p></p>
+Also note that, because $\not R$ contains all the pairs <i>not</i> in $R$, it represents it's logical negation:
+
+$$\left(\forall(x_1,x_2,\cdots,x_n)\in\prod_{i=1}^nS_i\right) \neg Rx_1x_2\cdots x_n\iff\not Rx_1x_2\cdots x_n$$
+
+It is this property of the complement relation that allows us to, for example, replace $\not&gt;$ with $\le$ since they are complements of each other:
+
+$$\neg(2&gt;5)\equiv 2\not&gt;5\equiv 2\le 5$$
+</details>
+
+<!-- <details>
+<summary><strong>Logical Negation of a Relation</strong></summary>
+Notice that negating a relation is equivalent to asserting its complement (assuming both elements being related are in the universal set). Put more formally, if $a\in A$ and $b\in B$:
+
+$$\neg(aRb)\equiv aR^\complement b$$
+
+It is this negating property that allows us to replace statements like $\neg(a\le b)$ with  $a\gt b$.
+</details> -->
+
+<details>
+<summary><strong>Converse</strong></summary>
+<p>The converse of a binary relation $R$ is denoted $R^\top$ and is simply the reverse of $R$. In other words, if $(x,y)$ is in a relation’s graph, then $(y,x)$ is in its converse’s graph. This means the domains must be reversed as well. Formally, for a binary relation $R$:<sup id="fnref:f2" role="doc-noteref"><a href="#fn:f2" class="footnote" rel="footnote">2</a></sup></p>
+
+$$R=\left(A\times B, G\right)$$
+
+It's converse is given by:
+
+$$R^\top=\left(B\times A, G^\top\right)$$
+
+$$G^\top=\{(b,a)\in B\times A\mid (a,b)\in G\}$$
+
+Some interesting properties of conversion are that it respects composition:
+
+$$(R\circ L)^\top=L^\top\circ R^\top$$
+
+and its an involution:
+
+$$(R^\top)^\top=R$$
+
+For example, the converse of the greater than relation $\ge^\top$ is $\le$. Similarly, the converse of the relation "is a child of" is "is a parent of".
+
+<p></p>
+</details>
+
+<details>
+<summary><strong>Composition</strong></summary>
+<p>The composition of two binary relations is the result of applying one after the other. If the first relation is $R_1$, with domain $A\times B$, and the second $R_2$, with domain $B\times C$, their composition is a new relation denoted $R_2\circ R_1$<sup id="fnref:f3" role="doc-noteref"><a href="#fn:f3" class="footnote" rel="footnote">3</a></sup>:</p>
+
+$$R_2\circ R_1=\left(A\times C, G\right)$$
+
+where the graph $G$ is:
+
+$$G=\left\{(a,c)\in A\times C\mid\exists b:(a,b)\in G_1\wedge(b,c)\in G_2\right\}$$
+
+In other words, for $a\in A,c\in C$:
+
+$$a(R_2\circ R_1)c\equiv \left(\exists b\in B\right)aR_1bR_2c$$
+
+Note that relation composition is associative:
+
+$$X\circ (Y\circ Z)=(X\circ Y)\circ Z$$
+
+An intuitive example of relational composition can be found in kinship relations. The composition "is father of" $\circ$ "is parent of" returns the new relation "is grandfather of".
+<p></p>
+</details>
+
+<details>
+<summary><strong>Inverse</strong></summary>
+There are some binary relations $R$ for which there exists a relation $X$ such that:
+
+$$X\circ R=I$$
+
+These relations are called <b>left-invertible</b>. Similarly, when there exists a relation $Y$ such that:
+
+$$R\circ Y=I$$
+
+the relation is called <b>right-invertible</b>. When $R$ is both left and right invertible, it is simply called <b>invertible</b>. And when a relation is invertible, its left and right inverses and converse are all equivalent:
+
+$$R^\top=X=Y$$
+
+And so, we can denote this unique inverse of $R$ as $R^{-1}$.
+<p></p>
+</details>
+
+<details>
+<summary><strong>Closures and Reductions</strong></summary>
+A <b>closure</b> of some relation $R$ is the smallest superrelation of $R$ that satisfies some property.<p></p>
+
+For example the <i>reflexive</i> closure of $R$, denoted $R^=$, is the smallest superrelation of $R$ that is reflexive.<p></p>
+
+A <b>reduction</b> is very similar except it removes the least number of elements from $R$ as necessary in order to have the new relations satisfy some property.<p></p>
+
+For example the <i>irreflexive</i> reduction of $R$, denoted $R^{\not=}$, is the largest subrelation of $R$ that is irreflexive.
+</details>
+
+<!-- footnotes -->
+
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:f1" role="doc-endnote">
+      <p>A combinatorial side note: the number of binary relations on a set of $n$ elements is given by $2^{n^2}$, which is sequence <a href="https://oeis.org/A002416">A002416</a> on the OEIS. Further, the number of binary relations on an $n$ element set that satisfy the other listed properties can also be found on the OEIS, though not all have closed formulae. <a href="#fnref:f1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:f2" role="doc-endnote">
+      <p>All finite relations can be represented by a matrix (or a graph which in turn can be represented by an adjacency matrix). It is interesting to note, then, that the converse is analogous to the matrix transpose, hence the notation. <a href="#fnref:f2" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:f3" role="doc-endnote">
+      <p>You’ll notice that the order of the relations in the notation seems reversed, this is no accident however. The reason for this is that when we define functional composition, it will be just a special case of relational composition and the notation will stay the same. Thus, to make reasoning about relational compositions easier, it may help to simply switch their order in your mind. Also note that composition is analogous to matrix multiplication, which the notation corroborates. <a href="#fnref:f3" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>]]></content><author><name>Ozaner Hansha</name></author><category term="posts" /><category term="math" /><category term="set-theory" /><summary type="html"><![CDATA[Defining relations and key terminology related to them.]]></summary></entry><entry><title type="html">On the Chinese Room Argument</title><link href="https://ozaner.github.io/chinese-room-argument/" rel="alternate" type="text/html" title="On the Chinese Room Argument" /><published>2019-02-11T00:00:00+00:00</published><updated>2019-02-11T00:00:00+00:00</updated><id>https://ozaner.github.io/chinese-room-argument</id><content type="html" xml:base="https://ozaner.github.io/chinese-room-argument/"><![CDATA[<!-- Alternative title: On Searle's 'Minds, Brains, and Programs' -->
+
+<p>John Searle’s Chinese room argument is a staple of popular philosophy and, in particular, the philosophy of artificial intelligence. Laid out in his seminal paper <a href="https://www.law.upenn.edu/live/files/3413-searle-j-minds-brains-and-programs-1980.pdf"><em>Minds, Brains, and Programs</em></a> it, at least at first glance, appears to sum up our intuitive apprehensions in ascribing the seemingly rich qualia present in our own human experience to “mere symbol manipulators” as Searle puts it. That said it is in my view, and the view of many scientists and philosophers, that the argument is deeply flawed in a variety of ways. Below I will detail three of my own objections to it.</p>
+
+<h2 id="objection-1-misleading-analogy">Objection 1: Misleading Analogy</h2>
+<p>Searle poses the Chinese room argument to show how ‘ridiculous’ it is that a man inside a room manipulating, what are to him, meaningless symbols constitutes consciousnesses. There are two main problems with this posing of the argument:</p>
+
+<h3 id="complexity-of-such-a-program">Complexity of such a Program</h3>
+<p>Searle phrases the Chinese room as some simple input output box that would have the operator manipulate a couple of symbols and return some output. This is a vast and naïve understatement of the complexity such a program would have. For this to be a reasonable scenario that man would either have to manipulate symbols many times greater than the speed of light (something which makes no physical sense) or perhaps have a whole team of billions of men only going at a significant fraction of the speed of light (more plausible but obviously still ridiculous).</p>
+
+<p>Now to this you might object, “yeah but <em>in principle</em> we could right?” Well sure, <em>in principle</em> we could, and <em>in principle</em> we could simulate entire universes, alternate histories of earth, brute force a cure for cancer and so on by just manipulating symbols. But at this point the analogy Searle tries to make breaks down and is no more as convincing as simply stating “machines can’t be conscious”.</p>
+
+<h3 id="the-human-mind-is-a-machine">The Human Mind is a Machine</h3>
+<p>However even more pressing is the neurological objection. Searle makes this argument stating that the operator of the Chinese room doesn’t understand Chinese, and that he is simply following instructions. This is a fair point, but if we are to accept it at face value we have to do the same for the innerworkings of our own minds. I imagine Searle would think that he in fact understands English, but considering all his mental processes boil down to the statistical processes of neurons firing to a particular influx of inputs via his senses, and nothing more, I would ask what differentiates him from a computer whose inner process are also modeled as statistical processes of neurons firing to a particular influx of inputs? Is it that one is made of flesh and the other of silicon and transistors? That one is borne of natural selection and the other of man?</p>
+
+<p>Is it that my reductionist view is unsatisfactory? If so, why doesn’t the room as a whole understand Chinese? Certainly the parts of the room/brain (i.e. the physically impossible men/neurons) don’t ‘understand’ what they are doing right? And yet the human mind as a whole does, as Searle points out. So unless there is something specific to humans, other than a capability to reason about the world and provide responses to it, the brain and the machine are indistinguishable, no? If not, then there’s something else there. Something… ephemeral. Something… bullshit.</p>
+
+<p>This ‘something’ is the intuition that we have a spirit, or soul, or whatever you’d like to call it. And it’s nothing but that: an intuition. Just a product of our evolved psychology and culture. To be sure, such an intuition is useful for man to have. I imagine that a pack of gloomy and existential cavemen wouldn’t be very effective hunter-gatherers. But usefulness is not our goal in discussing such a concept, and certainly not the goal of philosophy.</p>
+
+<h2 id="objection-2-syntax-is-not-semantics">Objection 2: Syntax is not Semantics</h2>
+<p>Searle’s main point is trying to convince the reader that:</p>
+<ol>
+  <li>Syntax is not sufficient for semantics.</li>
+  <li>Programs are entirely characterized by their syntax.</li>
+  <li>Human mental states have semantic aspects.</li>
+  <li>Therefore, computers cannot be minds.</li>
+</ol>
+
+<p>And this is where the fundamental problem arises again: “what is semantics, and why can’t a computer have it?” What Searle and all others who come up with fanciful and misleading descriptions of Chinese rooms, philosophical zombies, etc. are toeing around is the age old question of dualism vs. physicalism. If you believe in physicalism then it is necessarily the case that there can be nothing ‘special’ to a human brain that distinguishes it from a computer. This is an empirically, and even further physically, irrefutable fact.</p>
+
+<p>However you can still save your belief that humans are somehow different or ‘special’ and have semantic mental states in a way computers can’t if you believe in the immaterial. And more specifically, that humans have some ephemeral semantic ‘object’ tied to their mental states. While this solves the problem, it is of course just a show stopping “<em>just because</em>” type of belief that has no basis in observable fact (duh that’s the whole point of the immaterial). At this point we may as well posit immaterial solutions to all our philosophical problems:</p>
+
+<ul>
+  <li>“Are there moral truths?”</li>
+  <li>“Yes they exist in an ephemeral sense that is totally unobservable and untestable, yet still apply to us and our actions.”</li>
+  <li>“Oh that’s great, now I don’t have to give up on my intuitive beliefs that killing is wrong <em>just because</em> or that eating dog is bad but eating cow is ok. How did you figure this out?”</li>
+  <li>“I just felt that it was true. I mean, isn’t it obvious? If it wasn’t then killing wouldn’t be wrong!”</li>
+</ul>
+
+<p>I’m certainly being facetious, but I’m also certainly sure that any argument in favor of something similar is either a glorified version of the circular reasoning above or empirically false. Our evolved propensity to believe in something gives it no weight in any truth-bearing dimension.</p>
+
+<h2 id="objection-3-searle-doesnt-know-what-a-turing-machine-is">Objection 3: Searle doesn’t know what a Turing Machine is</h2>
+<p>Searle’s Chinese room argument unlike other philosophical arguments, makes statements about a mathematical theory. In particular the theory of Turing machines. This will be his downfall as he clearly does not understand them beyond simple ‘symbol manipulators’.</p>
+
+<p><a href="https://chineseroom.info/doc/Angels-Dancing-Chinese-Room_v13_2016.pdf">Richard Yee’s Paper on the matter.</a></p>
+
+<p>The gist of it is that Searle fails to realize that there are actually 2 Turing machines in the Chinese room. A <em>universal Turing machine</em> and the <em>Turing machine</em> it is simulating. His error is his conflation of the two. The box, that is Searle and his pieces of paper, are the universal Turing machine. His input isn’t just the Chinese text, but also the English instructions for how to manipulate that text.</p>
+
+<p>The Turing machine that actually does the Chinese processing is the one he is simulating by interpreting the English instructions given to him. This simulated Turing machine’s input is indeed just the Chinese text.</p>
+
+<p>So when he implements the Chinese translating program he is doing symbolic manipulation, but when he is interpreting the English rules to do that manipulation, he is using his ‘intuition’ and ‘human understanding’ to do so. Searle can only introspect on the universal computation he is performing, and the argument only focuses on this purely symbolic computation. But the actual computation of interest, the simulated Turing machine responding to Chinese, is not accessible to Searle. He wouldn’t be able to know if it was processing inputs the way a real Chinese speaker might.</p>
+
+<p>He is analogous to a neuron in a human mind, or a transistor in a computer chip. Just because a neuron doesn’t know Chinese doesn’t mean the system it comprises doesn’t. This is, a form of, the <strong>systems reply</strong> to the Chinese room argument.</p>
+
+<p>Searle has replied to this view:</p>
+<blockquote>
+  <p>Actually I feel somewhat embarrassed to give even this answer to the systems theory because the theory seems to me so implausible to start with. The idea is that while a person doesn’t understand Chinese, somehow the conjunction of that person and bits of paper might understand Chinese. It is not easy for me to imagine how someone who was not in the grip of an ideology would find the idea at all plausible.</p>
+</blockquote>
+
+<p>Clearly he still does not understand the theory and its implications as he still believes it is the human and paper that knows Chinese, not the Turing machine they simulate.</p>
+
+<p>Yee boils down his argument to this:</p>
+<blockquote>
+  <ol>
+    <li>If computation alone were sufficient for human understanding of Chinese, then in principle there would be a program for it.</li>
+    <li>Let Searle execute such a program exactly as a computer would.</li>
+    <li>In so doing, Searle detects no human understanding of Chinese. Hence, it does not occur in the room.</li>
+  </ol>
+</blockquote>
+
+<p>His argument is clearly shortsighted and one can make this even more apparent if they were to replace “<em>Searle</em>” with “<em>neuron</em>” and “<em>room</em>” with “<em>skull</em>”.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>It would seem to me that the only thing Searle’s argument formalizes is our inherent and seemingly unshakeable bias that if consciousness is a thing, then only humans/biological entities can have it. It is unfounded and ignores the mechanical construction of ourselves and of everything in the universe.</p>
+
+<p>On top of this, it misinterprets what Turing machines are and how computation works. Indeed, upon closer inspection his argument boils down to “human minds are different just because”.</p>
+
+<p>The only way out of this issue is the belief in something immaterial inherent to all humans and while such a belief is certainly a panacea for the problems that plague philosophy, it is not exactly a satisfying one.</p>
+
+<!-- To be fair artificial neural networks weren't what they were back then. (Comment I made on sticky note but doesn't really apply since Searle is still alive and stands by this BS. Also some contemporaries buy it too.) -->
+
+<!-------------------------------- FOOTER ---------------------------->
+
+<!-- [^f1]: We certainly have an evolved propensity to believe in dualist explanations of phenomenon. I talk more about this -->]]></content><author><name>Ozaner Hansha</name></author><category term="posts" /><category term="philosophy" /><category term="artificial-intelligence" /><summary type="html"><![CDATA[My take and objections to John Searle's popular Chinese room argument for the non-"consciousness" of computers.]]></summary></entry><entry><title type="html">On Singer’s “All Animals are Equal”</title><link href="https://ozaner.github.io/animals-are-equal-singer/" rel="alternate" type="text/html" title="On Singer’s “All Animals are Equal”" /><published>2019-01-28T00:00:00+00:00</published><updated>2019-01-28T00:00:00+00:00</updated><id>https://ozaner.github.io/animals-are-equal-singer</id><content type="html" xml:base="https://ozaner.github.io/animals-are-equal-singer/"><![CDATA[<p>What follows are my notes on Peter Singer’s <a href="https://spot.colorado.edu/~heathwoo/phil1200,Spr07/singer.pdf">“All Animals are Equal”</a>. Each section/response is preceded by the paragraph of the paper it is referring to.</p>
+
+<h2 id="counterexample-to-human-equality">Counterexample to Human Equality</h2>
+<p><em>In response paragraph 10:</em></p>
+
+<p>As Singer rightly points out, humans are indeed not truly equal. It is commonly pointed out that over the whole of the different sexes and races, there are individuals more capable in any one dimension than members of the other categories. This, the thought goes, provides justification for the treatment of these different races and sexes equally as they are, potentially, just as capable as each other. This justification though, as Singer shows, still leaves open a variety of <em>other</em> forms of discrimination like that of intelligence.</p>
+
+<p>Just as we have an intuitive distaste of treating those with different skin colors or genders unequally (brought on by our psychology, evolution, society, etc.), we have a distaste for treating the less intelligent unequally. At least to the point where we deny them equal political power, for instance.</p>
+
+<h2 id="foundation-of-equality">Foundation of Equality</h2>
+<p><em>In response to paragraph 13:</em></p>
+
+<p>I am totally in accordance with Singer that claims of treating others equally cannot be based on some logical reasoning (and how could it? logic has no goals and is merely a vehicle to achieve them) and are instead a “prescription of how we should treat humans.” Whether or not all humans are equal, and in a variety of dimensions they are certainly not, that has no bearing on how we ‘ought’ to treat them. Like any moral judgement, the principle of equality is asserted because it is ‘right’ or ‘good’. Almost like an axiom, this principle is simply accepted and its consequences explored by Singer.</p>
+
+<p>Of course, the choice of this axiom is no more arbitrary than the choice of axioms of ZFC set theory. The reason Singer, and many other philosophers, accept this axiom is because it has an intuitive draw. An intuition cultivated by the evolution of our psychology as well as the evolution of our society and culture.</p>
+
+<p><strong>Evolution of Psychology</strong><br />
+While we may think it unlikely for Singer’s ideas to have arisen in anything short of a modern world, with its philosophy and human rights movements, it could be argued that Singer’s ideas first arose in the days of the hunter gatherers. Those who we believed to have practiced animism and had a sort of respect for the animals they killed to survive. They believed their spirts permeated nature itself in one way or another, and performed rituals to show respect to those spirits. A consideration of their equality if you will, brought on by evolution possibly as a way to cope with the perceived brutishness of their actions.</p>
+
+<p><strong>Evolution of Society and Culture</strong><br />
+And equally, it is hard to imagine Singer arguing for ‘animal rights’ in a world without the liberation movements of women and black people. Either via them not happening yet or them not being needed at all and everybody always having been considered equal.</p>
+
+<h2 id="regarding-interests">Regarding ‘Interests’</h2>
+<p><em>In response to paragraph 18:</em></p>
+
+<p>It seems in stating that “[t]he capacity for suffering and enjoying things is a prerequisite for having interests”, Singer has defined <em>‘interests’</em>. And, depending what definition of suffering Singer intended, the resulting definition of <em>‘interests’</em> may run counter to the intuitive notion of interests we may already hold. Does a computer programmed to play chess have an interest in winning? If so, it must also have a capacity for suffering according to Singer. If not, why? Is it something biological in nature that demarcates the capacity to suffer? This runs counter to our notions of computability. Consider a simulation of an animal brain that we classically consider to be able to ‘suffer’ (simulations of which already exist<sup id="fnref:f1" role="doc-noteref"><a href="#fn:f1" class="footnote" rel="footnote">1</a></sup>). Is it unethical to cause this simulation pain? If not, this would seem to imply something immaterial existent in our flesh. A seemingly ridiculous proposition for modern science. What about a virus (or any other organism that isn’t classically able to suffer) that has an ‘interest’ in spreading its genetic matter? It certainly does not have the capacity to suffer by most definitions and so, counter to my intuition at least, doesn’t really have an interest in its own survival according to Singer.</p>
+
+<p>If there is a contradiction between our normal notion of interests and Singer’s, then we can certainly assert that our intuitive notion of <em>‘interests’</em> was wrong. However, in doing so we leave ourselves open to the counter “who’s to say your notion of equality and consideration of suffering wasn’t also wrong?” After all, we so arbitrarily accepted the principle of equality and then subsequently threw out interests solely on the basis of intuition. Such an argument would seem more like a textbook defining a mathematical structure and less a philosopher making an argument.</p>
+
+<h2 id="why-not-save-the-animals">Why Not Save the Animals?</h2>
+<p><em>In response to paragraphs 21-26:</em></p>
+
+<p>While I wholly agree with Singer that our treatment of animals in mass scale killing plants would be counter to his principle of equality, and even our standard intuitions of ethicality, and also agree that for the most part eating meat is a choice based on taste and not on necessity, I don’t see why he stops there.</p>
+
+<p>Just as Singer makes us consider replacing an animal test-subject with a human child, let us consider replacing humans with animals in the following scenario:
+Consider a cannibal who eats tens of people a week. Should we not stop this cannibal from eating these people? Well certainly, you’d have to be morally bankrupt to allow such behavior, right? Now replace the cannibal with a fox and the tens of people with small mammals and birds (all of which can suffer in both science and Singer’s view). What now? It would seem this principle of equality tells us we should be doing everything we can to stop these foxes from killing these mice unnecessarily.</p>
+
+<p>Now there are some obvious objections to this scenario but lets break them down:</p>
+<ul>
+  <li><em>You’re messing with the natural order</em>: Humans were certainly evolved to hunt, kill, and eat animals. Just look at your canine teeth if you want proof. If you believe that animals shouldn’t be eaten by humans, this objection doesn’t pass the principle of equality test.</li>
+  <li><em>Foxes need meat to survive</em>: Foxes are actually omnivores, and even if they weren’t and couldn’t survive without meat like how humans supposedly can, shouldn’t we still stop the foxes? We are now in a situation where we have a person who will slowly become less healthy over time and to prevent this has to kill tens of innocent people (whose lives and suffering should be considered equally to that of anyone else).</li>
+  <li><em>It’s different for animals, they don’t know better</em>: Consider a mentally impaired individual who kills tens of people. Is he justified in this action despite him not knowing any better or even having the capacity to know better? Moreover, does this matter? Ultimately the question is should we stop him, which the answer is, I assume in most circles, yes.</li>
+</ul>
+
+<p>So, taking Singer’s argument to heart, it would seem that it is our moral duty to prevent animals from killing other animals with the same veracity we do in tracking down serial killers.</p>
+
+<h2 id="so-what-is-singer-really-doing">So what is Singer <em>Really</em> Doing?</h2>
+<p>Ultimately Singer hasn’t found some profound new aspect of moral reality or a forgone consequence of the principles of morality we have already established. What he is doing is formalizing (i.e. doing the mental gymnastics required to make peace with) his intuition that killing animals is ‘bad’, or that causing suffering is ‘bad’. These intuitions of his have no basis other than, as I’ve said before, the millennia our psychology has evolved through and the centuries our culture has shaped that psychology since birth.</p>
+
+<h2 id="an-arbitrary-line-between-humans-and-animals">An Arbitrary Line Between Humans and Animals</h2>
+<p><em>In response to paragraph 30:</em></p>
+
+<p>Singer brings up an important point here. I agree wholly that whenever one tries to consider what features distinguish humans (as being superior or deserving moral consideration) from those of other animals, they can never quite define them in a way that excludes all animals but includes all humans. Is it the ability to use tools? No, apes can do that. How about emotion? Lots of animals display that. Language? Nope. How about Society? Culture? Maybe intelligence? What about those who live outside of society? What about those incapable of partaking in society due to being mentally disabled? There is always an exception to the rule, and this fact proves troublesome to the notion of human equality being anything but arbitrary.</p>
+
+<h2 id="why-stop-at-animals">Why Stop at Animals?</h2>
+<p><em>In response to paragraph 34-35:</em></p>
+
+<p>I am in agreement with Singer. Why can’t animals have and enjoy ‘good lives’ or have an ‘intrinsic dignity’ to their soul? What I disagree with is that he doesn’t take this further to computer programs that have served their purpose and can thus terminate successfully. I’m only being partially facetious. The point I’m making is that just as Frankena’s line between humans and animals is arbitrary, so too is Singer’s between animals and say plants or silicon chips.</p>
+
+<p>And even sticking to animals, are all animals persons? At what stage in evolution do we draw the line? Wouldn’t any such line be arbitrary? We certainly couldn’t include the rocks on which abiogenesis took place right?</p>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>It would seem that, depending on what groups you wish to include as ‘persons’, the key features that distinguish person from non-person, and arbitrary distinctions that come with them (human vs. animal, biochemical vs. silicon, ‘intelligent’ vs. not, etc.), would have to change to try and encompass that group and only that group. It would also seem that such a set of features is impossible to define save straight up listing what is a person and what is not.</p>
+
+<p>Even worse, trying to remove all arbitrary distinctions would leave you with everything being a person or the lack of personhood at all. It’s for these reasons that I simply don’t buy the notion of personhood at all. It is a just an intuitive concept, borne of the statistical nonsense evolved in our brains to make us more fit. <em>Not</em> some underlying moral truth of the universe (whatever that means). The propensity to believe in such hocus pocus is reflective of our own evolution and socialization. Indeed, it quite useful for humans to think of themselves as ‘persons’ deserving ‘rights’ as opposed to those non-people like plants, animals, or those in the out-group. Moreover it is also a useful adaptation in the internal sense as you can imagine that a caveman who doubts his own self-agency and its existential ramifications might not be an effective hunter.</p>
+
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:f1" role="doc-endnote">
+      <p>Worm brains have been simulated whole (although they aren’t considered to be able to suffer), and so have cat brains, and parts of human brains. Side note to the worm thing, people would be hesitant to cut up a live worm the same way they do a plant yet, they should be no morally different considering they feel no pain. Just more fuel to the fire of inconsistent intuition that is morality. Another side note, these simulated brains run much slower than real life ones. It wouldn’t logically make any moral difference, yet we may still feel like it does, highlighting yet again the arbitrariness of our notion of morality. <a href="#fnref:f1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>]]></content><author><name>Ozaner Hansha</name></author><category term="posts" /><category term="philosophy" /><summary type="html"><![CDATA[My responses, mostly objections, to Peter Singer's "All Animals are Equal".]]></summary></entry><entry><title type="html">Cartesian Product</title><link href="https://ozaner.github.io/cartesian-product/" rel="alternate" type="text/html" title="Cartesian Product" /><published>2018-12-07T00:00:00+00:00</published><updated>2018-12-07T00:00:00+00:00</updated><id>https://ozaner.github.io/cartesian-product</id><content type="html" xml:base="https://ozaner.github.io/cartesian-product/"><![CDATA[<!-- Heavily Reformatted 11/30/18 -->
+
+<h2 id="definition">Definition</h2>
+<p>The Cartesian product $\times$ is an operation on two sets, call them $A$ and $B$, that returns the set of all <a href="/n-tuples">ordered pairs</a> with their first element from $A$ and their second from $B$. Formally, we can think of it as shorthand for the following:</p>
+
+\[A\times B=\{(a,b)\mid a\in A \land b\in B\}\]
+
+<h3 id="existence-in-zfc">Existence in ZFC</h3>
+<p>Utilizing the <a href="/n-tuples#definition">Kuratowski definition</a> of ordered pairs, we can show that the Cartesian product of two sets can be constructed from the axioms of ZFC. In particular, it is a subset of the following easily constructed set:</p>
+
+\[A\times B \subseteq \mathcal{P}\left(\mathcal{P}\left(A\cup B\right)\right)\]
+
+<details class="bordered"><summary><strong>Proof</strong></summary>
+First, note that $A\cup B$ is guaranteed by the axiom of union and that its power set is guaranteed by the axiom of power set.
+
+Next notice that, among many other elements, the power set of $A\cup B$ contains:
+<!-- \left(\forall a\in A,\forall b\in B\right) -->
+$$\{a\},\{a,b\}\in\mathcal{P}\left(A\cup B\right)$$
+
+where $a$ and $b$ are elements in $A$ and $B$ respectively. Now if we take the power set again we'll see that the result contains, among other things, the elements:
+
+$$\{\{a\},\{a,b\}\}\in\mathcal{P}\left(\mathcal{P}\left(A\cup B\right)\right)$$
+
+for all $a$ and $b$ in $A$ and $B$. Now invoke the axiom of subset to choose only those elements that fit the description and we are done!
+</details>
+<p></p>
+
+<!-- $A\cup B$ is guaranteed by the axiom of union, and its repeated power sets are guaranteed by the axiom of power set. This coupled with the fact that the Cartesian product is only a subset of the above expression implies that it must exist. -->
+
+<!--more-->
+
+<h2 id="n-ary-cartesian-product">$n$-ary Cartesian Product</h2>
+<p>It is easy to see how one might generalize this notion to $n$ sets. For example, by chaining the Cartesian product twice we are left with a set of $3$-tuples:</p>
+
+\[\begin{align*}(S_1\times S_2)\times S_3&amp;=\{(\left(s_1,s_2),s_3\right)\mid\forall i\in[1..3],\ s_i\in S_i)\}\\
+&amp;=\{\left(s_1,s_2,s_3\right)\mid\forall i\in[1..3],\ s_i\in S_i)\}
+\end{align*}\]
+
+<p>Repeating this $n$ times, we are left with the following for any $n$ sets:</p>
+
+\[S_1\times S_2\times \cdots \times S_n=\{\left(s_1,\cdots,s_n\right)\mid\forall i\in[1..n],\ s_i\in S_i)\}\]
+
+<p>The resulting product has an <strong>arity</strong> of $n$ and is dubbed an <strong>$n$-ary Cartesian product</strong>. We can denote product of multiple sets more concisely via the following notation:</p>
+
+\[\prod_{i=1}^nS_i=S_1\times S_2\times \cdots \times S_n\]
+
+<p class="notice--info"><em>Notice that the parenthesis are omitted. This is because the cartesian product is left-associative, a property that is expounded upon further below.</em></p>
+
+<!-- Letting $S_i$ be a family of sets indexed by $n$, we can write this in the more concise big pi notation:
+$$\prod_{i=1}^nS_i=S_1\times S_2\times \cdots \times S_n$$
+
+*Note that the notion of indexed families comes from functions which depend on the definition of $n$-ary cartesian products. So it should only be taken as a useful shorthand.* -->
+
+<h3 id="simultaneity-of-arity">Simultaneity of Arity</h3>
+<p>Recall that any $n$-tuple can be <a href="\n-tuples#simultaneous-interpretation">simultaneously interpreted</a> as a $k$-tuple where $1\le k\le n$. Likewise, this means that an $n$-ary Cartesian product:</p>
+
+\[\prod_{i=1}^nS_i=S_1\times S_2\times \cdots \times S_n\]
+
+<p>can also be interpreted as having arity $k$. We can show this by first defining a new indexed set:</p>
+
+\[U_i =
+  \begin{cases}
+  \displaystyle  \prod^{n-k+1}_{i=1}S_i &amp; i=1 \\
+  \displaystyle  S_{n-k+i} &amp; i&gt;1
+  \end{cases}\]
+
+<p>And now we can phrase the original $n$-ary product as a product of $k$ sets:</p>
+
+\[\prod_{i=1}^kU_i=\left(\prod^{n-k+1}_{i=1}S_i\right)\times S_{n-k+2}\times \cdots \times S_n\]
+
+<h2 id="indexed--infinitary-products">Indexed &amp; Infinitary Products</h2>
+<p>It is possible to extend the notion of the Cartesian product to allow for the product of any indexed family of sets:</p>
+
+\[\prod_{i\in I}S_i=\{f:I\to\bigcup_{i\in I}S_i\mid \forall i,f(i)\in S_i\}\]
+
+<p>In words, this Cartesian product returns every function that takes an element $i\in I$ and maps it to an element $f(i)\in S_i$. Note that this allows for index sets with an infinite cardinality, leading to <strong>infinitary</strong> Cartesian products:</p>
+
+\[\underbrace{\text{binary},\text{trinary},\cdots,n\text{-ary}}_{\text{finitary}},\cdots;\underbrace{\aleph_0\text{-ary},\aleph_1\text{-ary},\cdots}_{\text{infinitary}}\]
+
+<p>Note that this generalizes the first definition because $n$ can be thought of as a set with $n$ elements as per its construction as a natural number (i.e. $n=[0..n-1]$), and so we can take it to be our index set $I$. As a result, these two definitions are isomorphic for finitary products.</p>
+
+<h3 id="useful-shorthand">Useful Shorthand</h3>
+<p>Note that the normal finitary product produces a set of tuples while this indexed product produces a set of functions. This distinction is important because the definition of a function depends on that finitary product.</p>
+
+<p>And so the indexed product is more a useful shorthand for denoting the set of all functions from some $I$ to some set of domains $S_i$, rather than a replacement of the finitary product.</p>
+
+<h2 id="special-products">Special Products</h2>
+<p>Below are a list of special cases of the Cartesian product:</p>
+
+<details>
+<summary><b>Cartesian Powers</b></summary>
+When dealing with the repeated Cartesian product of a single set $S$, we call it the <b>$n$th Cartesian power</b> and use the following notation:
+
+$$S^n=\prod_{i=1}^nS=\underbrace{S\times S \times \cdots \times S}_{n\text{ sets}}$$
+
+Using the indexed definition of Cartesian product we can denote the Cartesian power, i.e. set of all functions from $I$ to $S$, like so:
+
+$$S^I=\prod_{i\in I}S=\{f\mid f:I\to S\}$$
+
+<!-- $$S^I=\prod_{i\in I}S=\{G\mid (\exists f)\ f=(I,S,G)\wedge \operatorname{isFunction}(f)\}$$
+
+*Note that, because many naïve definitions of function identify them solely via their graphs, the definition of $S^I$ above may not look the same as usual.* -->
+
+<!-- Note that this meshes with the simpler definition of $S^n$ since $n$ can be thought of as a set with $n$ elements as per its construction in the <a href="\natural-numbers">natural numbers</a>
+<!-- [natural numbers](\natural-numbers). -->
+<p></p></details>
+
+<details>
+<summary><b>Empty Set</b></summary>
+A special case of the Cartesian product is when one of the factors $S_j=\emptyset$. When this happens the entire product 'collapses' into the empty set. This is because there are simply no elements in $\emptyset$ to be mapped to by $f(j)$. We can state this as the following for any $n$-ary/indexed product:
+
+$$(\exists j\in I)\ S_j=\emptyset\implies\begin{cases}
+\displaystyle\prod_{i=1}^nS_i=\emptyset,&amp;n\text{-ary product}\\
+\displaystyle\prod_{i\in I}^{\phantom{n}}S_i=\emptyset,&amp;\text{Indexed product}
+\end{cases}$$
+
+Indeed this absorbing property of the empty set is the only case in which a Cartesian product could result in the empty set.
+
+<div class="notice--info">
+  In ZF set theory, the statement "The Cartesian product of a family of nonempty sets is nonempty" is actually equivalent to the axiom of choice.
+</div>
+<p></p>
+</details>
+
+<details>
+<summary><b>Unary Product</b></summary>
+Because our product notation allows us to denote the cartesian product of <i>any</i> indexed family of sets, it is natural for us to ask what is returned when the family consists of a single set. The answer is just that set itself. Consider $\{S_1\}$:
+
+$$\prod_{i=1}^1S_i=\prod_{i\in\{1\}}S_i=S_1$$
+
+<p>
+We define the unary product in this way to make our product notation more convenient (e.g. recursive definition of product has a base case of 1 set). It also matches up with our convention of <a href="\n-tuples#1-tuples">$1$-tuples</a> simply being elements of a set, as mentioned in the $n$-tuples post.
+</p>
+</details>
+
+<details>
+<summary><b>Nullary Product</b></summary>
+Another special case is the product of 0 sets, that is, a product with index set $I=\emptyset$. This is called an empty or <b>nullary Cartesian product</b>. The index set being empty means that there can only be one function (the empty function) in the product:
+
+$$\prod_\emptyset=\{f_\emptyset:\emptyset\to\emptyset\}=\{(\emptyset,\emptyset)\}$$
+
+Recall that we define a function as an ordered pair of a cartesian product and a subset of that product. In this case both are $\emptyset$.
+
+<div class="notice--info">
+  If we were to identify functions as just their graphs, then the empty function would instead be the empty set and the nullary product would be $\{\emptyset\}$.
+</div>
+
+In terms of Cartesian powers, this implies that $S^0=S^\emptyset=\{f_\emptyset\}$ for any set $S$.
+</details>
+
+<h2 id="properties">Properties</h2>
+<p>Note that the following properties refer to the standard binary Cartesian product and not its indexed variant.</p>
+
+<h3 id="positional-properties">Positional Properties</h3>
+<details open="">
+<summary><b>Left-Associative</b></summary>
+When faced with an $n$-ary Cartesian product without parenthesis, it is conventionally evaluated from left to right. That is to say the Cartesian product is left-associative:
+
+$$A\times B \times C=(A \times B)\times C$$
+
+This convention intuitively meshes with the definition of $n$-ary Cartesian products and $n$-tuples, i.e. $((a,b),c)=(a,b,c)$.
+<p></p>
+</details>
+
+<details>
+<summary><b>Non-Commutative</b></summary>
+The Cartesian product is a non-commutative operator:
+
+$$A\times B \not= B \times A$$
+
+This should be obvious as the ordered tuples $(a,b)\not=(b,a)$ where $a\in A$ and $b\in B$ via the definition of <a href="/n-tuples#equality">tuple equality</a>.
+<p></p>
+</details>
+
+<details>
+<summary><b>Non-Associative</b></summary>
+The Cartesian product is a non-associative operator:
+
+$$\left(A\times B\right) \times C \not= A\times \left(B \times C\right)$$
+
+Similar to its non-commutativity, we can illustrate this by noting that $((a,b),c)\not= (a,(b,c))$ where $a\in A$, $b\in B$, and $c\in C$.
+</details>
+
+<h3 id="distributive-properties">Distributive Properties</h3>
+
+\[\begin{align*}
+A\times\left(B\cup C\right)&amp;=\left(A\times B\right)\cup \left(A\times C\right)\\
+A\times\left(B\cap C\right)&amp;=\left(A\times B\right)\cap \left(A\times C\right)\\
+\left(A\times B\right)\cap \left(C\times D\right)&amp;=\left(A\cap B\right)\times \left(C\cap D\right)\\
+A\times\left(B\setminus C\right)&amp;=\left(A\times B\right)\setminus \left(A\times C\right)\\
+B\subseteq C&amp;\leftrightarrow\left(A\times B\right)\subseteq \left(A\times C\right)\\
+\left(A\times B\right)\subseteq \left(C\times D\right)&amp;\leftrightarrow\left(A\subseteq B\right)\land \left(C\subseteq D\right)\\
+\end{align*}\]
+
+<p>If $A$ and $B$ are members of some universal set $U$, then their absolute complement is denoted $A^C$ and $B^C$ respectively.</p>
+
+\[\left(A\times B\right)^C=\left(A^C\times B^C\right)\cup\left(A^C\times B\right)\cup\left(A\times B^C\right)\]
+
+<h2 id="cartesian-factorization">Cartesian Factorization</h2>
+<p>The Cartesian product is analogous to the integer product we are familiar with in the following way: a Cartesian product can be ‘factored’ into its component sets. Even further, there exists a unique prime factorization of any Cartesian product that recovers its original sets.</p>
+
+<h3 id="finitary-product">Finitary Product</h3>
+<!-- Before we can factor finite Cartesian products we have to remember their simultaneity of arity, i.e. that they can be interpreted in multiple ways. To avoid this, and arrive at a unique prime factorization, we have to extract the factors right to left, since the **rightmost factor** (RMF) of any Cartesian product $P$ is the same for all its possible factorizations. -->
+<p>To find the $i$th <strong>Cartesian Factor (CF)</strong> of an $n$-ary Cartesian product $P$ we simply have to find the union of the $i$th index of all tuples in $P$:</p>
+
+\[\operatorname{CF}_i^n(P)=\bigcup_{p\in P}\{\pi^n_i(p)\}=S_i\]
+
+<p><em>Where $\pi^n_i(p)$ is the <a href="\n-tuples#extraction">tuple extraction function</a>.</em></p>
+
+<h3 id="indexed-product">Indexed Product</h3>
+<p>In the more general case where our Cartesian product $P$ is of an indexed family $\{S_i\} _{i\in I}$ then we can find the $i$th factor in the following way:</p>
+
+\[\operatorname{CF}_i(P)=\bigcup_{p\in P}\{p(i)\}=S_i\]
+
+<p>Note that we can recover the index set $I$ from the product $P$ by simply choosing any one of its elements (a function, i.e. an ordered pair) and extracting its first element. This will be the Cartesian product of its domain $I$ and codomain. We can then finally extract $I$ from this binary product as described in the finitary case. This is all to say:</p>
+
+\[\left(\forall p\in P\right)\, \operatorname{CF}_1^2(\pi_1(p))=I\]
+
+<p class="notice--info"><em>Also note that, unlike the finitary case, indexed products can only be interpreted one way and so only have one factorization.</em></p>
+
+<h3 id="prime-factorization">Prime Factorization</h3>
+<p>The <strong>Cartesian prime factorization (CPF)</strong> is simply the indexed set of all the Cartesian factors. Note that the indexing is important because, unlike integer factors, the order matters. And so for an $n$-ary Cartesian product $\prod_{i=1}^nS_i=P$ we can say:</p>
+
+\[\operatorname{CPF}^n(P)=(\operatorname{CF}_i^n(P))_{i=0}^n=(S_i)_{i=1}^n\]
+
+<p>Note that due to the simultaneity of arity, the factorization of a finite product depends on what arity we consider to it be. We can resolve this if we specify that the <em>unique</em> prime factorization of a finitary product requires it be considered the maximum arity possible.</p>
+
+<p>For an indexed Cartesian product $\prod_{i\in I}S_i=P$ we can say:</p>
+
+\[\operatorname{CPF}(P)=(\operatorname{CF}_i(P))_{i\in I}=(S_i)_{i\in I}\]
+
+<h3 id="factorization-of-the-empty-set">Factorization of the Empty Set</h3>
+<p>Analogous to the number zero, the empty set $\emptyset$ does not have a unique prime factorization. That is because if one of the factors of a Cartesian product happens to be the empty set, then the result too will be empty and thus there is no way to recover the original factors from it. In other words, any family of sets can serve as a factorization of $\emptyset$ so long as one of them is $\emptyset$ itself.</p>
+
+<h2 id="examples--uses">Examples &amp; Uses</h2>
+<h3 id="relations">Relations</h3>
+<p>An $n$-ary relation is defined as an ordered pair with the first element being an $n$-ary Cartesian product and the second a subset of that product. For example, $\le$ is a binary relation on the set $\mathbb R$:</p>
+
+\[\begin{gather}
+\le\,\,\equiv\,(\mathbb R\times\mathbb R,G)\\
+G\subseteq\mathbb R\times\mathbb R
+\end{gather}\]
+
+<p>This allows us to formalize statements like $4\le7$ as the set membership $(4,7)\in G$.</p>
+
+<h3 id="cardinal-multiplication">Cardinal Multiplication</h3>
+<p>Cartesian products are used to define the product of two cardinal numbers:</p>
+
+\[\left|X\times Y\right|=\left|X\right|\left|Y\right|\]
+
+<p>And in general for any indexed family of cardinal numbers:</p>
+
+\[\left|\prod_{i\in I}X_i\right|=\prod_{i\in I}\left|X_i\right|\]
+
+<p>Where the left product denotes the Cartesian product while the right denotes the cardinal product.</p>
+
+<h3 id="cartesian-coordinates">Cartesian Coordinates</h3>
+<p>Every point in $2$-space represents an element of the Cartesian product of the Reals with itself, i.e. $\mathbb{R}^2$. This can be generalized to $n$-space with every point being an element of $\mathbb{R}^n$:</p>
+
+\[\mathbb{R}^n=\{(x_1,x_2,\cdots,x_n)\mid (\forall i\in [1..n])\,   x_i\in\mathbb{R}\}\]
+
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Cartesian-coordinate-system.svg/354px-Cartesian-coordinate-system.svg.png" alt="plane" class="align-center" /></p>
+
+<!-- *Indeed, the graphical representation above was dubbed the Cartesian plane after the same [Descartes](https://en.wikipedia.org/wiki/René_Descartes) that used it to represent the Cartesian product $\mathbb{R}\times\mathbb{R}$.* -->
+<!-- {: .notice--info} -->
+
+<p>Points in $3$-space are necessary in describing the position of objects and particles in space and thus set up the study of motion, the causes of that motion, and ultimately the rest of physics.</p>
+
+<p>Moreover $2$-space, and less frequently $3$-space, is used in plotting and making inferences from data as well as visualizing functions over an interval of numbers. We can even consider an infinite dimensional real space $\mathbb R^\mathbb \omega$, aka the set of all real sequences.</p>]]></content><author><name>Ozaner Hansha</name></author><category term="posts" /><category term="math" /><category term="set-theory" /><summary type="html"><![CDATA[A rigorous look at the definitions and properties of the Cartesian product.]]></summary></entry><entry><title type="html">Sequential Search</title><link href="https://ozaner.github.io/sequential-search/" rel="alternate" type="text/html" title="Sequential Search" /><published>2018-10-09T00:00:00+00:00</published><updated>2018-10-09T00:00:00+00:00</updated><id>https://ozaner.github.io/sequential-search</id><content type="html" xml:base="https://ozaner.github.io/sequential-search/"><![CDATA[<p><strong>Sequential search</strong>, or linear search, is a search algorithm implemented on lists. It is one of the most intuitive (some might even say naïve) approaches to search: simply look at all entries in order until the element is found.</p>
+
+<p>Given a <strong>target</strong> value, the algorithm iterates through every entry on the list and compares it to the target. If they match then it is a <strong>successful search</strong> and the algorithm returns <code class="language-plaintext highlighter-rouge">true</code>. If the end of the list is reached and no match was found, it is an <strong>unsuccessful search</strong> and the algorithm returns <code class="language-plaintext highlighter-rouge">false</code>.</p>
+
+<p>A useful modification of this algorithm is to return the index of the target in the list when a match is found rather than just <code class="language-plaintext highlighter-rouge">true</code>. In the case of an unsuccessful search, a special number denoting a failure would be returned instead, usually -1. This slight modification makes our output more useful, despite having no effect on the number of steps the algorithm takes. As such, we might as well implement this version instead.</p>
+
+<h2 id="implementation">Implementation</h2>
+<h3 id="pseudocode">Pseudocode</h3>
+<p>Given a list $L$ of length $n$ with the $i$th element denoted $L_i$, and a target value denoted $T$:</p>
+<p></p>
+
+<blockquote>
+  <p><strong>for</strong> $i$ from $0$ to $n-1$:
+    <br />
+          <strong>if</strong> $L_i=T$:<br />
+                <strong>return</strong> $i$<br />
+<strong>return</strong> $-1$</p>
+</blockquote>
+
+<h3 id="java">Java</h3>
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">int</span> <span class="nf">search</span><span class="o">(</span><span class="nc">List</span><span class="o">&lt;</span><span class="no">T</span><span class="o">&gt;</span> <span class="n">list</span><span class="o">,</span> <span class="no">T</span> <span class="n">target</span><span class="o">)</span> <span class="o">{</span>
+  <span class="k">for</span><span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">list</span><span class="o">.</span><span class="na">size</span><span class="o">();</span> <span class="n">i</span><span class="o">++)</span>
+    <span class="k">if</span><span class="o">(</span><span class="n">target</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="n">list</span><span class="o">.</span><span class="na">get</span><span class="o">(</span><span class="n">i</span><span class="o">)))</span>
+      <span class="k">return</span> <span class="n">i</span><span class="o">;</span>
+  <span class="k">return</span> <span class="o">-</span><span class="mi">1</span><span class="o">;</span>
+<span class="o">}</span>
+</code></pre></div></div>
+<p>Notice we used <code class="language-plaintext highlighter-rouge">target</code>’s implementation of the <code class="language-plaintext highlighter-rouge">equals</code> method rather than <code class="language-plaintext highlighter-rouge">list.get(i)</code>’s. Doing this allows us to change our definition of equality by extending <code class="language-plaintext highlighter-rouge">T</code> and overloading the method. This gives us greater flexibility in our criterion for search.
+<!-- {: .notice--info} --></p>
+
+<!-- ### Python
+````python
+def search(L, T):
+  for True in range(len(L)):
+    if L[i] == T:
+      return True
+  return False
+```` -->
+
+<h2 id="usage">Usage</h2>
+<p>Sequential search is rarely used in practice due to better alternatives such as binary search and hash tables. That said, sequential search has the advantage of being both simple to implement and not requiring the list to be sorted. As a result, it is commonly implemented on unsorted lists as they cannot leverage any better alternatives… at least not with a classical computer.<sup id="fnref:f1" role="doc-noteref"><a href="#fn:f1" class="footnote" rel="footnote">1</a></sup></p>
+
+<p>Also, in cases where the list is small or searching is not too common, sequential search may actually prove to be a faster solution as it does not require the list in question to be sorted beforehand.</p>
+
+<h2 id="analysis">Analysis</h2>
+<h3 id="time-complexity">Time Complexity</h3>
+<p>The basic and dominant operation of sequential search (and search algorithms in general) is comparison. Thus we can measure the running time of this algorithm by counting the number of comparisons it makes given a list of size $n$.</p>
+
+<details>
+<summary><strong>Best Case</strong><br /></summary>
+<p>The best case of sequential search is if the first element of the list is the target. In this case it takes only 1 comparison to return the successful search. Thus the best case complexity is $O(1)$.</p>
+</details>
+
+<details>
+<summary><strong>Worst Case</strong><br /></summary>
+<p>The worst case of sequential search is if either the last element was the target or if the target was not even in the list. Both cases would take $n$ comparisons, with $n$ being the size of the list in question. Thus the worst case complexity is $O(n)$.</p>
+
+<p>But this assumes the target only appears on the list once/never. In general, it could appear $k$ times. The worst configuration for the target elements to be in is if they are all at the end of the list, in which case we would need $n-k+1$ comparisons to get to the first instance of the target. Giving us a more general worst case complexity of $O(n-k)$</p>
+</details>
+
+<details>
+<summary><strong>Average Case</strong><br /></summary>
+The average case complexity of a search algorithm is the sum of the times it takes to search for each element divided by the number of elements. More formally:
+
+$$\frac{s_1+s_2+\cdots+s_n}{n}=\displaystyle \sum_{i=1}^n\frac{s_i}{n}$$
+
+<i>Where $s_i$ is the time it takes to search for the $i$th element, and $n$ is the length of the list.</i><p></p>
+
+In sequential search, we have to perform $i$ comparisons to return $i$th element. Because of this we can write:
+
+$$\frac{1+2+\cdots+n}{n}=\frac{n(n+1)}{2}\cdot\frac{1}{n}=\frac{n+1}{2}$$
+
+But this assumes the target only appears once on the list. In general, it could appear $k$ times (randomly strewn about) in which case there is a more general average case:
+
+$$\frac{n+1}{k+1}$$
+
+Thus the average case complexity of sequential search is $O(\frac{n}{k})$ or $O(n)$ if we don't vary $k$.
+<p></p>
+
+<div class="notice--info">
+  Note that this analysis assumes each element has an equal probability of being the target. This assumption is removed in one of the variations of sequential search shown below.
+</div>
+</details>
+
+<h3 id="space-complexity">Space Complexity</h3>
+<p>The algorithm is iterative, meaning the only space needed is the single variable that keeps track of the index of the current element being checked. As such, sequential search always has a constant spatial complexity $O(1)$.</p>
+
+<p>We can sum this up with the following table:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Case</th>
+      <th># of Comparisons<br />w/ 1 target</th>
+      <th>Time Complexity<br />w/ 1 target</th>
+      <th># of Comparisons<br />w/ $k$ targets</th>
+      <th>Time Complexity<br />w/ $k$ targets</th>
+      <th>Space Complexity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Best</td>
+      <td>$1$</td>
+      <td>$O(1)$</td>
+      <td>$1$</td>
+      <td>$O(1)$</td>
+      <td>$O(1)$</td>
+    </tr>
+    <tr>
+      <td>Average</td>
+      <td>$\frac{n+1}{2}$</td>
+      <td>$O(n)$</td>
+      <td>$\frac{n+1}{k+1}$</td>
+      <td>$O(\frac{n}{k})$</td>
+      <td>$O(1)$</td>
+    </tr>
+    <tr>
+      <td>Worst</td>
+      <td>$n$</td>
+      <td>$O(n)$</td>
+      <td>$n-k+1$</td>
+      <td>$O(n-k)$</td>
+      <td>$O(1)$</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="variations">Variations</h2>
+
+<h3 id="probabilistic-list">Probabilistic List</h3>
+<p>Recall that our analysis of the complexity of sequential search assumed that each element in the list was equally likely (i.e a $\frac{1}{n}$ chance) to be searched for. If we remove this assumption, we are left with a more general case with the $i$th element having some probability $p_i$ of being searched for. Whenever we are analyzing the success case of the average complexity, these probabilities should all sum to 1:</p>
+
+\[\sum_{i=1}^n p_i=1\]
+
+<p><em>Just like before, the failure case will always take $n$ comparisons.</em></p>
+
+<p>We can express the average running time of a probabilistic search algorithm like so:</p>
+
+\[p_1s_1+p_2s_2+\cdots+p_ns_n=\sum_{i=1}^np_is_i\]
+
+<p>Since sequential search takes $i$ comparisons at the $i$th element, we can rewrite this for probabilistic sequential search as:</p>
+
+\[p_1+2p_2+\cdots+np_n=\sum_{i=1}^nip_i\]
+
+<p>If we know what frequency with which certain targets are searched for, we can rearrange the list such that things with a higher probability of being searched for are near the beginning. Thereby reducing the amount of comparisons needed on average.</p>
+
+<p>A way to implement this in practice might be to move recently searched items 1 place forward in the list (assuming the order of the list is not critical). This would eventually settle the list into to its ideal form, assuming the elements were searched with certain probabilities.</p>
+
+<p>If we are given a particular probability distribution, we can make stronger statements about the complexity of the search. For example, if the distribution is geometric and the elements are arranged from most to least likely, the average complexity will be $O(1)$.</p>
+
+<h3 id="ordered-list">Ordered List</h3>
+<p>A different assumption we can remove is that the list is unsorted. Indeed, if we instead assume that the list <em>is</em> sorted we can improve the number of comparisons linear search takes. This is because we can stop checking once we have passed a value greater than the target (although it is still $O(n)$). Here is some pseudocode:</p>
+
+<p>Given a list $L$ of length $n$ with the $i$th element denoted $L_i$ the target value denoted $T$ and $L_0\le L_1\le \cdots\le L_n$:</p>
+
+<blockquote>
+  <p><strong>for</strong> $i$ from $0$ to $n-1$:
+    <br />
+          <strong>if</strong> $L_i\ge T$:<br />
+                <strong>if</strong> $L_i=T$:<br />
+                       <strong>return</strong> $i$<br />
+                <strong>else</strong><br />
+                       <strong>return</strong> $-1$<br />
+    <strong>return</strong> $-1$</p>
+</blockquote>
+
+<!-- <blockquote><font color="black"><b>for</b> $i$ from $1$ to $n$:
+    <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>if</b> $L_i\ge T$:<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>return</b> $i$<br>
+<b>return</b> $L_i=T$ </font></blockquote> -->
+
+<p>Of course, because we have stipulated that the list be sorted, there are now faster search algorithms that are available to search the list, like binary search. This obviates the use of sequential sort.</p>
+
+<!-- footer -->
+
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:f1" role="doc-endnote">
+      <p>Using a quantum computer, it is actually possible to sort an unordered list in $O(\sqrt n)$ time using <a href="https://en.wikipedia.org/wiki/Grover%27s_algorithm">Grover’s algorithm</a>. Even more interestingly, non-local theories of quantum mechanics allow for this problem to be done in $O(\sqrt[3]{n})$ time. These time complexities are opposed to a classical computer, which could only hope to solve the problem in $O(n)$ time. <a href="#fnref:f1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>]]></content><author><name>Ozaner Hansha</name></author><category term="posts" /><category term="computer-science" /><category term="algorithms" /><summary type="html"><![CDATA[Defining and analyzing the sequential search algorithm.]]></summary></entry></feed>

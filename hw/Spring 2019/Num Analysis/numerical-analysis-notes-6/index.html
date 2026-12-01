@@ -1,0 +1,749 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>  Ozaner’s Notes</title>
+<meta name="description" content="My notes on math, computer science, philosophy, personal projects, and more.">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="">
+<meta property="og:url" content="https://ozaner.github.io/hw/Spring%202019/Num%20Analysis/numerical-analysis-notes-6/">
+
+
+  <meta property="og:description" content="My notes on math, computer science, philosophy, personal projects, and more.">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/hw/Spring%202019/Num%20Analysis/numerical-analysis-notes-6/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person">
+
+  
+    <div class="author__avatar">
+      
+
+      
+        <img src="/assets/images/bio.gif" alt="Ozaner Hansha" itemprop="image">
+      
+    </div>
+  
+
+  <div class="author__content">
+    
+      <!-- <h3 class="author__name" itemprop="name">Ozaner Hansha</h3> -->
+      <p></p>
+      \(\displaystyle{\LARGE{\text {Oz}}\mkern-1mu{\tiny\underbrace{\LARGE {\text {∀n∈ℝ}}}_{\small {\text {For all real n...}}}}}\)
+    
+    
+      <p class="author__bio" itemprop="description">
+        My notes on math, computer science, philosophy, personal projects, and more.
+      </p>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">Follow</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+        <li>
+          <a href="https://github.com/ozaner" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+      
+
+      
+        <li>
+          <a href="https://medium.com/@ozanerhansha" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-medium" aria-hidden="true"></i> Medium
+          </a>
+        </li>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="https://ozaner.github.io/hw/Spring%202019/Num%20Analysis/numerical-analysis-notes-6/" itemprop="url">
+</a>
+          </h1>
+          
+
+
+
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+        <!-- ---
+layout: post
+title: Numerical Analysis Notes Ch. 6
+date: 2019-03-23
+tags: math computer-science numerical-analysis
+--- -->
+<p>My notes on Atkinson and Han’s <em>Elementary Numerical Analysis</em>. Chapter 6 - Solution of Systems of Linear Equations.</p>
+
+<h2 id="61-systems-of-linear-equations">6.1 Systems of Linear Equations</h2>
+<p>A system of $n$ linear equations in $n$ variables is a collection of equations of the following form:</p>
+
+\[\begin{matrix}
+a_{11}x_1+a_{12}+\cdots+a_{1n}x_n=b_1\\
+a_{11}x_1+a_{12}+\cdots+a_{1n}x_n=b_2\\
+\vdots\\
+a_{n1}x_1+a_{n2}+\cdots+a_{nn}x_n=b_n\\
+\end{matrix}\]
+
+<p>Given $n^2$ constants denoted $a_{ij}$ and $n$ other constants denoted $b_i$, the aim is to find $(x_i)_{i=0}^n$ that simultaneously satisfy all $n$ equations. Notice that these equations are naturally represented in matrix algebra:</p>
+
+\[\underbrace{\begin{bmatrix}
+a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n}\\
+a_{21} &amp; a_{12} &amp; \cdots &amp; a_{1n}\\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots\\
+a_{n1} &amp; a_{n2} &amp; \cdots &amp; a_{nn}\\
+\end{bmatrix}}_{A}
+\underbrace{\begin{bmatrix}
+x_{1}\\x_{2}\\\vdots\\x_{n}\\
+\end{bmatrix}}_{\vec x}=\underbrace{\begin{bmatrix}
+b_{1}\\b_{2}\\\vdots\\b_{n}\\
+\end{bmatrix}}_{\vec b}\]
+
+<p>And so any $n$th order linear system is given by the following equation:</p>
+
+\[A\vec x=\vec b\]
+
+<h2 id="problems">Problems</h2>
+<p>What is Polynomial interpolation?
+&lt;!– #### Problem 1
+<strong>Question:</strong></p>
+
+<p><strong>Answer:</strong> –&gt;</p>
+
+<h2 id="62-matrix-arithmetic">6.2 Matrix Arithmetic</h2>
+<p>I’ll skip the introductory linear algebra for now. Suffice to say $m\times n$ matrices form a vector space under the normal elementwise addition and scalar multiplication. There’s also matrix multiplication which, on the set of invertible $n\times n$ matrices, forms an algebra over a field.</p>
+
+<p>Also, every matrix represents a linear map $f$ from some finite dimensional module to another:</p>
+
+\[f:V\to W\ \ \ \ \ \ \ \ \ \ \ \ \ f(\vec x)=A\vec x\]
+
+<p>Where $\vec x\in V$, and $A\in V\times W$ thus having dimensions $\dim(V)\times\dim(W)$. The converse is also true, that is every finite dimensional linear map can be represented by a finite matrix. Adding and compositing these linear maps is analogous to adding and multiplying matrices.</p>
+
+<p>Noninvertible matrices are called <strong>singular</strong> (i.e. $\det A = 0$) and invertible ones called <strong>nonsingular</strong>. Only square matrices can be invertible, but rectangular ones can have left/right inverses.</p>
+
+<h4 id="row-operations">Row Operations</h4>
+<p>Row operations are and transformation of a matrix that is a composition of the following 3 basic operations:</p>
+
+<ul>
+  <li>Interchanging two rows.</li>
+  <li>Multiplying a row by a nonzero scalar.</li>
+  <li>Adding a linear combination of rows to another row.</li>
+</ul>
+
+<p>While these operations change the matrix, they do not change the solution to the equation $A\vec x=\vec b$ and so can be used to solve for $\vec x$.</p>
+
+<h4 id="solvability-of-linear-systems">Solvability of Linear Systems</h4>
+<p>Consider the linear system $A\vec x=\vec b$ for some square matrix $A$. When $\vec b=\vec 0$ the system is called <strong>homogenous</strong>. When $\vec b \not= \vec 0$ it is <strong>non-homogenous</strong>. Every non-homogenous system has an associated homogenous one by setting $\vec b := \vec 0$. I terms of solvability, note that all 4 of the following propositions are equivalent:</p>
+
+<ul>
+  <li>The system has a unique solution $\vec x$</li>
+  <li>The system has at least one solution $\vec x$</li>
+  <li>The homogenous form of the system has a unique solution.</li>
+  <li>$\det(A)\not=0$</li>
+  <li>$\exists A^{-1}, \ A^{-1}A=I$</li>
+</ul>
+
+<p>Any one of these propositions implies that $\vec x = A^{-1}\vec b$.</p>
+
+<h2 id="problems-1">Problems</h2>
+<h4 id="problem-1">Problem 1</h4>
+<p><strong>Question a:</strong> Simplify this expression:</p>
+
+\[2\begin{bmatrix}
+1 &amp; 0\\
+-1 &amp; 3
+\end{bmatrix}+
+\begin{bmatrix}
+1 &amp; 1\\
+1 &amp; -1
+\end{bmatrix}
+\begin{bmatrix}
+2 &amp; 3\\
+1 &amp; 3
+\end{bmatrix}\]
+
+<p><strong>Answer:</strong> The answer is:</p>
+
+\[\begin{bmatrix}
+2 &amp; 0\\
+-2 &amp; 6
+\end{bmatrix}+
+\begin{bmatrix}
+3 &amp; 6\\
+1 &amp; 0
+\end{bmatrix}=
+\begin{bmatrix}
+5 &amp; 6\\
+-1 &amp; 6
+\end{bmatrix}\]
+
+<p><strong>Question b:</strong> Simplify this expression:
+\(\begin{bmatrix}
+1 &amp; 2\\
+0 &amp; 3
+\end{bmatrix}
+\begin{bmatrix}
+a &amp; b\\
+0 &amp; c
+\end{bmatrix}\)</p>
+
+<p><strong>Answer:</strong> The answer is:</p>
+
+\[\begin{bmatrix}
+a &amp; b+2c\\
+0 &amp; 3c
+\end{bmatrix}\]
+
+<p><strong>Question c:</strong> Solve for $B$:</p>
+
+\[A=I_3-2ww^\top, \ \ \ \ \ \ \ w^\top=\left[\frac{1}{3},\frac{2}{3},\frac{2}{3}\right], \ \ \ \ \ \ \ B=A^2\]
+
+<p><strong>Answer:</strong> First we solve for $ww^\top$:</p>
+
+\[ww^\top=\frac{1}{3^2}\begin{bmatrix}
+1\\2\\2
+\end{bmatrix}\left[1,2,2\right]=
+\frac{1}{9}\begin{bmatrix}
+1 &amp; 2 &amp; 2\\
+2 &amp; 4 &amp; 4\\
+2 &amp; 4 &amp; 4
+\end{bmatrix}\]
+
+<p>Substituting this in, we find that $A$ is:</p>
+
+\[A=I_3-\frac{2}{9}\begin{bmatrix}
+1 &amp; 2 &amp; 2\\
+2 &amp; 4 &amp; 4\\
+2 &amp; 4 &amp; 4
+\end{bmatrix}=\frac{1}{9}\begin{bmatrix}
+8 &amp; -2 &amp; -2\\
+-2 &amp; 5 &amp; -4\\
+-2 &amp; -4 &amp; 5
+\end{bmatrix}\]
+
+<p>And finally, by squaring this matrix we arrive at:</p>
+
+\[B=A^2=\frac{1}{9^2}\begin{bmatrix}
+8 &amp; -2 &amp; -2\\
+-2 &amp; 5 &amp; -4\\
+-2 &amp; -4 &amp; 5
+\end{bmatrix}
+\begin{bmatrix}
+8 &amp; -2 &amp; -2\\
+-2 &amp; 5 &amp; -4\\
+-2 &amp; -4 &amp; 5
+\end{bmatrix}=\frac{1}{9}\begin{bmatrix}
+8 &amp; -2 &amp; -2\\
+-2 &amp; 5 &amp; -4\\
+-2 &amp; -4 &amp; 5
+\end{bmatrix}\]
+
+<p><strong>Question d:</strong> Solve for $B$:</p>
+
+\[A=\begin{bmatrix}
+\cos\theta &amp; \sin\theta\\
+-\sin\theta &amp; \cos\theta
+\end{bmatrix},\ \ \ \ \ \ \ B=AA^\top\]
+
+<p><strong>Answer:</strong> Note that $A^\top$ is also $A^{-1}$ and so $B$ is just the identity:</p>
+
+\[B=AA^\top=\begin{bmatrix}
+\cos\theta &amp; \sin\theta\\
+-\sin\theta &amp; \cos\theta
+\end{bmatrix}\begin{bmatrix}
+\cos\theta &amp; -\sin\theta\\
+\sin\theta &amp; \cos\theta
+\end{bmatrix}=\begin{bmatrix}
+1&amp;0\\0&amp;1
+\end{bmatrix}=I\]
+
+<p><strong>Question e:</strong> Solve for $B$:</p>
+
+\[A=\begin{bmatrix}
+2 &amp; 1 &amp; 0 &amp; \cdots &amp; 0\\
+1 &amp; 2 &amp; 1 &amp; \ddots &amp; \vdots\\
+0 &amp; \ddots &amp; \ddots &amp; \ddots &amp; 0\\
+\vdots &amp; \ddots &amp; 1 &amp; 2 &amp; 1\\
+0 &amp; \cdots &amp; 0 &amp; 1 &amp; 2
+\end{bmatrix},\ \ \ \ \ \ \ \ B=A^2\]
+
+<!-- **Answer:**
+
+$$A^2=\begin{bmatrix}
+5 & 4 & 1 & \cdots & 0\\
+4 & 5 & 1 & \ddots & \vdots\\
+0 & \ddots & \ddots & \ddots & 0\\
+\vdots & \ddots & 1 & 2 & 1\\
+0 & \cdots & 0 & 1 & 2
+\end{bmatrix}$$ -->
+
+<h4 id="problem-2">Problem 2</h4>
+<p><strong>Question:</strong> Consider an $n$th order diagonal matrix:</p>
+
+\[D=\begin{bmatrix}
+\lambda_1&amp;0&amp;\cdots&amp;0\\
+0&amp;\lambda_2&amp;\cdots&amp;0\\
+\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
+0&amp;0&amp;\cdots&amp;\lambda_n\\
+\end{bmatrix}\]
+
+<p>Give a simple rule for computing the product $AD$ and $DA$ where $A$ is ana arbitrary $n$th order matrix.</p>
+
+<p><strong>Answer:</strong> The matrix product $DA$ just has the $i$th row of $A$ scaled by $\lambda_i$:</p>
+
+\[(DA)_ {ij}=\lambda_iA_{ij}\]
+
+<p>Similarly, the product $AD$ has the $i$th column of $A$ scaled by $\lambda_i$:</p>
+
+\[(AD)_ {ij}=\lambda_jA_{ij}\]
+
+<h4 id="problem-3">Problem 3</h4>
+<p><strong>Question:</strong></p>
+
+<p><strong>Answer:</strong></p>
+
+<h2 id="63-gaussian-elimination">6.3 Gaussian Elimination</h2>
+<p>This is a method of solving a system of linear equations. Before we perform it, it is useful to represent our system of $n$ equations in $n$ variables ($A\vec x=\vec b$) as an $n\times(n+1)$ <strong>augmented matrix</strong> like so:</p>
+
+\[(A|b)=\left[\begin{array}{cccc|c}
+a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}&amp;b_1\\
+a_{21}&amp;a_{22}&amp;\cdots&amp;a_{2n}&amp;b_2\\
+\vdots&amp;\vdots&amp;\ddots&amp;\vdots&amp;\vdots\\
+a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn}&amp;b_n\\
+\end{array}\right]\]
+
+<p>Using $R_i$ to denote the $i$th row of the matrix, Gaussian Elimination in 3 dimensions is as follows:</p>
+
+<ul>
+  <li>$R_2-\frac{a_{21}}{a_{11}}R_1:=R_2$ Zero out first variable in row 2</li>
+  <li>$R_3-\frac{a_{31}}{a_{11}}R_1:=R_3$ Zero out first variable in row 3</li>
+  <li>$R_3-\frac{a_{32}}{a_{22}}R_2:=R_3$ Zero out second variable in row 3</li>
+</ul>
+
+<!-- $$\left[\begin{array}{ccc|c}
+a_{11}&a_{12}&a_{13}&b_1\\
+a_{21}&a_{22}&a_{23}&b_2\\
+a_{31}&a_{32}&a_{33}&b_3\\
+\end{array}\right]$$ -->
+
+<p>After Gaussian elimination, we are left with a matrix in row echelon form:</p>
+
+\[\left[\begin{array}{ccccc|c}
+a_{11}&amp;a_{12}&amp;a_{13}&amp;\cdots&amp;a_{1n}&amp;b_1\\
+0&amp;a_{22}&amp;a_{23}&amp;\cdots&amp;a_{2n}&amp;b_2\\
+0&amp;0&amp;a_{33}&amp;\cdots&amp;a_{3n}&amp;b_3\\
+\vdots&amp;\vdots&amp;\vdots&amp;\ddots&amp;\vdots&amp;\vdots\\
+0&amp;0&amp;\cdots&amp;0&amp;a_{nn}&amp;b_n\\
+\end{array}\right]\]
+
+<p>Solving for $\vec x$ is now as simple as back-substituting each component from the bottom up. We start with $x_n=\frac{b_n}{a_nn}$, then substitute that into row $n-1$ solve the linear equation and continue upwards.</p>
+
+<h4 id="partial-pivoting">Partial Pivoting</h4>
+<p>An underlying assumption we’ve made above is that the none of the elements of the form $a_{ii}=0$. We can remedy this by noting that, assuming the matrix is nonsingular, there will always be a row that has a non-zero entry in the $i$th column (that is to say no columns are the zero vector). Because of this, we can interchange the rows so that $(\forall i)\ a_{ii}\not=0$.</p>
+
+<p>Even further this <em>partial pivoting</em> can help reduce numerical instability. At the start of each step $k$ of the elimination we should pivot, i.e. move up, the row $i&gt;k$ with the largest element in column $k$. <em>Complete pivoting</em> takes this further by interchanging the columns as well, but this is usually unnecessary as the added stability isn’t worth the cost of searching.</p>
+
+<h4 id="inverse-matrices">Inverse Matrices</h4>
+<p>We can use Gaussian elimination to calculate inverse matrices. Given an $n$th order matrix $A$, it’s inverse $X=A^{-1}$ obeys the following:</p>
+
+\[AX=I\]
+
+<p>We can split this up into $n$ systems of $n$ equations:</p>
+
+\[(A\vec x_{* i}=\vec e_i)_ {i=1}^n\]
+
+<p>Where $\vec e_i$ is the $i$th basis vector, and thus the $i$th column of $I$. And $\vec x_{* i}$ is the $i$th column of $X$. Solving all $n$ of these systems and putting together all resulting column vectors gives us the inverse $X=A^{-1}$.</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td>That said, the process can be done quicker by simply augmenting the entire identity matrix to $A$ and solving $(A</td>
+      <td>I)$, rather than one column at a time. We can perform Gaussian elimination on this new matrix as before, and translate it back into $n$ systems of equations. Alternatively we can continue to perform row operations on the augmented matrix until the left side is the identity matrix. The resulting matrix on the right side will be $A^{-1}$.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="complexity">Complexity</h4>
+<p>Refer to the textbook for a more detailed count of the operations (additions, multiplications, divisions) but the overall complexity of Gaussian elimination is around $\frac{n^3}{3}$.</p>
+
+<p>This is 3 times better than the $n^3$ operations that outright finding the inverse of a matrix (and using it to find $\vec x$) would take. You’ll notice, though, that they both have $O(n^3)$ time complexity.</p>
+
+<h2 id="lu-decomposition">LU Decomposition</h2>
+<p>LU decomposition uses Gaussian elimination to factor a matrix $A$ into the product of a lower triangular matrix $L$ and an upper triangular matrix $U$:</p>
+
+\[A=LU\]
+
+<p>$U$ will end up being our row echelon form matrix from performing Gaussian elimination on $A$. The elements of $L$ will be of the form:</p>
+
+\[\left[\begin{array}{cccc}
+1&amp;0&amp;\cdots&amp;0\\
+l_{21}&amp;1&amp;\cdots&amp;0\\
+\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
+l_{n1}&amp;l_{n2}&amp;\cdots&amp;1\\
+\end{array}\right]\]
+
+<p>The elements below $L$’s diagonal are the multipliers (including the negative sign) used in performing Gaussian elimination on $A$ to produce $U$.</p>
+
+<h4 id="direct-solution">Direct Solution</h4>
+<p>A simpler solution (I find) is to multiply the two triangular matrices and set their product equal to $A$. Solving the resulting system of equations will result in all elements being known.</p>
+
+<h4 id="lup-decomposition-partial-pivoting">LUP decomposition Partial Pivoting</h4>
+<p>When our decomposition is done with partial pivoting, we need to add a permutation matrix $P$ to account for the row switches:</p>
+
+\[PA=LU\]
+
+<p><em>We can move the inverse of $P$, also a permutation matrix, to the other side giving us $LUP$.</em></p>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+
+  
+
+
+        
+
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

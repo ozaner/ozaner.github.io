@@ -1,0 +1,721 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>  Ozaner’s Notes</title>
+<meta name="description" content="My notes on math, computer science, philosophy, personal projects, and more.">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="">
+<meta property="og:url" content="https://ozaner.github.io/hw/Spring%202019/Num%20Analysis/classnotes5/">
+
+
+  <meta property="og:description" content="My notes on math, computer science, philosophy, personal projects, and more.">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/hw/Spring%202019/Num%20Analysis/classnotes5/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person">
+
+  
+    <div class="author__avatar">
+      
+
+      
+        <img src="/assets/images/bio.gif" alt="Ozaner Hansha" itemprop="image">
+      
+    </div>
+  
+
+  <div class="author__content">
+    
+      <!-- <h3 class="author__name" itemprop="name">Ozaner Hansha</h3> -->
+      <p></p>
+      \(\displaystyle{\LARGE{\text {Oz}}\mkern-1mu{\tiny\underbrace{\LARGE {\text {∀n∈ℝ}}}_{\small {\text {For all real n...}}}}}\)
+    
+    
+      <p class="author__bio" itemprop="description">
+        My notes on math, computer science, philosophy, personal projects, and more.
+      </p>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">Follow</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+        <li>
+          <a href="https://github.com/ozaner" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+      
+
+      
+        <li>
+          <a href="https://medium.com/@ozanerhansha" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-medium" aria-hidden="true"></i> Medium
+          </a>
+        </li>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="https://ozaner.github.io/hw/Spring%202019/Num%20Analysis/classnotes5/" itemprop="url">
+</a>
+          </h1>
+          
+
+
+
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+        <p>Midterm April 23, one page cheat sheet, calculator is allowed</p>
+
+<h2 id="gaussian-quadrature">Gaussian Quadrature</h2>
+<p>The idea is to use a higher order polynomial than linear (trapezoid) or quadratic (Simpson) to interpolate the function and integrate. To deal with the Runge phenomenon, we don’t use equally distributed interpolation points.</p>
+
+<h4 id="case-i-node">Case I node</h4>
+<p>We have n+1 nodes, where n=0 so there is one node. We want to approximate:</p>
+
+<p>…</p>
+
+<p>don’t get the derivation but the Guassian numerical integral for n=0, i.e. 1 point:</p>
+
+\[\int_{-1}^1f(x)\ dx\approx f(x)\cdot 2\]
+
+<h4 id="case-2-nodes">Case 2 nodes</h4>
+<p>We have n+1 nodes, where n=1 so 2 nodes. We want to approximate the inegral of:</p>
+
+\[\int_{-1}^1f(x)\ dx\approx f(x_0)\cdot w_0+f(x_1)\cdot w_1\]
+
+<p>What are the 4 unknowns, such that the formula is as acuurate as possible? We have:</p>
+
+\[f(x)=c_1+c_2x+c_3x^2+c_4x^3\]
+
+<p>We make a system of 4 equations:</p>
+
+\[\begin{align*}
+\int_{-1}^1f(x)\ dx&amp;=\int_{-1}^1 c_1+c_2x+c_3x^2+c_4x^3\ dx\\
+&amp;=w_0(c_0+c_2x_0+c_3x^2_0+c_4x^3_0)\\
+&amp;+w_1(c_1+c_2x_1+c_3x^2_1+c_4x^3_1)\\
+\end{align*}\]
+
+<p>…</p>
+
+<p>For n=1, 2 pts, we can approxiamte the integral from [-1,1] of f(x) by the following:</p>
+
+\[\int_{-1}^1 f(x)\ dx\approx f\left(-\sqrt{\frac{1}{3}}\right)\cdot 1+f\left(\sqrt{\frac{1}{3}}\right)\cdot 1\]
+
+<h4 id="general-case">General case</h4>
+<p>In general to find the n+1 weights and nodes that make the following the closest:</p>
+
+\[\int_{-1}^1f(x)\ dx\approx\sum_{i=0}^n f(x_i)\cdot w_i\]
+
+<p>We find the $x_i$ and $w_i$ such that the following equation is exactly true:</p>
+
+\[\int_a^b p(x)\ dx=\sum_{i=0}^n p(x_i)\cdot w_i\]
+
+<p>where $p(x)$ is a polynomial of degree $2n+1$:</p>
+
+\[p(x)=c_0+c_1x+c_2x^2+\cdots c_{2n+1}x^{2n+1}\]
+
+<p>Our equations are:</p>
+
+<p>\(w_0+w_1+\cdots w_n=\int_{-1}^1 1\ dx=2\)
+\(w_0x_0+w_1x_1+\cdots w_nx_n=\int_{-1}^1 x\ dx=0\)
+\(w_0x_0^2+w_1x_1^2+\cdots w_nx_n^2=\int_{-1}^1 x^2\ dx=\frac{2}{3}\)
+\(\cdots\)
+\(w_0x_0^{2n+1}+w_1x_1^{2n+1}+\cdots w_nx_n^{2n+1}=\int_{-1}^1 x^{2n+1}\ dx\)</p>
+
+<p>For this class we’ll only need the following weights and nodes (for n=0,1,2) using the Gussian-Legandre method is:</p>
+
+<p>\(f(0)\cdot 2\)
+\(f\left(-\sqrt{\frac{1}{3}}\right)+f\left(\sqrt{\frac{1}{3}}\right)\)
+\(\frac{5}{9}f\left(-\sqrt{\frac{3}{5}}\right)+\frac{8}{9}f(0)+\frac{5}{9}f\left(\sqrt{\frac{3}{5}}\right)\)</p>
+
+<p>Look online for the weights and nodes for other n.</p>
+
+<h4 id="change-of-interval-of-integration">Change of interval of integration</h4>
+
+\[\int_a^b f(x)\ dx=\frac{b-a}{2}\int_{-1}^1\]
+
+<h2 id="ivps">IVPs</h2>
+<p>An IVP is a differential equation:</p>
+
+\[y'(x)=f(x,y(x))\]
+
+<p>along with an initial condition</p>
+
+\[y(x_0)=y_0\]
+
+<p>A solution to an IVP is a function $y(x)$ that satisfies both conditions</p>
+
+<h4 id="properties">Properties</h4>
+<p>An ODE may not be stable and it may not have a unique solution. When this is the case…</p>
+
+<p>Stability definition: We say that the IVP is <em>well-conditioned</em> on an interval $[x_0,T]$ if:</p>
+
+\[\partial_yf(x,y)&lt;0\]
+
+<p>For all $x_0\le x\le T$</p>
+
+<p>And unstable when it is positive.</p>
+
+<h2 id="midterm-2">Midterm 2</h2>
+<ul>
+  <li>Poly Interpolation in Lagrange/Newton form</li>
+  <li>Error estimate of poly interpolation</li>
+  <li>
+    <h2 id="piecewise-interpolation-error">Piecewise interpolation (error?)</h2>
+  </li>
+  <li>Trapezoid/Simpson Method (Composite)</li>
+  <li>Error estimate for ^</li>
+  <li>Gauss(-Lagrange) Integral formulas for n=0,1,2,3</li>
+</ul>
+
+<p>For a peicewise interpolation, when awsked to give p(x) give just that, a peicewose function with the curly braces and each line/quadratic for whatever intervals</p>
+
+<p>quadratic piecewise needs n+1 nodes where n is even.</p>
+
+<p>The error for an interpolating line at some $x$:</p>
+
+\[|f(x)-p_1(x)|\le\frac{|(x-x_0)(x-x_1)|}{2!}\max_{\xi\in[x_0,x_1]}|f''(\xi)|\]
+
+<p>Then we can find the max of <em>that</em> bound by finding the $x$ that maximizes that function to get an error bound.</p>
+
+<p>For an error bound on a peicewise interpolation, we find the max bound of all peices then pick the greatest one.</p>
+
+<p>For a quadratic interpolation it is much the same:</p>
+
+\[|f(x)-p_2(x)|\le\frac{|(x-x_0)(x-x_1)(x-x_2)|}{3!}\max_{\xi\in[x_0,x_1]}|f'''(\xi)|\]
+
+<h2 id="eulers-method">Eulers method</h2>
+<p>Given an IVP: $y’(x)=f(x,y(x)$ and $y(x_0)=y_0$ we need to find the function $y(x)$. We want the approximate values of $y(x)$ over some interval $[a,b]$ (where $a=x_0$). First we split $[a,b]$ into $n$ subintervals (which means we have $n+1$ nodes):</p>
+
+\[a=x_0&lt;x_1&lt;\cdots&lt;x_n=b\]
+
+<p>We then perform the following iteration to compute the values of $y(t)$ at the nodes:</p>
+
+\[y_{i+1}=y_i+h_if(x_i,y_i)\]
+
+<p>where $h_i$ is the step size (distance between nodes):</p>
+
+\[h_i=x_{i+1}-x_i\]
+
+<p><em>technically, the Euler method has a constant step size. This is a more general version of it.</em></p>
+
+<h4 id="example">Example</h4>
+<p>So if we wanted to find $y(2)$ given an IVP of $y’(t)=f(t,y)$ and $y(0)=y_0$ we simply use Euler’s method with $n$ sub intervals (the higher $n$ is the greater the accuracy) on the interval $[0,2]$.</p>
+
+<h4 id="local-error">Local Error</h4>
+<p>The <strong>local truncation error</strong> (LTE) of the Euler method. Let $y(t)$ be the exact solution of the ODE. The LTE of the Euler method at $x_i$ is given by:</p>
+
+\[LTE(x_{i+1}=y(x_{i+1})-y(x_i)-h_if(x_i,y(x_i))\]
+
+<p>Note that when $i=0$ we get:</p>
+
+\[LTE(x_1)=y(x_1)-\underbrace{y(x_0)+h_0f(x_0,y_0)}_{=y_1}\]
+
+<h4 id="local-error-complexity">Local Error Complexity</h4>
+<p>We can rephrase the LTE at $x_i$ by using $y$’s Taylor expansion:</p>
+
+\[y(x_i+h_i)=y(x_i)+y'(x_i)h_i+\frac{y''(x_i)}{2}h_i^2+\cdots\]
+
+<p>We have:</p>
+
+\[LTE(x_{i+1})=\left[y(x_i)+y'(x_i)h_i+\frac{y''(x_i)}{2}h_i^2+\cdots\right]-y(x_i)-h_if(x_i,y(x_i))\]
+
+<p>Canceling we arrive at:</p>
+
+\[LTE(x_{i+1})=\frac{y''(x_i)}{2}h_i^2+\frac{y'''(x_i)}{3!}h_i^3+\cdots=O(h_i^2)\]
+
+<p>As we can see, the only way to minimize the LTE is to use smaller $h_i$ (we can’t change the solution and thus can’t change its higher derivatives).</p>
+
+<p>Big picture: the LTE of the Euler Method is $O(h^2)$ for uniform intervals.</p>
+
+<h4 id="global-error">Global Error</h4>
+<p>The global error is approximately equal to the sum of the local error at each step:</p>
+
+\[GTE\approx\sum_{i=0}^nLTE(x_{i+1})=O(nh_i^2)\]
+
+<p>If the step size is constant then $nh=b-a$. Thus, the global error is:</p>
+
+\[|y(b)-y_n|=O(h)\]
+
+<h2 id="taylor-series-method">Taylor series method</h2>
+<p>Use Consider the taylor expansion of $y(x_{i+1})$</p>
+
+\[y(x_{i+1})=y(x_i+h_i)=y(x_i)+y'(x_i)h_i+\frac{y''(x_i)}{2}h_i^2+\cdots\]
+
+<p>for example, if we want a method whose $LTE=O(h_i^3)$ then we use the following iteration:</p>
+
+\[y(x_{t+1})\approx y(x_i)+h_iy'(x_i)+\frac{h_i^2}{2}y''(x_i)\]
+
+<p>Notice we took the first 3 terms from the expansion, meaning our error is $O(h_i^3)$. This method requires that we have the first $n$ derivatives of $y$.</p>
+
+<p>To find $y’‘(x_i)$</p>
+
+\[y''(x)=\frac{d}{dx}[y'(x)]=\frac{d}{dx}f(x,y(x))=\frac{\partial f}{\partial x}+\frac{\partial f}{\partial y}y'=\frac{\partial f}{\partial x}+\frac{\partial f}{\partial y}f(x,y(x))\]
+
+<p><em>note the chain rule in the total derivative on the right hand side.</em></p>
+
+<p>Using the general derivation we have a better iteration:</p>
+
+\[y_{i+1}= y_i+h_if(x_i,y_i)+\frac{h_i^2}{2}\left[\frac{\partial f}{\partial x}+\frac{\partial f}{\partial y}\cdot f\right]_ {(x_i,y_i)}\]
+
+<p>So, given some initial condition $y(x_0)=y_0$ and function $y’(x)=f(x,y(x))$, we can solve for a method by splitting the intervals up and computing the partial derivatives.</p>
+
+<h2 id="runge-kutta-method">Runge Kutta Method</h2>
+<p>quiz thursday: eulers methiod, runge kutta, taylor method</p>
+
+<p>In order to avoid computing the partial derivatives to use the Taylor method, we can use the Runge-Kutta method. The idea is that we start with Taylor series method of order two:</p>
+
+\[y_{i+1}= y_i+hy'(x_i)+\frac{h_i^2}{2}\frac{d}{dx}f(x,y(x))\]
+
+<p>But now instead of computing $\frac{d}{dx}f(x,y(x))$ we approximate it:</p>
+
+\[\frac{d}{dx}f(x_i,y(x_i))\approx\frac{f(x_{i+1},y(x_{i+1}))-f(x_i,y(x_i))}{x_{i+1}-x_{i}}\]
+
+<p>Plugging this in for $\frac{d}{dx}f$ in the second order method and simplifying we find (aka the trapezoid method):</p>
+
+\[y_{i+1}=y_i+\frac{h}{2}[f(x_i,y_i)+f(x_{i_1},y_{i+1})]\]
+
+<p>This is an implicit method because we don’t have $y_{i+1}$ when calculating $y_i$. To solve the trapezoid method, we need to solve a non-linear equation in general. But in special cases, we can use the method directly. That is, if $f$ is a linear equation then we can solve for $y_{i+1}$ and use the method.</p>
+
+<h4 id="heuns-method">Heun’s Method</h4>
+<p>Another way to get around this is to approximate the $y_{i+1}$ term in our already approximated approximation (?):</p>
+
+\[y_{i+1}\approx y_i+hf(x,y_i)\]
+
+<p>And so our approximation $^3$ is given by:</p>
+
+\[y_{i+1}=y_i+\frac{h}{2}[f(x_i,y_i)+f(x_{i+1},y_i+hf(x_i,y_i))]\]
+
+<p>Put another way (computationally simplified):</p>
+
+\[\begin{align*}
+v_1&amp;=f(x_i,y_i)\\
+v_2&amp;=f(x_i+h,y_i+hv_1)\\
+y_{i+1}&amp;=t_i+\frac{h}{2}[v_1+v_2]
+\end{align*}\]
+
+<p>And the error can be shown to be $O(h^3)$.</p>
+
+<h2 id="final">Final</h2>
+<p>Final exam on may 10th (F) 8-11 AM. RWH (Richard weeks Hall) Room 105</p>
+
+<h2 id="runge-kutta-v2">Runge Kutta v2</h2>
+<p>apparently runge kutta is a class of methods. Eulers method is an order 1 runge kutta method with LTE $O(h^2)$. the order 2 runge kutta method which has LTE of $O(h^3)$ is:</p>
+
+\[\begin{gather*}
+v_1=f(x_i,y_i)\\
+v_2=f(x_i+\beta h,y_i+\beta v_1)\\
+y_{i+1}=y_i+h[\alpha_1v_1+\alpha_2v_2]
+\end{gather*}\]
+
+<p>For 3 constants $\alpha_1,\alpha_2, \beta$ which we can choose such that $O(h^3)$. For example, Heuns method is when $\alpha=\frac{1}{2}$ meaning $\alpha_1=\alpha_2=\frac{1}{2}$ and $\beta=1$.
+The modified Euler’s method is when $\alpha=0$ meaning $\alpha_1=0,\alpha_2=1$ and $\beta=\frac{1}{2}$.</p>
+
+<p>A <em>classic</em> runge-kutta method (a 4th order method):</p>
+
+\[\begin{gather*}
+v_1=f(x_i,y_i)\\
+v_2=f(x_i+\frac{h}{2},y_i+\frac{h}{2} v_1)\\
+v_3=f(x_i+\frac{h}{2},y_i+\frac{h}{2} v_2)\\
+v_4=f(x_i+h,y_i+h v_3)\\
+y_{i+1}=y_i+\frac{1}{6}[v_1+2v_2+2v_3+v_4]
+\end{gather*}\]
+
+<p>Giving us an LTE of $O(h^5)$</p>
+
+<h4 id="stability-of-eulers-method">Stability of eulers method</h4>
+<p>Consider the following euler method:</p>
+
+\[\begin{align*}
+y_{i+1}=y_i+hf(x_i,y_i)\\
+y_0=1
+\end{align*}\]
+
+<p>And a perterbation of it denoted with a superscript $\epsilon$</p>
+
+\[\begin{align*}
+y_{i+1}^\epsilon=y_i+hf(x_i,y_i^\epsilon)\\
+y_0^\epsilon=1
+\end{align*}\]
+
+<p>when is the followng true (i.e. its linearly stable):</p>
+
+\[|y_{i+1}-y_{i+1}^\epsilon|\le O(\epsilon)\]
+
+<p>some math later…</p>
+
+\[y_i-y_i^\epsilon=[1+h\partial_yf_n+1](y_{i-1}-y_{i-1}^\epsilon)\]
+
+<p>So basically we need the following term to be less than 1 for the method to be stable for all steps $n$:</p>
+
+\[|1+h\partial_yf|\lt 1\]
+
+<p>this means</p>
+
+\[|y_{i-1}-y_{i-1}^\epsilon|&lt;|y_{0}-y_{0}^\epsilon|&lt;\epsilon\]
+
+<h4 id="example-1">Example</h4>
+<p>so for example:</p>
+
+\[y'=x^2y\ \ \ \ \ \ \ \ \  y(0)=1\]
+
+<p>The term becomes:</p>
+
+\[|1+h\partial_yf|=|1+h(-x^2)|\lt 1\]
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+
+  
+
+
+        
+
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

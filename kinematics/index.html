@@ -1,0 +1,751 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Kinematics - Ozaner’s Notes</title>
+<meta name="description" content="On the kinematic equations of classical mechanics.">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+  <meta property="article:author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="Kinematics">
+<meta property="og:url" content="https://ozaner.github.io/kinematics/">
+
+
+  <meta property="og:description" content="On the kinematic equations of classical mechanics.">
+
+
+
+  <meta property="og:image" content="https://ozaner.github.io/assets/images/physics/blackhole.gif">
+  
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2018-03-17T00:00:00+00:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/kinematics/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+  
+
+
+
+
+
+
+
+
+<div class="page__hero--overlay"
+  style=" background-image: url('/assets/images/physics/blackhole.gif');"
+>
+  
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">
+        
+          Kinematics
+
+        
+      </h1>
+      
+        <p class="page__lead">On the kinematic equations of classical mechanics.
+</p>
+      
+      
+
+
+
+      
+    </div>
+  
+  
+    <span class="page__hero-caption"><a href="https://jameszanoni.com/">James Zanoni</a>
+</span>
+  
+</div>
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person">
+
+  
+    <div class="author__avatar">
+      
+
+      
+        <img src="/assets/images/bio.gif" alt="Ozaner Hansha" itemprop="image">
+      
+    </div>
+  
+
+  <div class="author__content">
+    
+      <!-- <h3 class="author__name" itemprop="name">Ozaner Hansha</h3> -->
+      <p></p>
+      \(\displaystyle{\LARGE{\text {Oz}}\mkern-1mu{\tiny\underbrace{\LARGE {\text {∀n∈ℝ}}}_{\small {\text {For all real n...}}}}}\)
+    
+    
+      <p class="author__bio" itemprop="description">
+        My notes on math, computer science, philosophy, personal projects, and more.
+      </p>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">Follow</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+        <li>
+          <a href="https://github.com/ozaner" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+      
+
+      
+        <li>
+          <a href="https://medium.com/@ozanerhansha" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-medium" aria-hidden="true"></i> Medium
+          </a>
+        </li>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Kinematics">
+    <meta itemprop="description" content="On the kinematic equations of classical mechanics.">
+    <meta itemprop="datePublished" content="2018-03-17T00:00:00+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc" aria-label="Table of contents">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Overview</h4></header>
+              <ul class="toc__menu"><li><a href="#variable-acceleration">Variable Acceleration</a></li><li><a href="#constant-acceleration">Constant Acceleration</a></li><li><a href="#notational-cleanup">Notational Cleanup</a><ul><li><a href="#displacement-vs-position">Displacement vs. Position</a></li><li><a href="#average-velocity">Average Velocity</a></li><li><a href="#dot-product">Dot Product</a></li></ul></li><li><a href="#the-kinematic-equations">The Kinematic Equations</a></li><li><a href="#graphing">Graphing</a><ul><li><a href="#general-info">General Info</a></li><li><a href="#graph-shapes">Graph Shapes</a></li></ul></li></ul>
+            </nav>
+          </aside>
+        
+        <!-- Make vectors bold rather than arrow headed -->
+<p>$\renewcommand{\vec}[1]{\mathbf{#1}}$</p>
+
+<p><strong>Kinematics</strong> describes the motion of objects through space over time. That is to say, it allows us to predict the future and past trajectories of objects in terms of their position, velocity, and acceleration. How an object gets it’s acceleration (i.e. forces) is what <strong>dynamics</strong> seeks to explain.</p>
+
+<p>In this post we will be discussing translational kinematics in relation to <strong>classical mechanics</strong>, where space and time are separate and position is definite. Indeed, when it comes to both relativistic and quantum physics, the very notion of quantities like position and velocity are put into question. The resulting kinematics under these regimes are beyond the scope of this post.</p>
+
+<h2 id="variable-acceleration">Variable Acceleration</h2>
+<p>To calculate the motion of an object with continuous acceleration over time, simply refer to the definitions of velocity and acceleration:</p>
+
+\[\begin{align}
+\vec{v}&amp;=\frac{d\vec{x}}{dt}\\
+\vec{a}&amp;=\frac{d\vec{v}}{dt}
+\end{align}\]
+
+<p>Integrating these equations we get:</p>
+
+\[\begin{align}
+\vec{x}&amp;=\int\vec{v} \,dt+\vec{x}_0\\
+\vec{v}&amp;=\int\vec{a} \,dt+\vec{v}_0
+\end{align}\]
+
+<ul>
+  <li>$\vec{x}$ is the object’s position as a function of time.</li>
+  <li>$\vec{x}_0$ is the initial position, usually taken to be at \(t=0\).</li>
+  <li>$\vec{v}$ is the object’s velocity as a function of time.</li>
+  <li>$\vec{v}_0$ is the initial velocity, usually taken to be at \(t=0\).</li>
+  <li>$\vec{a}$ is the object’s acceleration as a function of time.</li>
+  <li>$t$ is time.</li>
+</ul>
+
+<h2 id="constant-acceleration">Constant Acceleration</h2>
+<p>When acceleration is assumed to be constant, as is the case for any physical system not subject to a net force, the following <strong>kinematic equations</strong> can be derived:</p>
+
+<details>
+<summary><strong>Position Independent Equation</strong></summary>
+<p>$$\begin{align}
+\vec{v}&amp;=\int\vec{a} \,dt+\vec{v}_0 &amp;\text{(integral def. of $\vec{v}$)}\\
+&amp;=\vec{a}\int dt+\vec{v}_0 &amp;\text{($\vec{a}$ is constant)}\\
+&amp;=t\vec{a}+\vec{v}_0
+\end{align}$$</p>
+<p>$$\boxed{\vec{v}=\vec{v}_0+t\vec{a}}$$</p>
+</details>
+
+<details>
+<summary><strong>Velocity Independent Equation</strong></summary>
+<p>$$\begin{align}
+\vec{v}&amp;=t\vec{a}+\vec{v}_0 &amp;\text{($\vec{x}$ independent Eq.)}\\
+\vec{x}&amp;=\int\vec{v} \,dt+\vec{x}_0 &amp;\text{(integral def. of $\vec{x}$)}\\
+&amp;=\int(t\vec{a}+\vec{v}_0) \,dt+\vec{x}_0&amp;\text{(plug in $\vec v$)}\\
+&amp;=\int t\vec{a}\,dt + \int\vec{v}_0 \,dt+\vec{x}_0 \\
+&amp;=\vec{a}\int t \,dt + t\vec{v}_0+\vec{x}_0 &amp;\text{($\vec{a}$ is constant)}\\
+&amp;=\frac{t^2\vec{a}}{2}+t\vec{v}_0+\vec{x}_0
+\end{align}$$</p>
+<p>$$\boxed{\vec{x}=\vec{x}_0+t\vec{v}_0+\frac{t^2\vec{a}}{2}}$$</p>
+</details>
+
+<details>
+<summary><strong>Acceleration Independent Equation</strong></summary>
+<p>$$\begin{align}
+\vec{v}&amp;=t\vec{a}+\vec{v}_0 &amp;\text{($\vec{x}$ independent Eq.)}\\
+\vec{a}&amp;=\frac{\vec{v}-\vec v_0}{t}&amp;\text{(solve for $\vec a$)}\\
+\vec{x}&amp;=\frac{t^2\vec{a}}{2}+t\vec{v}_0+\vec{x}_0 &amp;\text{($\vec{v}$ independent Eq.)}\\
+&amp;=\frac{t^2\frac{\vec{v}-\vec v_0}{t}}{2}+t\vec{v}_0+\vec{x}_0&amp;\text{(plug in $\vec a$)}\\
+&amp;=t\frac{\vec v_0+\vec{v}}{2}+\vec{x}_0
+\end{align}$$</p>
+<p>$$\boxed{\vec{x}=\vec{x}_0+t\frac{\vec v_0+\vec{v}}{2}}$$</p>
+</details>
+
+<details>
+<summary><strong>Time Independent Equation</strong></summary>
+<p>$$\begin{align}
+\vec{v}&amp;=t\vec{a}+\vec{v}_0 &amp;\text{($\vec{x}$ independent Eq.)}\\
+{\vec{a}}t&amp;=\vec{v}-\vec{v}_0&amp;\text{(rearrange)}\\
+\vec{x}&amp;=t\frac{\vec v_0+\vec{v}}{2}+\vec{x}_0 &amp;\text{($\vec{a}$ independent Eq.)}\\
+2(\vec{x}-\vec{x}_0)&amp;=t(\vec{v}+\vec{v}_0)&amp;\text{(rearrange)}\\
+2\vec{a}\cdot(\vec{x}-\vec{x}_0)&amp;=t\vec{a}\cdot (\vec{v}+\vec{v}_0)&amp;\text{(dot product w/ $\vec a$)}\\
+&amp;=(\vec{v}-\vec{v}_0)\cdot(\vec{v}+\vec{v}_0)&amp;\text{(plug in $t\vec a$)}\\
+&amp;=\vec{v} \cdot \vec{v} - \vec{v}_0 \cdot \vec{v}_0 &amp;\text{(foil dot product)}\\
+&amp;=\left \| \vec{v} \right \|^2-\left \| \vec{v}_0 \right \|^2\\
+\end{align}$$</p>
+
+<p>$$\boxed{\left \| \vec{v} \right \|^2 = 2\vec{a}\cdot(\vec{x}-\vec{x}_0)+\left \| \vec{v}_0 \right \|^2}$$</p>
+</details>
+
+<h2 id="notational-cleanup">Notational Cleanup</h2>
+<p>There are a couple of things we can do to clean up this set of 4 equations before we display them all together.</p>
+
+<h3 id="displacement-vs-position">Displacement vs. Position</h3>
+<p>While these equations describe the movement of an object in terms of its initial and current position, $\vec{x}_0$ and $\vec{x}$ respectively, it is common to think about kinematics in terms of <strong>displacement</strong>, or change in distance, $\Delta\vec{x}$ instead:</p>
+
+\[\Delta\vec{x}=\vec{x}-\vec{x}_0\]
+
+<h3 id="average-velocity">Average Velocity</h3>
+<p>If we look at the acceleration independent equation, we can see it contains the expression $\frac{\vec v_0+\vec{v}}{2}$. As it turns out, when acceleration is constant, this expression is actually equivalent to the object’s <strong>average velocity</strong> $\overline{\vec{v}}$:</p>
+
+<details>
+<summary>Derivation</summary>
+<p>$$\begin{align}
+\overline{\vec{v}}&amp;=\frac{\vec{x}-\vec{x}_0}{t} &amp;\text{(def. of $\overline{\vec{v}}$)}\\
+t\overline{\vec{v}}&amp;=\vec{x}-\vec{x}_0\\
+\vec{x}-\vec{x}_0&amp;=\frac{t^2\vec{a}}{2}+t\vec{v}_0 &amp;\text{($\vec{v}$ independent Eq.)}\\
+t\overline{\vec{v}}&amp;=\frac{t^2\vec{a}}{2}+t\vec{v}_0\\
+\overline{\vec{v}}&amp;=\frac{t\vec{a}}{2}+\vec{v}_0\\
+\vec{v}&amp;=t\vec{a}+\vec{v}_0 &amp;\text{($\vec{x}$ independent Eq.)}\\
+t\vec{a}&amp;=\vec{v}-\vec{v}_0\\
+\overline{\vec{v}}&amp;=\frac{\vec{v}-\vec{v}_0}{2}+\vec{v}_0=\frac{\vec v_0+\vec{v}}{2}
+\end{align}$$</p>
+</details>
+
+\[\overline{\vec{v}}=\frac{\vec v_0+\vec{v}}{2}\]
+
+<h3 id="dot-product">Dot Product</h3>
+<p>When deriving the time independent kinematic equation, we used the dot product when manipulating the expressions $t\vec{a}\cdot(\vec{v}+\vec{v}_0)$ and $(\vec{v}-\vec{v}_0)\cdot(\vec{v}+\vec{v}_0)$. We were justified in doing so because the dot product is both commutative and distributive.</p>
+
+<p>The dot product of a vector with itself is that vector’s <strong>squared norm</strong> and is often denoted as such:</p>
+
+\[\vec{v}\cdot\vec{v}=\left \| \vec{v} \right \|^2=v^2\]
+
+<h2 id="the-kinematic-equations">The Kinematic Equations</h2>
+<p>Taking into account average velocity, the simpler dot product notation, and using displacement instead of position, we can rewrite the kinematic equations for constant acceleration as:</p>
+
+\[\begin{gather}
+&amp;\vec{v}=\vec{v}_0+t\vec{a} &amp;\text{($\vec{x}$ independent)}\\
+&amp;\Delta\vec{x}=t\vec{v}_0+\frac{t^2\vec{a}}{2} &amp;\text{($\vec{v}$ independent)}\\
+&amp;\Delta\vec{x}=t\overline{\vec{v}}=t\frac{\vec v_0+\vec{v}}{2} &amp;\text{($\vec{a}$ independent)}\\
+&amp;v^2 = v_0^2+2\vec{a}\cdot\Delta\vec{x} &amp;\text{(t independent)}
+\end{gather}\]
+
+<!-- #### Note on Applicability of Kinematic Equations
+It is important to note that the kinematic equations apply to all systems of 3 variables $x, \frac{dx}{dt}$, and $\frac{d^2x}{dt^2}$ as long as $$\frac{d^2x}{dt^2}$$ is constant. For example, $x$ could represent the  -->
+
+<h2 id="graphing">Graphing</h2>
+<p>When the position, velocity, and acceleration functions are graphed with respect to time, their graphs are related by the kinematic equations.</p>
+
+<h3 id="general-info">General Info</h3>
+<p>For any graph of $\vec{x}(t)$</p>
+<ul>
+  <li>Slope of the secant line created by two points is the average velocity during that time interval.</li>
+  <li>Slope of line tangent to curve at time \(t\) is the object’s instantaneous velocity at $t$.</li>
+</ul>
+
+<p>For any graph of $\vec{v}(t)$</p>
+<ul>
+  <li>Slope of the secant line created by two points is the average acceleration during that time interval.</li>
+  <li>Slope of line tangent to curve at time \(t\) is the object’s instantaneous acceleration at \(t\).</li>
+  <li>Area under a region of the curve from $[a,b]$ is the object’s displacement during $[a,b]$.</li>
+</ul>
+
+<p>For any graph of $\vec{a}(t)$</p>
+<ul>
+  <li>Area under a region of the curve from $[a,b]$ is the object’s change in velocity during $[a,b]$.</li>
+</ul>
+
+<h3 id="graph-shapes">Graph Shapes</h3>
+<p><img src="/assets/images/physics/kinematics.png?style=centerme" alt="graphs" /></p>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+    
+
+
+
+  
+
+  <p class="page__taxonomy">
+    <strong><i class="fas fa-fw fa-tags" aria-hidden="true"></i> Tags: </strong>
+    <span itemprop="keywords">
+    
+      <a href="/tags/#physics" class="page__taxonomy-item p-category" rel="tag">physics</a>
+    
+    </span>
+  </p>
+
+
+  
+
+  
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2018-03-17T00:00:00+00:00">March 17, 2018</time></p>
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+    
+
+<div class="page__related">
+  
+  <h2 class="page__related-title">You May Also Enjoy</h2>
+  <div class="grid__wrapper">
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/binomial-coefficient/" rel="permalink">Combinations &amp; Binomial Coefficients
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Notes on combinations, binomial coefficients, and their variants.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/inclusion-exclusion-principle/" rel="permalink">The Inclusion-Exclusion Principle
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Generalizing a key theorem of set theory and probability theory to measure theory.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/permutations/" rel="permalink">Permutations
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Notes on the definition, notation, and variants of the permutation.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/autonomous-equations/" rel="permalink">Autonomous Differential Equations
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">An overview of the class of differential equations that are invariant over time.
+</p>
+  </article>
+</div>
+
+    
+  </div>
+</div>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

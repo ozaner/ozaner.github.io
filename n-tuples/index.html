@@ -1,0 +1,791 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>$n$-Tuples - Ozaner’s Notes</title>
+<meta name="description" content="A rigorous look at the definition and properties of $n$-tuples.">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+  <meta property="article:author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="$n$-Tuples">
+<meta property="og:url" content="https://ozaner.github.io/n-tuples/">
+
+
+  <meta property="og:description" content="A rigorous look at the definition and properties of $n$-tuples.">
+
+
+
+  <meta property="og:image" content="https://ozaner.github.io/assets/images/math/set-theory-splash.png">
+  
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2018-04-23T00:00:00+00:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/n-tuples/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+  
+
+
+
+
+
+
+
+
+<div class="page__hero--overlay"
+  style=" background-image: url('/assets/images/math/set-theory-splash.png');"
+>
+  
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">
+        
+          $n$-Tuples
+
+        
+      </h1>
+      
+        <p class="page__lead">A rigorous look at the definition and properties of $n$-tuples.
+</p>
+      
+      
+
+
+
+      
+    </div>
+  
+  
+</div>
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person">
+
+  
+    <div class="author__avatar">
+      
+
+      
+        <img src="/assets/images/bio.gif" alt="Ozaner Hansha" itemprop="image">
+      
+    </div>
+  
+
+  <div class="author__content">
+    
+      <!-- <h3 class="author__name" itemprop="name">Ozaner Hansha</h3> -->
+      <p></p>
+      \(\displaystyle{\LARGE{\text {Oz}}\mkern-1mu{\tiny\underbrace{\LARGE {\text {∀n∈ℝ}}}_{\small {\text {For all real n...}}}}}\)
+    
+    
+      <p class="author__bio" itemprop="description">
+        My notes on math, computer science, philosophy, personal projects, and more.
+      </p>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">Follow</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+        <li>
+          <a href="https://github.com/ozaner" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+      
+
+      
+        <li>
+          <a href="https://medium.com/@ozanerhansha" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-medium" aria-hidden="true"></i> Medium
+          </a>
+        </li>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="$n$-Tuples">
+    <meta itemprop="description" content="A rigorous look at the definition and properties of $n$-tuples.">
+    <meta itemprop="datePublished" content="2018-04-23T00:00:00+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc" aria-label="Table of contents">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Overview</h4></header>
+              <ul class="toc__menu"><li><a href="#definition">Definition</a><ul><li><a href="#1-tuples">$1$-tuples</a></li><li><a href="#2-tuples">$2$-tuples</a></li><li><a href="#n-tuples">$n$-tuples</a></li><li><a href="#existence-in-zfc">Existence in ZFC</a></li></ul></li><li><a href="#simultaneous-interpretation">Simultaneous Interpretation</a></li><li><a href="#equality">Equality</a></li><li><a href="#extraction">Extraction</a><ul><li><a href="#extracting-elements-of-2-tuples">Extracting Elements of $2$-tuples</a></li><li><a href="#extracting-elements-of-n-tuples">Extracting Elements of $n$-tuples</a></li></ul></li><li><a href="#some-uses">Some Uses</a><ul><li><a href="#cartesian-product">Cartesian product</a></li><li><a href="#mathematical-structures">Mathematical Structures</a></li></ul></li></ul>
+            </nav>
+          </aside>
+        
+        <!-- An $n$-tuple is an ordered list of $n$ elements. It is dissimilar to a set in that the order of its elements matter, it must be finite, and it can contain multiples of the same element.
+
+Here are some common names for tuples of different size:
+
+$n$-Tuple | Alt. Name
+:--|:--
+$0$-tuple | null-tuple
+$1$-tuple | singleton
+$2$-tuple | ordered pair
+$3$-tuple | ordered triplet
+$n$-tuple | -->
+
+<!-- *My [medium article](https://medium.com/@ozanerhansha/the-ordered-pair-and-set-theory-69aa6e2b8a32) on ordered pairs and their uses.* -->
+
+<!--more-->
+
+<h2 id="definition">Definition</h2>
+<h3 id="1-tuples">$1$-tuples</h3>
+<p>By convention, we define a $1$-tuple to simply be a set. This definition fits in nicely with the definition of the <a href="\cartesian-product#special-products">unary Cartesian product</a> we put forward in our post on Cartesian products.</p>
+
+<h3 id="2-tuples">$2$-tuples</h3>
+<p>We define $2$-tuples, more commonly known as <strong>ordered pairs</strong>, using the Kuratowski definition:</p>
+
+\[(x_1,x_2)=\{\{x_1\},\{x_1,x_2\}\}\]
+
+<p>The above definition distinguishes $x_1$ from $x_2$ in that both sets in the right set contain $x_1$ but only one contains $x_2$. This is what gives the pair order.</p>
+
+<p class="notice--info">You’ll notice in the special case that $x_1=x_2$ we have $(x_1,x_1)=\{\{x_1\},\{x_1,x_1\}\}=\{\{x_1\}\}$.</p>
+
+<h3 id="n-tuples">$n$-tuples</h3>
+<p>Using the $2$-tuple, we can define all $n$-tuples recursively as an ordered pair of an $(n-1)$-tuple and another element. The $3$-tuple, for example, would be:</p>
+
+\[\begin{align}
+(x_1,x_2,x_3)&amp;=((x_1,x_2),x_3)\\
+&amp;=\{\{(x_1,x_2)\},\{(x_1,x_2),x_3\}\}\\
+&amp;=\{\{\{\{x_1\},\{x_1,x_2\}\}\},\{\{\{x_1\},\{x_1,x_2\}\},x_3\}\}\\
+\end{align}\]
+
+<p>And in general, an $n$-tuple for $n&gt;2$ is recursively defined as:</p>
+
+\[(x_1,x_2,\cdots,x_{n-1},x_n)=((x_1,x_2,\cdots,x_{n-1}),x_n)\]
+
+<p class="notice--info">While the above definition is standard, there are alternate conceptions of $n$-tuples that allow for $0$-tuples. See <a href="https://en.wikipedia.org/wiki/Tuple#Tuples_as_nested_sets">here</a> for one such definition.</p>
+
+<!-- *Alternatively, $n$-tuples can also be defined as functions with domains over some finite interval of the positive integers. In this sense, they would be equivalent to finite sequences. Although since tuples are usually used to define functions (and thus finite sequences) this would be circular.*
+
+Whatever definition is used, all that matters is that two $n$-tuples are equivalent *only* when the elements at each of their indices are equivalent. This is their defining property. -->
+
+<h3 id="existence-in-zfc">Existence in ZFC</h3>
+<p>The existence of an ordered pair of elements in ZFC can be proved using the axiom of pairing three times. Once to prove that $ \{ a \} $ exists, another to prove $ \{ a,b \} $ exists, and one more time to pair them with each other.</p>
+
+<p>And since $n$-tuples are simply nested ordered pairs, they too must exist.</p>
+
+<h2 id="simultaneous-interpretation">Simultaneous Interpretation</h2>
+<p>A consequence of our definition is that any $n$-tuple can also be thought of as a $k$-tuple where $1\le k\le n$. This is an immediate consequence of the recursive definition:</p>
+
+\[(x_1,x_2,\cdots,x_n)=(\underbrace{(x_1,x_2,\cdots,x_{n-k+1})}_{1},\underbrace{x_{n-k+2}}_{2},\cdots,\underbrace{x_n}_{k})\]
+
+<p>It is this property that will allow us to also simultaneously interpret the <a href="\cartesian-product#simultaneity-of-arity">arity of Cartesian products</a> and thus the arity of relations and functions.</p>
+
+<p class="notice--info">Note that this trivially applies to the $k=1$ case as all sets are $1$-tuples by definition.</p>
+
+<h2 id="equality">Equality</h2>
+<p>Two ordered pairs are equivalent if and only if the elements in each of their respective indices are equal. That is to say, for two $n$-tuples $X$ and $Y$:</p>
+
+\[\begin{align}
+X&amp;=(x_1,x_2,x_3,\cdots,x_n)\\
+Y&amp;=(y_1,y_2,y_3,\cdots,y_n)
+\end{align}\]
+
+<p>We have the following:</p>
+
+\[\begin{align}
+X=Y&amp;\equiv\left(\forall k\in[1..n]\right) x_k=y_k\\
+&amp;\equiv x_1=y_1 \land x_2=y_2 \land \cdots \land x_n=y_n\\
+\end{align}\]
+
+<!-- *Where $n$ is a set as per its construction in the [natural numbers](\natural-numbers).* -->
+
+<p>Note that this implies that tuples of different sizes will never be equal. Unless, of course, their size difference is only a matter of simultaneous interpretation.</p>
+
+<h2 id="extraction">Extraction</h2>
+<p>In order to use these tuples, we have to be sure we can produce some formula to extract the their elements. The formula for extracting the $i$th element of an $n$-tuple is called the <strong>$i$th projection</strong>.</p>
+
+<h3 id="extracting-elements-of-2-tuples">Extracting Elements of $2$-tuples</h3>
+<p>To extract the first element $\pi_1(P)$ of an ordered pair $P=(a,b)$ we can use the following construction:</p>
+
+\[\pi_1(P)=\bigcup\bigcap P=a\]
+
+<details class="bordered"><summary><strong>Proof</strong></summary>
+  <!-- <b>Lemma 1</b>
+  <p>To make proving the above statement easier, it would help to prove that the arbitrary union of a set of an element $\{x\}$ is that element $x$:
+
+  $$\bigcup \{x\}=x$$
+
+  First let's start with the definition of the arbitrary union of a set $S$:
+
+  $$\bigcup S=\{a\mid \left(\exists b\in S\right)a\in b\}$$
+
+  In in English this means, all elements $a$ that are contained in at least one set $b$ that are contained in $S$. (i.e the union of all the elements in $S$). Plugging $\{x\}$ in for $S$ we see:
+
+  $$\bigcup \{x\}=\{a\mid \left(\exists b\in \{x\}\right)a\in b\}$$
+
+  Since there is only one element in $\{x\}$, namely $x$, there is only one set $b$ could be: $x$. So, we can say the following:
+
+  $$\bigcup \{x\}=\{a\mid a\in x\}$$
+
+  And since the set of all elements in $x$ is simply that same set:
+
+  $$\boxed{\bigcup \{x\}=x}$$
+  </p>
+  <b>The Proof</b> -->
+  $$\begin{align}
+  \pi_1(P)&amp;=\bigcup\bigcap P\\
+  &amp;=\bigcup\bigcap \{\{a\},\{a,b\}\}\\
+  &amp;=\bigcup \left(\{a\}\cap\{a,b\}\right)\\
+  \end{align}$$
+
+  Of course the only element in common between $\{a\}$ and $\{a,b\}$ is $a$ so:
+
+  $$\pi_1(P)=\bigcup \{a\}$$
+
+  And because the union of all the elements in $a$ is precisely $a$, we have:
+
+  $$\pi_1(P)=\bigcup \{a\}=a$$
+
+  And indeed, $a$ is the first element of the ordered pair $P$.
+</details>
+<p><br />
+The second element $\pi_2(P)$ of an ordered pair $P=(a,b)$ can be found like so:</p>
+
+\[\pi_2(P)=\bigcup\{x\in\bigcup P\mid\bigcup P\not=\bigcap P\implies x\not\in\bigcap P\}=b\]
+
+<!-- <details><summary><strong>Proof</strong></summary>
+I'll do it later...
+</details> -->
+
+<h3 id="extracting-elements-of-n-tuples">Extracting Elements of $n$-tuples</h3>
+<p>You may have noticed that the definitions above only apply to $2$-tuples. What about $n$-tuples? Well, quite intuitively, we can extract the elements of an $n$-tuple of any size by recursively using the $\pi_1$ and $\pi_2$ functions we defined above.</p>
+
+<p>The notation we’ll use is as follows: $\pi^n_i(P)$ is the $i$th element of the $n$-tuple $P=\left(x_1,x_2,x_3,\cdots,x_n\right)$.</p>
+
+<p>The first element of $P$ can be found like so:</p>
+
+\[\pi^n_1(P)=\underbrace{\pi_1\circ\cdots\circ\pi_1}_{n-1\text{ iterations}}(P)=x_1\]
+
+<p>For any element <em>other</em> than the first, we can use the following formula:</p>
+
+\[\pi^n_i(P)=\pi_2\circ\underbrace{\pi_1\circ\cdots\circ\pi_1}_{n-i\text{ iterations}}(P)=x_i\]
+
+<p>This should be fairly intuitive as the repeated $\pi_1$ serve to extract the desired nested tuple and once we reach the base case of the $2$-tuple, we either want the first $\pi_1$ or second $\pi_2$ term.</p>
+
+<!-- <details><summary>"Proof" & Intuition</summary>
+Not really a proof, I just wrote down how to find the elements of $2,3,4,5$-tuples and found the pattern:
+
+$$\begin{align}
+  &2\text{-tuple}\left\{
+    \begin{array}{l}
+      \pi^2_1=\pi_1(P)\\
+      \pi^2_2=\pi_2(P)\\
+    \end{array}
+  \right.\\
+  &3\text{-tuple}\left\{
+    \begin{array}{l}
+      \pi^3_1=\pi_1\left(\pi_1\left(P\right)\right)\\
+      \pi^3_2=\pi_2\left(\pi_1\left(P\right)\right)\\
+      \pi^3_3=\pi_2\left(P\right)\\
+    \end{array}
+  \right.\\
+  &4\text{-tuple}\left\{
+    \begin{array}{l}
+      \pi^4_1=\pi_1\left(\pi_1\left(\pi_1\left(P\right)\right)\right)\\
+      \pi^4_2=\pi_2\left(\pi_1\left(\pi_1\left(P\right)\right)\right)\\
+      \pi^4_3=\pi_2\left(\pi_1\left(P\right)\right)\\
+      \pi^4_4=\pi_2\left(P\right)\\
+    \end{array}
+  \right.\\
+  &5\text{-tuple}\left\{
+    \begin{array}{l}
+      \pi^5_1=\pi_1\left(\pi_1\left(\pi_1\left(\pi_1\left(P\right)\right)\right)\right)\\
+      \pi^5_2=\pi_2\left(\pi_1\left(\pi_1\left(\pi_1\left(P\right)\right)\right)\right)\\
+      \pi^5_3=\pi_2\left(\pi_1\left(\pi_1\left(P\right)\right)\right)\\
+      \pi^5_4=\pi_2\left(\pi_1\left(P\right)\right)\\
+      \pi^5_5=\pi_2\left(P\right)\\
+    \end{array}
+  \right.\\
+\end{align}$$
+
+Why are is there a conditional definition of the $a$th element of an $n$-tuple? What causes this asymmetry? Well it must be the fact that our base case in defining $n$-tuples was the ordered pair rather than some sort of $1$-tuple. Although it's possible that starting with a $1$-tuple wouldn't change this conditional...
+</details> -->
+
+<h2 id="some-uses">Some Uses</h2>
+<h3 id="cartesian-product">Cartesian product</h3>
+<p>Ordered pairs are necessary in defining the <a href="/cartesian-product">Cartesian Product</a>, which in turn are used to define relations, functions, coordinates, etc.</p>
+
+<h3 id="mathematical-structures">Mathematical Structures</h3>
+<p>Tuples are often used to encapsulate sets along with some operator or relation into a complete mathematical structure. One example is a graph which is defined as an ordered pair $G=(V,E)$ where $V$ is a set of vertices and $E$ a set of edges connecting those vertices. Another example is a group which is defined as an ordered pair $G=(S,\cdot)$ where $\cdot$ is some binary operation on the elements of $S$. Tuples are also used to encapsulate rings, fields, vector spaces, topological spaces, ordered sets, and so on.</p>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+    
+
+
+
+  
+
+  <p class="page__taxonomy">
+    <strong><i class="fas fa-fw fa-tags" aria-hidden="true"></i> Tags: </strong>
+    <span itemprop="keywords">
+    
+      <a href="/tags/#math" class="page__taxonomy-item p-category" rel="tag">math</a><span class="sep">, </span>
+    
+      <a href="/tags/#set-theory" class="page__taxonomy-item p-category" rel="tag">set-theory</a>
+    
+    </span>
+  </p>
+
+
+  
+
+  
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2018-04-23T00:00:00+00:00">April 23, 2018</time></p>
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+    
+
+<div class="page__related">
+  
+  <h2 class="page__related-title">You May Also Enjoy</h2>
+  <div class="grid__wrapper">
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/binomial-coefficient/" rel="permalink">Combinations &amp; Binomial Coefficients
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Notes on combinations, binomial coefficients, and their variants.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/inclusion-exclusion-principle/" rel="permalink">The Inclusion-Exclusion Principle
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Generalizing a key theorem of set theory and probability theory to measure theory.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/permutations/" rel="permalink">Permutations
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Notes on the definition, notation, and variants of the permutation.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/autonomous-equations/" rel="permalink">Autonomous Differential Equations
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">An overview of the class of differential equations that are invariant over time.
+</p>
+  </article>
+</div>
+
+    
+  </div>
+</div>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

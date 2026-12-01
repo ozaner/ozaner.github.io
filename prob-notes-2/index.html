@@ -1,0 +1,610 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Intro Probability Notes Ch. 2 - Ozaner’s Notes</title>
+<meta name="description" content="My notes on Ross’ A First Course in Probability. Chapter 2 - Axioms of Probability">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+  <meta property="article:author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="Intro Probability Notes Ch. 2">
+<meta property="og:url" content="https://ozaner.github.io/prob-notes-2/">
+
+
+  <meta property="og:description" content="My notes on Ross’ A First Course in Probability. Chapter 2 - Axioms of Probability">
+
+
+
+  <meta property="og:image" content="https://ozaner.github.io/assets/images/math/probability-splash.jpg">
+  
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2018-12-30T00:00:00+00:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/prob-notes-2/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+  
+
+
+
+
+
+
+
+
+<div class="page__hero--overlay"
+  style=" background-image: url('/assets/images/math/probability-splash.jpg');"
+>
+  
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">
+        
+          Intro Probability Notes Ch. 2
+
+        
+      </h1>
+      
+        <p class="page__lead">My notes on Ross’ <em>A First Course in Probability</em>. Chapter 2 - Axioms of Probability
+</p>
+      
+      
+
+
+
+      
+    </div>
+  
+  
+</div>
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+<nav class="nav__list">
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">Toggle Menu</label>
+  <ul class="nav__items">
+    
+      
+      
+        <li>
+          
+            <span class="nav__sub-title">Spring 2019 Papers</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/hw/Spring%202019/Ghost%20in%20Machine/ctdpaper/main.pdf">• On the CTD Principle's Implications for the Mind</a></li>
+            
+              <li><a href="/hw/Spring%202019/Ghost%20in%20Machine/pongpaper/pongpaper.pdf">• Atari Pong AI via Reinforcement Learning</a></li>
+            
+              <li><a href="/hw/Spring%202019/humannaturepaper/paper.pdf">• On Bloom's "Is God an Accident"</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">Fall 2018 Papers</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/hw/Fall%202018/Intro%20to%20Philosophy/philosophypaper1.pdf">• On Clark's "Without Evidence or Argument"</a></li>
+            
+              <li><a href="/hw/Fall%202018/Intro%20to%20Philosophy/philosophypaper2.pdf">• On Pereboom's Argument Against Moral Responsibility</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">Rough Notes</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/linear-ODEs/">• Linear ODEs</a></li>
+            
+              <li><a href="/contraction-maps/">• Contraction Maps</a></li>
+            
+              <li><a href="/drag-force/">• Drag Force</a></li>
+            
+              <li><a href="/probability-problems/">• Misc. Probability Problems</a></li>
+            
+              <li><a href="/principle-of-counting/">• The Basic Principle of Counting</a></li>
+            
+              <li><a href="/prob-notes-2/" class="active">• Intro Probability Notes Ch. 2</a></li>
+            
+              <li><a href="/prob-notes-3/">• Intro Probability Notes Ch. 3</a></li>
+            
+          </ul>
+          
+        </li>
+      
+    
+  </ul>
+</nav>
+
+    
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Intro Probability Notes Ch. 2">
+    <meta itemprop="description" content="My notes on Ross’ A First Course in Probability. Chapter 2 - Axioms of Probability">
+    <meta itemprop="datePublished" content="2018-12-30T00:00:00+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc" aria-label="Table of contents">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Overview</h4></header>
+              <ul class="toc__menu"><li><a href="#sample-spaces-and-events">Sample Spaces and Events</a><ul><li><a href="#union-and-intersection-of-events">Union and Intersection of Events</a></li><li><a href="#null-event">Null Event</a></li><li><a href="#complement-of-events">Complement of Events</a></li></ul></li><li><a href="#axioms-of-probability">Axioms of Probability</a><ul><li><a href="#consequences">Consequences</a></li></ul></li><li><a href="#inclusion-exclusion-principle">Inclusion-Exclusion Principle</a></li><li><a href="#discrete-uniform-distribution">Discrete Uniform Distribution</a></li><li><a href="#increasing-and-decreasing-sequences-of-events">Increasing and Decreasing Sequences of Events</a></li><li><a href="#interpretations-of-probability">Interpretations of Probability</a></li></ul>
+            </nav>
+          </aside>
+        
+        <h2 id="sample-spaces-and-events">Sample Spaces and Events</h2>
+<p>When considering an experiment or real world phenomena whose definite outcome is not known but whose possible outcomes <em>are</em> known, we can model it with a sample space. A sample space $\Omega$ is the set of possible outcomes of an experiment. For example, the sample space of a dice roll is:</p>
+
+\[\Omega=\{1,2,3,4,5,6\}\]
+
+<p>An event $E$ is a subset of a sample space. For example, the event that an even number is rolled is:</p>
+
+\[E=\{2,4,6\}\]
+
+<p>We say that an event has occurred if the outcome of the experiment $x$ is an element of the event. For example, if the outcome of the dice roll is $4$, then we say the event $E$ has occurred.</p>
+
+<h3 id="union-and-intersection-of-events">Union and Intersection of Events</h3>
+<p>Given two events $A$ and $B$, their union is the event that either one happens. For example the union of $A$, rolling an even number, and $B$, rolling a power of two, is:</p>
+
+\[A\cup B=\{2,4,6\}\cup\{1,2,4\}=\{1,2,4,6\}\]
+
+<p>Analogously, the intersection of two events is the event that both happen. For example the intersection of rolling an even and rolling a power of two is:</p>
+
+\[A\cap B=\{2,4,6\}\cap\{1,2,4\}=\{2,4\}\]
+
+<p><em>The intersection is also denoted $AB$.</em></p>
+
+<p>This concept extends to arbitrary unions and intersections sets but, due to some finer points regarding measurability, only countable unions/intersections can be considered <em>events</em>:</p>
+
+\[(\forall A\subseteq\mathcal F)\ |A|\le\aleph_0\rightarrow \bigcup A\in \mathcal F\wedge \bigcap A\in \mathcal F\]
+
+<p><em>The event space $\mathcal F$ is explained further below.</em></p>
+
+<h3 id="null-event">Null Event</h3>
+<p>Note that since the empty set is a subset of all sets, it is always an event of a sample space:</p>
+
+\[\left(\forall \Omega\right)\emptyset\subseteq \Omega\]
+
+<p>We call this the <strong>null event</strong>. Take note that the intersection of two disjoint, or <strong>mutually exclusive</strong>, events $EF$ results in the null event.</p>
+
+<h3 id="complement-of-events">Complement of Events</h3>
+<p>The complement of an event $E^\complement$, where the universal set is the sample space, is an event that will only occur iff $E$ does not occur:</p>
+
+\[x\in E^\complement\equiv x\not\in E\]
+
+<p>As $\Omega\subseteq \Omega$, it too is an event. Note that its complement $\Omega^\complement=\emptyset$ and that, since there are no outcomes in the null event, this corresponds to the statement that there must be <em>some</em> outcome to the experiment. Also keep DeMorgan’s law for sets in mind:</p>
+
+\[(A\cup B)^\complement = A^\complement B^\complement\ \ \ \ \ \ \ (A B)^\complement = A^\complement\cup B^\complement\]
+
+<p>or more generally:</p>
+
+\[\left(\bigcup E_i\right)^\complement=\bigcap E_i^\complement\ \ \ \ \ \ \  \left(\bigcap E_i\right)^\complement=\bigcup E_i^\complement\]
+
+<h2 id="axioms-of-probability">Axioms of Probability</h2>
+<p>Consider a sample space $\Omega$, a $\sigma$-algebra $\mathcal F\subseteq \mathcal{P}(\Omega)$ called the <strong>event space</strong>, and a function $P:\mathcal F\to\mathbb R$ whose outputs are called <strong>probabilities</strong>. We call the triple $(\Omega,\mathcal F,P)$ a <strong>probability space</strong> if it satisfies the following 3 axioms:</p>
+
+<p><strong>Axiom 1.</strong> Every event in the event space has a nonnegative probability:</p>
+
+\[\left(\forall E\in \mathcal F\right) P(E)\ge0\]
+
+<p>This is to constrain our notion of probability so that nothing can have a negative chance of happening.</p>
+
+<p><em>Notably, this restriction is relaxed when dealing with the probability amplitudes of quantum mechanics.</em></p>
+
+<p><strong>Axiom 2.</strong> The probability of the entire space is $1$:</p>
+
+\[P(\Omega)=1\]
+
+<p>This is called the unitary property, and it corresponds with the fact that every experiment must have <em>some</em> outcome in the sample space.</p>
+
+<p><strong>Axiom 3.</strong> Any countable set of disjoint events $(E_i)_{i=1}^\infty$ satisfies:</p>
+
+\[P\left(\bigcup_{i=1}^\infty E_i\right)=\sum_{i=1}^\infty P(E_i)\]
+
+<p>This allows for us to add the probabilities of mutually exclusive events as we expect.</p>
+
+<p>You’ll notice that $\mathcal F$ isn’t necessarily the power set of $\Omega$. While this definition works fine for countable sets, it runs into trouble when dealing with uncountable ones.</p>
+
+<h3 id="consequences">Consequences</h3>
+<p>The 3 axioms above, also known as the Kolmogorov axioms, have some immediate consequences that characterize probability spaces:</p>
+
+\[\begin{gather*}
+P(\emptyset)=0\\
+A\subseteq B\rightarrow P(A)\le P(B)\\
+0\le P(A)\le 1\\
+P(A\cup B)=P(A)+P(B)-P(A B)\\
+P(A^\complement)=1-P(A)
+\end{gather*}\]
+
+<!-- - $P(\emptyset)=0$
+- $A\subseteq B\implies P(A)\le P(B)$
+- $0\le P(A)\le 1$
+- $P(A\cup B)=P(A)+P(B)-P(A B)$
+- $P(A^\complement)=1-P(A)$ -->
+
+<p><em>for any events $A,B\in\mathcal F$.</em></p>
+
+<h2 id="inclusion-exclusion-principle">Inclusion-Exclusion Principle</h2>
+<!-- Recall one of the consequences we mentioned earlier:
+
+$$P(A\cup B)=P(A)+P(B)-P(A B)$$
+
+This is known as the **inclusion-exclusion identity**. With a little more work, we can further generalize it to express the probability of any finite union of events:
+
+$$P\left(\bigcup_{i=1}^nE_i\right)=\sum _{k=1}^{n}\left((-1)^{k-1}\sum _{I\subseteq \{1,\ldots ,n\} \atop |I|=k}{P}(E_{I})\right)$$
+
+*Where $E_I=\bigcap_{i\in I}E_i$ and the sum on the inside is running over all subsets of $I$ with cardinality $k$.*
+
+Essentially its the alternating sum of the probability of every combination of 1 event happening, minus each combination of 2 events happening, plus 3 events and so on. The textbook phrases it as:
+
+$$\begin{align*}
+P\left(\bigcup_{i=1}^nE_i\right)&=\sum_{k=1}^{n}\left((-1)^{k-1}\sum_{i_1< i_2<\cdots< i_k}{P}(E_{i_1}E_{i_2}\cdots E_{i_k})\right)\\
+&=\sum_{i=1}^nP(E_i)-\sum_{j< i}P(E_i E_j)+\sum_{k< j< i}P(E_i E_j E_k)-\cdots
+\end{align*}$$
+
+Also note that each partial sum of the above either bounds the probability from above or below:
+
+$$\begin{align*}
+P\left(\bigcup_{i=1}^nE_i\right)&\le\sum_{i=1}^nP(E_i)\\
+&\ge\sum_{i=1}^nP(E_i)-\sum_{j< i}P(E_i E_j)\\
+&\le\sum_{i=1}^nP(E_i)-\sum_{j< i}P(E_i E_j)+\sum_{k< j< i}P(E_i E_j E_k)
+\end{align*}$$
+
+and so on, with each successive partial sum being more accurate than the last. -->
+
+<p><a href="/inclusion-exclusion-principle">See here.</a></p>
+
+<h2 id="discrete-uniform-distribution">Discrete Uniform Distribution</h2>
+<p>Given a finite sample space $\Omega$, a <strong>discrete uniform distribution</strong> is one where each element $s$ in $\Omega$ is equally likely to occur meaning:</p>
+
+\[\left(\forall x\in \Omega\right) P(\{x\})=\frac{1}{|\Omega|}\]
+
+<p>This is a consequence of $P(\Omega)=1$. A further consequence of this is that the probability of any event $E$ is given by:</p>
+
+\[P(E)=\frac{|E|}{|\Omega|}\]
+
+<h2 id="increasing-and-decreasing-sequences-of-events">Increasing and Decreasing Sequences of Events</h2>
+<p>A sequence of events $(E_i)_{i=1}^\infty$ is increasing if:</p>
+
+\[\left(\forall i\in\mathbb Z^+\right) E_i\subseteq E_{i+1}\]
+
+<p>and, likewise, decreasing if:</p>
+
+\[\left(\forall i\in\mathbb Z^+\right) E_i\supseteq E_{i+1}\]
+
+<p>For any such sequence, the following statement about the probability of its limit holds true:</p>
+
+\[\lim_{i\to\infty}P(E_i)=P\left(\lim_{i\to\infty}E_i\right)\]
+
+<h2 id="interpretations-of-probability">Interpretations of Probability</h2>
+<p>In the real world, probability can be interpreted in one of two ways:</p>
+
+<ol>
+  <li>The proportion, or frequency, that a particular event will occur when an experiment is continually (in fact infinitely) repeated.</li>
+  <li>The measure of belief an individual may have about the truth of a statement.</li>
+</ol>
+
+<p>That said, as long as the given interpretation obeys the axioms we set out earlier, the calculus of probabilities is just as valid in either case.</p>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+    
+
+
+
+  
+
+  <p class="page__taxonomy">
+    <strong><i class="fas fa-fw fa-tags" aria-hidden="true"></i> Tags: </strong>
+    <span itemprop="keywords">
+    
+      <a href="/tags/#math" class="page__taxonomy-item p-category" rel="tag">math</a><span class="sep">, </span>
+    
+      <a href="/tags/#probability-theory" class="page__taxonomy-item p-category" rel="tag">probability-theory</a>
+    
+    </span>
+  </p>
+
+
+  
+
+  
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2018-12-30T00:00:00+00:00">December 30, 2018</time></p>
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

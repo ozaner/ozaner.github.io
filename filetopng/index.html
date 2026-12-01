@@ -1,0 +1,689 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Compression, Images, and FileToPNG - Ozaner’s Notes</title>
+<meta name="description" content="A writeup of the interesting observations I’ve made playing around with my FileToPNG project.">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+  <meta property="article:author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="Compression, Images, and FileToPNG">
+<meta property="og:url" content="https://ozaner.github.io/filetopng/">
+
+
+  <meta property="og:description" content="A writeup of the interesting observations I’ve made playing around with my FileToPNG project.">
+
+
+
+  <meta property="og:image" content="https://ozaner.github.io/assets/images/projects/filetopng/splash.png">
+  
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2018-01-16T00:00:00+00:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/filetopng/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+  
+
+
+
+
+
+
+
+
+<div class="page__hero--overlay"
+  style=" background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('/assets/images/projects/filetopng/splash.png');"
+>
+  
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">
+        
+          Compression, Images, and FileToPNG
+
+        
+      </h1>
+      
+        <p class="page__lead">A writeup of the interesting observations I’ve made playing around with my FileToPNG project.
+</p>
+      
+      
+
+
+
+      
+    </div>
+  
+  
+</div>
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person">
+
+  
+    <div class="author__avatar">
+      
+
+      
+        <img src="/assets/images/bio.gif" alt="Ozaner Hansha" itemprop="image">
+      
+    </div>
+  
+
+  <div class="author__content">
+    
+      <!-- <h3 class="author__name" itemprop="name">Ozaner Hansha</h3> -->
+      <p></p>
+      \(\displaystyle{\LARGE{\text {Oz}}\mkern-1mu{\tiny\underbrace{\LARGE {\text {∀n∈ℝ}}}_{\small {\text {For all real n...}}}}}\)
+    
+    
+      <p class="author__bio" itemprop="description">
+        My notes on math, computer science, philosophy, personal projects, and more.
+      </p>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">Follow</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+        <li>
+          <a href="https://github.com/ozaner" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+      
+
+      
+        <li>
+          <a href="https://medium.com/@ozanerhansha" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-medium" aria-hidden="true"></i> Medium
+          </a>
+        </li>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Compression, Images, and FileToPNG">
+    <meta itemprop="description" content="A writeup of the interesting observations I’ve made playing around with my FileToPNG project.">
+    <meta itemprop="datePublished" content="2018-01-16T00:00:00+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc" aria-label="Table of contents">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Overview</h4></header>
+              <ul class="toc__menu"><li><a href="#what-is-filetopng">What is FileToPNG?</a></li><li><a href="#the-main-algorithm">The Main Algorithm</a><ul><li><a href="#side-note-on-function-mapping">Side Note on Function Mapping</a></li><li><a href="#side-note-on-exclusion-of-alpha-channel">Side Note on Exclusion of Alpha Channel</a></li></ul></li><li><a href="#properties-of-png-representations">Properties of PNG Representations</a><ul><li><a href="#text-files">Text Files</a></li><li><a href="#music-files">Music Files</a></li><li><a href="#nintendo-64-roms">Nintendo 64 ROMs</a></li></ul></li></ul>
+            </nav>
+          </aside>
+        
+        <h2 id="what-is-filetopng">What is FileToPNG?</h2>
+<p>FileToPNG is a tool I wrote in Java that converts the raw binary representation of any file into a corresponding PNG image representation. The resulting PNG (being a lossless file type) can be sent through text, email, etc. before finally being reconstructed back into its original form.</p>
+
+<p>The project’s GitHub repository can be found <a href="https://github.com/ozaner/FileToPNG">here</a>.</p>
+
+<p>While FileToPNG’s main purpose was to be a tool that allowed for the sending of files over image only communication channels, I’ve found that, based on what type of files are put into it, the resulting images show some interesting patterns. I will elaborate on a couple of these findings in this post.</p>
+
+<!--more-->
+
+<h2 id="the-main-algorithm">The Main Algorithm</h2>
+<p>While I have programmed a primitive UI (the code for which can be found <a href="https://github.com/ozaner/FileToPNG/blob/master/src/Main.java">here</a>) to make using the tool easier, it’s not the main focus of FileToPNG and is really just boilerplate Java.</p>
+
+<p>The real meat of the program is the conversion functions for PNG to File and vice versa. The code for this can be found <a href="https://github.com/ozaner/FileToPNG/blob/master/src/GFile.java">here</a></p>
+
+<p>The algorithm goes something like this:</p>
+<ol>
+  <li>Convert the file into a string of bytes (8 bits = 1 byte).</li>
+  <li>Read through this list and make a pixel out of every 3 bytes. This can be done because a pixel is comprised of 3 colors (red, green, and blue) each with a value from 0-255. These 256 values can be represented in 8 bits (because 2<sup>8</sup>=256).</li>
+  <li>Once a list of pixels (which should be about 1/3 of the size of the byte list) has been made, create a square image (in .png format) out of these pixels.</li>
+  <li>Account for files whose bytes aren’t a multiple of 3. (I used special ‘2 byte’ and ‘1 byte’ pixels that have different alpha values to demarcate them)</li>
+</ol>
+
+<p>Reconstructing the images into files is as simple as reversing this process.</p>
+
+<h3 id="side-note-on-function-mapping">Side Note on Function Mapping</h3>
+<p>You can think of the program as an <em>injective</em> function that maps the set of all <a href="https://en.wikipedia.org/wiki/Kleene_star">finite bit strings</a> $\{0,1\}^+$ to the set of all square images. It’s injective because every bitstring results in a unique image, allowing us to reverse the transformation.</p>
+
+<p>Because this image is a square of pixels with 4 layers (red, green, blue, and alpha), we can denote the set of images as the set of all rank 3 tensors with size $n\times n\times 4$ and integer elements from $0$ to $255$<sup id="fnref:f1" role="doc-noteref"><a href="#fn:f1" class="footnote" rel="footnote">1</a></sup>. Putting this together, our program can be thought of as the following function:</p>
+
+\[\text{FileToPNG}:\{0,1\}^+\to \left(\mathbb{N}_{255}\right)^{n\times n\times 4}\]
+
+<h3 id="side-note-on-exclusion-of-alpha-channel">Side Note on Exclusion of Alpha Channel</h3>
+<p>You may notice that while .png files have 4 color channels (red, green, blue and alpha), I only use 3 to store the data of the file and leave the alpha channel to indicate whether a given pixel only holds 1 or 2 bytes of information rather than 3.</p>
+
+<p>This is obviously inefficient and I’m sure there are better ways of representing the file as a png while simultaneously taking advantage of all 4 channels, effectively saving 25% more space for each pixel. One way to do this might have to do with the dimensions of the image. There is no reason for the image to be a square.</p>
+
+<p>I haven’t done anything about this because, in its current state, the algorithm is better suited to exploring the representations of the data it encodes rather than efficiently compressing them in image form. Having the alpha channel available would make the resulting images (and information they represent) harder to visualize.</p>
+
+<h2 id="properties-of-png-representations">Properties of PNG Representations</h2>
+<p>FileToPNG doesn’t do any sort of encrypting or compression of the file’s data. As such, the PNG representation it spits out can give us an unfiltered look at the file’s structure.</p>
+
+<h3 id="text-files">Text Files</h3>
+<p>Take text files for example. Their content, of course, varies widely depending on the length and topic of discussion. But, even if they don’t use the same language, they all still use the same set of Unicode characters which all have the same configuration of bits. Meaning they share some similarities:</p>
+
+<p><img src="/assets/images/projects/filetopng/text_diagram.png" alt="Text in FileToPNG" width="500px" class="align-center" /></p>
+
+<h3 id="music-files">Music Files</h3>
+<p>This one was kind of surprising. When I took an .mp3 file of a song and put it through the program, the resulting image was seemingly random:</p>
+
+<!-- ![mp3](/assets/projects/filetopng/song_mp3.png?style=centerme){:width="300px"}
+
+### 1MB file of random noise for comparison:
+![Random Noise](/assets/projects/filetopng/random_data.png?style=centerme){:width="300px"} -->
+
+<p><img src="/assets/images/projects/filetopng/random_music.png" alt="mp3" width="700px" class="align-center" /></p>
+
+<p>I was disappointed at first, but then I realized that randomness is fundamentally information packed. That is to say, if the PNG representation had some sort of overarching structure, then that would imply that there is still some redundancy in the file that could be compressed, thereby making the file smaller and more random looking.</p>
+
+<p>This lines up with the fact that mp3 files are <strong>lossy</strong> (i.e they sacrifice perfect quality for a smaller size).</p>
+
+<p><img src="https://imgs.xkcd.com/comics/digital_data.png" alt="xkcd" width="600px" class="align-center" /></p>
+<center><i>Relevant xckd</i></center>
+
+<p>The natural step forward at that point was to get a .wav version of the song, which is <strong>lossless</strong>, and see if it had any structure. And, as expected, it did:</p>
+
+<p><img src="/assets/images/projects/filetopng/song_wav.png" alt="wav" width="600px" class="align-center" /></p>
+
+<p>Note the repeating bands of different ‘frequencies.’ The image was also much bigger in area due to being lossless (the true image isn’t shown here as an act of mercy to your browser).</p>
+
+<p>It is in this way that we can examine how “densely packed” with information a given file is. If we see patterns in the colors or structure of the image, we know there can be more compression done. However, if the image is indistinguishable from random noise, then it’s probably rich in information. This qualitative measure of information is a useful tool in analyzing images converted with FileToPNG.</p>
+
+<h3 id="nintendo-64-roms">Nintendo 64 ROMs</h3>
+<p>As a final test, I thought I would try converting a couple of Nintendo 64 games (in file form) that were on my desktop to PNGs and, unsurprisingly, they share many similarities:</p>
+
+<p><img src="/assets/images/projects/filetopng/n64_diagram.png" alt="N64 Roms in FileToPNG" width="600px" class="align-center" /></p>
+
+<p>Interested, I did some research into N64 cartridges and found out that all ‘ROM dumps’ (files that were created by copying a physical N64 cartridge onto a computer) have what’s called a <em>header</em>. This header includes custodial information like the game’s version, internal name, and other bits of information that might be interesting to a game historian. These headers are the black boxes at the top of <em>Super Mario 64</em> and <em>Mario Kart 64</em> respectively.</p>
+
+<p>You may also notice that the <em>Super Mario 64</em> rom is smaller than the <em>Mario Kart 64</em> one, implying that it has a smaller file size. Apparently, N64 games came on a variety of hardware with different storage capacities and capabilities. This may seem normal nowadays but in an era where all games had to work on the same piece of limited hardware, this variability is pretty amazing.</p>
+
+<p>Another similarity can be spotted after the last black bar, at the bottom of the images. Past this point, both ROMs consist of ‘garbage data’ meant to fill up the game cartridge they were stored on. You can tell because this section looks more like random noise then the rest of the picture.</p>
+
+<!-- ![xkcd](https://imgs.xkcd.com/comics/file_extensions.png?style=centerme)
+<center><i>Relevant xckd</i></center> -->
+
+<!-- ![xkcd](https://imgs.xkcd.com/comics/porn.png?style=centerme)
+<center><i>Relevant xckd</i></center> -->
+
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:f1" role="doc-endnote">
+      <p>Remember an image in its raw form is just a matrix of pixels, a <em>bitmap</em>, where each pixel is represented by a red, blue, green, and alpha value from 0 to 255, i.e. 4 bytes. The alpha represents how transparent the pixel is. This only applies to image formats like PNG that support tranparency. <a href="#fnref:f1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+    
+
+
+
+  
+
+  <p class="page__taxonomy">
+    <strong><i class="fas fa-fw fa-tags" aria-hidden="true"></i> Tags: </strong>
+    <span itemprop="keywords">
+    
+      <a href="/tags/#computer-science" class="page__taxonomy-item p-category" rel="tag">computer-science</a><span class="sep">, </span>
+    
+      <a href="/tags/#projects" class="page__taxonomy-item p-category" rel="tag">projects</a>
+    
+    </span>
+  </p>
+
+
+  
+
+  
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2018-01-16T00:00:00+00:00">January 16, 2018</time></p>
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+    
+
+<div class="page__related">
+  
+  <h2 class="page__related-title">You May Also Enjoy</h2>
+  <div class="grid__wrapper">
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/binomial-coefficient/" rel="permalink">Combinations &amp; Binomial Coefficients
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Notes on combinations, binomial coefficients, and their variants.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/inclusion-exclusion-principle/" rel="permalink">The Inclusion-Exclusion Principle
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Generalizing a key theorem of set theory and probability theory to measure theory.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/permutations/" rel="permalink">Permutations
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Notes on the definition, notation, and variants of the permutation.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/autonomous-equations/" rel="permalink">Autonomous Differential Equations
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">An overview of the class of differential equations that are invariant over time.
+</p>
+  </article>
+</div>
+
+    
+  </div>
+</div>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

@@ -1,0 +1,652 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>  Ozaner’s Notes</title>
+<meta name="description" content="My notes on math, computer science, philosophy, personal projects, and more.">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="">
+<meta property="og:url" content="https://ozaner.github.io/hw/Spring%202019/Num%20Analysis/classnotes2/">
+
+
+  <meta property="og:description" content="My notes on math, computer science, philosophy, personal projects, and more.">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/hw/Spring%202019/Num%20Analysis/classnotes2/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person">
+
+  
+    <div class="author__avatar">
+      
+
+      
+        <img src="/assets/images/bio.gif" alt="Ozaner Hansha" itemprop="image">
+      
+    </div>
+  
+
+  <div class="author__content">
+    
+      <!-- <h3 class="author__name" itemprop="name">Ozaner Hansha</h3> -->
+      <p></p>
+      \(\displaystyle{\LARGE{\text {Oz}}\mkern-1mu{\tiny\underbrace{\LARGE {\text {∀n∈ℝ}}}_{\small {\text {For all real n...}}}}}\)
+    
+    
+      <p class="author__bio" itemprop="description">
+        My notes on math, computer science, philosophy, personal projects, and more.
+      </p>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">Follow</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+        <li>
+          <a href="https://github.com/ozaner" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+      
+
+      
+        <li>
+          <a href="https://medium.com/@ozanerhansha" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-medium" aria-hidden="true"></i> Medium
+          </a>
+        </li>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="https://ozaner.github.io/hw/Spring%202019/Num%20Analysis/classnotes2/" itemprop="url">
+</a>
+          </h1>
+          
+
+
+
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+        <p>justMidterm I
+on Chapter 4 (Rootfinding)
+and Chapter 6 (Linear Systems)</p>
+
+<p>study hw and examples in textbook. one page cheat sheet allowed. no calculators</p>
+
+<h2 id="89-nonlinear-systems">8.9 Nonlinear systems</h2>
+<p>For a non linear system of $n$ equations, here we show 2:</p>
+<ul>
+  <li>$f(x,y)=0$</li>
+  <li>$g(x,y)=0$</li>
+</ul>
+
+<h4 id="newtons-method-for-nonlinear-systems">Newton’s Method for Nonlinear Systems</h4>
+<p>Estimate using tangent plane rather than tangent line. The equation of a tangent plane is:
+\(p(x,y)=f(x_0,y_0)+f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)\)</p>
+
+<p>So we approximate $f$ and $g$ by finding their tangent planes $p$ and $q$ at $(x_0.y_0)$ and finding <em>their</em> zeros:</p>
+<ul>
+  <li>$p(x,y)=0$</li>
+  <li>$q(x,y)=0$</li>
+</ul>
+
+<p>As a matrix we get:
+\(\begin{bmatrix}
+    f_x(x_0,y_0) &amp; f_y(x_0,y_0)\\
+    g_x(x_0,y_0) &amp; g_y(x_0,y_0)
+\end{bmatrix}
+\begin{bmatrix}
+    x-x_0\\
+    y-y_0
+\end{bmatrix}=
+\begin{bmatrix}
+    -f(x_0,y_0)\\
+    -g(x_0,y_0)
+\end{bmatrix}\)</p>
+
+<p>We plug in the initial guess, as the change in $x$ and $y$ and solve for $x$ and $y$ then iterate.</p>
+
+<h4 id="error-analysis">Error Analysis</h4>
+<p>Let $\vec \alpha=[x,y]$ be a solution of the linear system:</p>
+<ul>
+  <li>$f(x,y)=0$</li>
+  <li>$g(x,y)=0$</li>
+</ul>
+
+<p>Assume $f$ and $g$ are smooth, if $|\vec \alpha-\vec x_k|\le \epsilon$ and:</p>
+
+\[\left|\begin{matrix}
+    f_x &amp; f_y\\
+    g_x &amp; g_y
+\end{matrix}\right|\not= 0\]
+
+<p>Then the following holds:</p>
+
+\[\|\vec \alpha-\vec x_{k+1}\|\le c\|\vec\alpha-\vec x_k\|^2\]
+
+<p>That is to say, the error converges quadratically.</p>
+
+<h4 id="application">Application</h4>
+<p>Consider a function $f(x,y)$. We can find the minimum by equivalently finding where its derivative equals $(0,0)$.</p>
+
+<h2 id="solving-linear-systems">Solving Linear Systems</h2>
+<h4 id="lu-decomposition">LU Decomposition</h4>
+
+<p>The complexity of LU decomposition on an $n\times n$ matrix is $O(\frac{2}{3}n^3)$.</p>
+
+<h4 id="error-in-solving-linear-system">Error in solving linear system</h4>
+<p>Consider solving $A\vec x=\vec b$ by LU decomposition. The error $\vec x_{true}-\vec x$ will be huge especially as the matrix grows, yet the the residual $A\vec x-\vec b$ will be small. What’s the deal?</p>
+
+<p>Consider the $L_\infty$ norm:</p>
+
+\[\|\vec v\|_ \infty=\max_{i=1,2,\cdots, n}|v_i|\]
+
+<p>With this norm, our error is instead $|\vec x_{true}-\vec x|_ \infty$.</p>
+
+<p>Now consider the following matrix norm:</p>
+
+\[\|A\|_ \infty=\max_{i=1,2,\cdots, n}\left(\sum_{j=1}^n|a_{ij}|\right)=\left\|\left(\|\vec a_i\|_ 1\right)\right\|_ \infty\]
+
+<p>These norms satsify the triangle inequalities and:</p>
+
+\[\|A\vec x\|\le\|A\|\|\vec x\|\]
+
+<p>Given:</p>
+
+<ul>
+  <li>$A\vec x = \vec b$</li>
+  <li>$A\hat x = \hat b=\vec b +\vec \epsilon$</li>
+</ul>
+
+<p>then:</p>
+
+\[\frac{\|\vec x-\hat x\|}{\|\vec x\|}\le \|A\|\|A^{-1}\|\frac{\|\vec b-\hat b\|}{\|\vec b\|}\]
+
+<p>Our relative error is thus bounded by the right hand side. We call the following term the conditional number of the matrix:</p>
+
+\[\operatorname{cond}(A)=\|A\|\|A^{-1}\|\]
+
+<p>From this we can conclude that if $\operatorname{cond}(A)$ is small, then a small perturbation in $\vec b$ does not produce a large error in $\vec x$.
+When this is the case, we say the problem is <strong>well-conditioned</strong>. Otherwise it is ill-conditioned.</p>
+
+<h2 id="iterative-methods-of-linear-systems">Iterative Methods of Linear Systems</h2>
+<p>Some motivation for considering an iterative method: In many cases for the equation $A\vec x=\vec b$, the matrix $A$ is sparse (doesn’t have many non-zero entries). An example might be a diagonal or tridiagonal matrix.</p>
+
+<p>The complexity of matrix-vector multiplication of a, say, $n\times n$ tridiagonal matrix is only rows(3*s and 2+s) giving us $O(5n)$. This is to say that the complexity of sparse matrix-multiplication is much less than full matrix multiplication.</p>
+
+<p>Given a system $A\vec x=\vec b$ we decompose the $A$ matrix into:</p>
+
+\[A=D+L+U\]
+
+<p>Where:</p>
+<ul>
+  <li>$D$ is a diagonal matrix</li>
+  <li>$L$ is a strictly lower triangular matrix</li>
+  <li>$U$ is a strictly upper triangular matrix</li>
+</ul>
+
+<h4 id="method-1-jacobi-iteration">Method 1: Jacobi Iteration</h4>
+<p>Given an initial guess $\vec x^{(0)}$ the Jacobi iteration is:</p>
+
+\[\vec x^{(k+1)} = D^{-1}\left(\vec b - (L+U)\vec x^{(k)}\right)\]
+
+<p>Inverting a diagonal matrix is as simple as inverting all its elements, i.e.  $O(n)$ time.</p>
+
+<h4 id="method-2-gaussseidel-iteration">Method 2: Gauss–Seidel Iteration</h4>
+<p>Given an initial guess $\vec x^{(0)}$ the Gauss–Seidel iteration is:</p>
+
+\[\vec x^{(k+1)} = (L+D)^{-1}\left(\vec b - U\vec x^{(k)}\right)\]
+
+<p>or:</p>
+
+\[(L+D)\vec x^{(k+1)} = \vec b - U\vec x^{(k)}\]
+
+<p>In this second form, we can solve the system by forward substitution and avoid having to compute an inverse matrix.</p>
+
+<h4 id="error-of-these-methods">Error of these Methods</h4>
+<p>The general form of these two methods is:</p>
+
+\[N\vec x^{(k+1)} = \vec b + P\vec x^{(k)}\]
+
+<p>Where the system $N\vec x=\vec f$ is hopefully easy to solve.</p>
+
+<p>In Jacobi:</p>
+<ul>
+  <li>$N=D$</li>
+  <li>$P= -(L+U)$</li>
+</ul>
+
+<p>In Gauss–Seidel</p>
+<ul>
+  <li>$N=D+L$</li>
+  <li>$P=-U$</li>
+</ul>
+
+<p>If the method’s iterates do converge to the solution, i.e.:</p>
+
+\[\lim_{k\to\infty}\vec x^{(k)}=\vec x\]
+
+<p>Then it will be a fixed point. Subtracting this from the iteration we find:</p>
+
+\[\begin{align*}
+N\vec x &amp;= \vec b + P\vec x\tag{fixed point}\\
+-(N\vec x^{(k+1)} &amp;= \vec b + P\vec x^{(k)})\tag{iteration}\\
+\hline
+N(\vec x-\vec x^{(k+1)})&amp;=P(\vec x-\vec x^{(k+1)})
+\end{align*}\]
+
+<p>Define the error at step k as:</p>
+
+\[\vec e^{(k)}=\vec x - \vec x^{(k)}\]
+
+<p>Thus the error is given by:</p>
+
+\[\vec e^{(k+1)}= N^{-1}Pe^{(k)}=M\vec e^{(k)}\]
+
+<h4 id="convergence--diagonal-dominance">Convergence &amp; Diagonal Dominance</h4>
+<p>The convergence this method is guaranteed only when $|M|&lt;1$ where the norm is the max of the sum of the magnitude of each row.</p>
+
+<p>A matrix $A$ is <strong>diagonal dominant</strong> if:</p>
+
+\[\sum_{j=1\\j\not= i}^n |a_{ij}|&lt;|a_{ii}|\]
+
+<p>That is to say the sum of the magnitude of all the (off diagonal) elements is less than that of the magnitude of the diagonal element.</p>
+
+<p>This is relevant because the Jacobi iteration always converges when $A$ is diagonally dominant. In fact, it converges <em>exactly</em> when $A$ is diagonally dominant.</p>
+
+<p>The same is true for the Gauss–Seidel method except it also converges when the matrix is symmetric and positive definite.</p>
+
+<h4 id="complexity">Complexity</h4>
+<p>If $A$ is sparse then the complexity of each iteration is given below.</p>
+
+<p>For Jacobi the complexity of solving $(L+U)\vec x^{(k)}$ is on the order of $n$.</p>
+
+<h2 id="71-computing-eigenvalues">7.1 Computing Eigenvalues</h2>
+<p>Given an $n\times n$ matrix $A$, we say that $\lambda\in\mathbb R$ is an eigenvalue and $\vec v$ an eigenvector of $A$ if:</p>
+
+\[A\vec v=\lambda\vec v\]
+
+<p>Recall that to find the eigenvalues of $A$ we use its characteristic polynomial:</p>
+
+\[p(\lambda)=\det(A-\lambda I_n)\]
+
+<p>The roots of this equation are the eigenvalues of $A$. To find the associated eigenvectors of these values, we solve for them like so:</p>
+
+\[(A-\lambda_iI_n)\vec v_i=\vec 0\]
+
+<p>Note that the characteristic polynomial of $A$ is an $n$th degree polynomial and thus has $n$ complex roots.</p>
+
+<h4 id="symmetric-matrices">Symmetric Matrices</h4>
+<p>If a matrix $A$ is symmetric (i.e. $A=A^\top$), then all $n$ eigenvalues (with possible duplicates) are real and all their associated eigenvectors form an orthogonal basis of $\mathbb R^n$ (and not a lower dimension), further we can make this orthonormal by just choosing those with length 1.</p>
+
+<h3 id="power-method">Power Method</h3>
+<p>Computing the determinant of a matrix is a difficult calculation, and finding the roots of a polynomial is also difficult and isn’t generally numerically unstable.</p>
+
+<p>One method that gets around this is the power method, which approximates the largest magnitude eigenvalue (and its corresponding eigenvector) of a symmetric matrix $A$.</p>
+
+<p>Given some initial guess $\vec v^{(0)}$ of the eigenvector, the iteration is:</p>
+
+\[\vec v^{(k+1)}=\frac{A\vec v^{(k)}}{\|A\vec v^{(k)}\|}\]
+
+<p><em>Notice we normalize the iteration at each step.</em></p>
+
+<p>This iteration will converge to the largest eigenvector.</p>
+
+<h4 id="error">Error</h4>
+<p>The error of this method is given by:</p>
+
+\[\|\vec v^{(k)}-\vec v_1\|\approx O\left(\frac{\lambda_2}{\lambda_1}\right)^k\]
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+
+  
+
+
+        
+
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

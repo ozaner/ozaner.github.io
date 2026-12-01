@@ -1,0 +1,518 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>The Basic Principle of Counting - Ozaner’s Notes</title>
+<meta name="description" content="An overview of a basic counting principle along with examples.">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+  <meta property="article:author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="The Basic Principle of Counting">
+<meta property="og:url" content="https://ozaner.github.io/principle-of-counting/">
+
+
+  <meta property="og:description" content="An overview of a basic counting principle along with examples.">
+
+
+
+  <meta property="og:image" content="https://ozaner.github.io/assets/images/math/probability-splash.jpg">
+  
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2019-06-25T00:00:00+00:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/principle-of-counting/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+  
+
+
+
+
+
+
+
+
+<div class="page__hero--overlay"
+  style=" background-image: url('/assets/images/math/probability-splash.jpg');"
+>
+  
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">
+        
+          The Basic Principle of Counting
+
+        
+      </h1>
+      
+        <p class="page__lead">An overview of a basic counting principle along with examples.
+</p>
+      
+      
+
+
+
+      
+    </div>
+  
+  
+</div>
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+<nav class="nav__list">
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">Toggle Menu</label>
+  <ul class="nav__items">
+    
+      
+      
+        <li>
+          
+            <span class="nav__sub-title">Spring 2019 Papers</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/hw/Spring%202019/Ghost%20in%20Machine/ctdpaper/main.pdf">• On the CTD Principle's Implications for the Mind</a></li>
+            
+              <li><a href="/hw/Spring%202019/Ghost%20in%20Machine/pongpaper/pongpaper.pdf">• Atari Pong AI via Reinforcement Learning</a></li>
+            
+              <li><a href="/hw/Spring%202019/humannaturepaper/paper.pdf">• On Bloom's "Is God an Accident"</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">Fall 2018 Papers</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/hw/Fall%202018/Intro%20to%20Philosophy/philosophypaper1.pdf">• On Clark's "Without Evidence or Argument"</a></li>
+            
+              <li><a href="/hw/Fall%202018/Intro%20to%20Philosophy/philosophypaper2.pdf">• On Pereboom's Argument Against Moral Responsibility</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">Rough Notes</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/linear-ODEs/">• Linear ODEs</a></li>
+            
+              <li><a href="/contraction-maps/">• Contraction Maps</a></li>
+            
+              <li><a href="/drag-force/">• Drag Force</a></li>
+            
+              <li><a href="/probability-problems/">• Misc. Probability Problems</a></li>
+            
+              <li><a href="/principle-of-counting/" class="active">• The Basic Principle of Counting</a></li>
+            
+              <li><a href="/prob-notes-2/">• Intro Probability Notes Ch. 2</a></li>
+            
+              <li><a href="/prob-notes-3/">• Intro Probability Notes Ch. 3</a></li>
+            
+          </ul>
+          
+        </li>
+      
+    
+  </ul>
+</nav>
+
+    
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="The Basic Principle of Counting">
+    <meta itemprop="description" content="An overview of a basic counting principle along with examples.">
+    <meta itemprop="datePublished" content="2019-06-25T00:00:00+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc" aria-label="Table of contents">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Overview</h4></header>
+              <ul class="toc__menu"><li><a href="#statement">Statement</a><ul><li><a href="#example">Example</a></li></ul></li><li><a href="#generalization">Generalization</a></li><li><a href="#without-explicit-sets">Without Explicit Sets</a></li></ul>
+            </nav>
+          </aside>
+        
+        <h2 id="statement">Statement</h2>
+<p>The <strong>basic principle of counting</strong> is a combinatorial, and ultimately set-theoretic, statement regarding the number of outcomes two events can have when taken together. This is particularly useful in calculating the probability of events with finite number of outcomes, which can often be reduced to counting those outcomes.</p>
+
+<p>The principle states that if one event has $m$ possible outcomes and another has $n$ possible outcomes, then the events taken together have $mn$ possible outcomes.</p>
+
+<!--more-->
+
+<p>Formally, if $A$ is the set of all outcomes of the first event and $B$ the second:</p>
+
+\[A=\{a_1,a_2,\cdots,a_m\}\ \ \ \ \ B=\{b_1,b_2,\cdots,b_n\}\]
+
+<p>then the set of combined outcomes is just their <a href="\cartesian-product">cartesian product</a> $A\times B$:</p>
+
+\[A\times B=\{(a,b)\mid a\in A\wedge b\in B\}=\left\{
+\begin{matrix}
+    (a_1,b_1), &amp; (a_1,b_2), &amp; \dots &amp; (a_1,b_n), \\
+    (a_2,b_1), &amp; (a_2,b_2), &amp; \dots &amp; (a_2,b_n), \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+    (a_m,b_1), &amp; (a_m,b_2), &amp; \dots &amp; (a_m,b_n)
+\end{matrix}\right\}\]
+
+<p>The basic principle, then, just reiterates that the <a href="\cartesian-product#cardinal-multiplication">product of cardinalities</a> is equal to the cardinality of the cartesian product:</p>
+
+\[|A\times B|=|A||B|=mn\]
+
+<h3 id="example">Example</h3>
+<p>For example, consider rolling two dice, where the event of rolling a die is given by $D=\{1,2,3,4,5,6\}$. The set of outcomes for rolling two dice is given by $D\times D$. An example of an outcome is $(3,2)$ which corresponds to rolling a $3$ on the first die and a $2$ on the second. The basic principle tells us that the number of different possible dice rolls is given by:</p>
+
+<!-- Since these are independent events (the first roll doesn't affect the outcome of the second) -->
+
+\[|D\times D|=|D||D|=6\cdot6=36\]
+
+<p><em>Note here that $(3,2)$ is different from $(2,3)$. That is to say, order matters.</em></p>
+
+<h2 id="generalization">Generalization</h2>
+<p>This of course generalizes to not just two, but any number of events due to the properties of cardinal multiplication:</p>
+
+\[\left|\prod_{i=1}^nS_i\right|=|S_1\times S_2\times\cdots\times S_n|=|S_1||S_2|\cdots|S_n|=\prod_{i=1}^n|S_i|\]
+
+<p>It also applies to an infinite number of events as well as events with an infinite number of outcomes. For example:</p>
+
+\[\left|\prod_{i\in\mathbb N}\mathbb Z\right|=\prod_{i\in\mathbb N}\left|\mathbb Z\right|=\left|\mathbb Z^\mathbb N\right|=\aleph_0^{\aleph_0}=\mathfrak{c}\]
+
+<!-- |\underbrace{\mathbb Z\times \mathbb Z\times\cdots}_{\aleph_0}|=|\mathbb Z||\mathbb Z|\cdots=\aleph_0\aleph_0\cdots=\aleph_0^{\aleph_0}=\mathfrak{c} -->
+
+<!-- ### Independence of Outcomes
+It is important to note that if the outcome of the first event affects the number of outcomes of the other events (implying they're not independent), the cartesian product wouldn't represent all possible outcomes as it would include impossible ones as well. An example might be if getting a 2 on the first roll precluded you from getting a 4 on the second roll. This would mean the outcome $(2,4)$ is not a possible event and $|D_1\times D_2|=36$ is $1$ too high. -->
+
+<h2 id="without-explicit-sets">Without Explicit Sets</h2>
+<!-- Note that this independence only matters when the *number* of outcomes changes. -->
+<p>Note that we only need to know the size, or <em>cardinality</em>, of the two sets in question to use the basic principle. For example, if we want to quantify the set of all two digit strings with no repeats, we have 10 choices of digits for the first digit and 9 choices for the second:</p>
+
+\[|\{(0,1),(2,3),(9,3),\cdots\}|=10\cdot 9=90\]
+
+<p>Notice that we cannot represent the above as a cartesian product of two sets (i.e. it doesn’t have a <a href="\cartesian-product#cartesian-factorization">cartesian factorization</a>) because the set of possible choices of the second element changes for every choice of the first element.</p>
+
+<p>However, regardless of which digit is picked first, we know that the set of second choices will have cardinality $9$ despite not knowing what $9$ digits are in that set. As such, we can still use the basic principle.</p>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+    
+
+
+
+  
+
+  <p class="page__taxonomy">
+    <strong><i class="fas fa-fw fa-tags" aria-hidden="true"></i> Tags: </strong>
+    <span itemprop="keywords">
+    
+      <a href="/tags/#combinatorics" class="page__taxonomy-item p-category" rel="tag">combinatorics</a><span class="sep">, </span>
+    
+      <a href="/tags/#math" class="page__taxonomy-item p-category" rel="tag">math</a><span class="sep">, </span>
+    
+      <a href="/tags/#probability-theory" class="page__taxonomy-item p-category" rel="tag">probability-theory</a><span class="sep">, </span>
+    
+      <a href="/tags/#set-theory" class="page__taxonomy-item p-category" rel="tag">set-theory</a>
+    
+    </span>
+  </p>
+
+
+  
+
+  
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2019-06-25T00:00:00+00:00">June 25, 2019</time></p>
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

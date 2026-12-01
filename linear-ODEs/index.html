@@ -1,0 +1,701 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Linear ODEs - Ozaner’s Notes</title>
+<meta name="description" content="Notes on the properties of linear ODEs and techniques for solving them.">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+  <meta property="article:author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="Linear ODEs">
+<meta property="og:url" content="https://ozaner.github.io/linear-ODEs/">
+
+
+  <meta property="og:description" content="Notes on the properties of linear ODEs and techniques for solving them.">
+
+
+
+  <meta property="og:image" content="https://ozaner.github.io/assets/images/math/diff-eqs-splash2.gif">
+  
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2019-10-15T00:00:00+00:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/linear-ODEs/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+  
+
+
+
+
+
+
+
+
+<div class="page__hero--overlay"
+  style=" background-image: url('/assets/images/math/diff-eqs-splash2.gif');"
+>
+  
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">
+        
+          Linear ODEs
+
+        
+      </h1>
+      
+        <p class="page__lead">Notes on the properties of linear ODEs and techniques for solving them.
+</p>
+      
+      
+
+
+
+      
+    </div>
+  
+  
+</div>
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+<nav class="nav__list">
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">Toggle Menu</label>
+  <ul class="nav__items">
+    
+      
+      
+        <li>
+          
+            <span class="nav__sub-title">Spring 2019 Papers</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/hw/Spring%202019/Ghost%20in%20Machine/ctdpaper/main.pdf">• On the CTD Principle's Implications for the Mind</a></li>
+            
+              <li><a href="/hw/Spring%202019/Ghost%20in%20Machine/pongpaper/pongpaper.pdf">• Atari Pong AI via Reinforcement Learning</a></li>
+            
+              <li><a href="/hw/Spring%202019/humannaturepaper/paper.pdf">• On Bloom's "Is God an Accident"</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">Fall 2018 Papers</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/hw/Fall%202018/Intro%20to%20Philosophy/philosophypaper1.pdf">• On Clark's "Without Evidence or Argument"</a></li>
+            
+              <li><a href="/hw/Fall%202018/Intro%20to%20Philosophy/philosophypaper2.pdf">• On Pereboom's Argument Against Moral Responsibility</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">Rough Notes</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/linear-ODEs/" class="active">• Linear ODEs</a></li>
+            
+              <li><a href="/contraction-maps/">• Contraction Maps</a></li>
+            
+              <li><a href="/drag-force/">• Drag Force</a></li>
+            
+              <li><a href="/probability-problems/">• Misc. Probability Problems</a></li>
+            
+              <li><a href="/principle-of-counting/">• The Basic Principle of Counting</a></li>
+            
+              <li><a href="/prob-notes-2/">• Intro Probability Notes Ch. 2</a></li>
+            
+              <li><a href="/prob-notes-3/">• Intro Probability Notes Ch. 3</a></li>
+            
+          </ul>
+          
+        </li>
+      
+    
+  </ul>
+</nav>
+
+    
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Linear ODEs">
+    <meta itemprop="description" content="Notes on the properties of linear ODEs and techniques for solving them.">
+    <meta itemprop="datePublished" content="2019-10-15T00:00:00+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc" aria-label="Table of contents">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Overview</h4></header>
+              <ul class="toc__menu"><li><a href="#definition">Definition</a></li><li><a href="#homogeneity">Homogeneity</a><ul><li><a href="#superposition-of-solutions">Superposition of Solutions</a></li></ul></li><li><a href="#extended-linearity">Extended Linearity</a></li><li><a href="#first-order-ldes">First Order LDEs</a><ul><li><a href="#homogeneous-case">Homogeneous Case</a></li><li><a href="#general-case">General Case</a></li></ul></li><li><a href="#nth-order-ldes">$n$th order LDEs</a><ul><li><a href="#reduction-to-1st-order-system-of-ldes">Reduction to 1st Order System of LDEs</a></li></ul></li></ul>
+            </nav>
+          </aside>
+        
+        <!-- original date: 2018-05-28 -->
+
+<h2 id="definition">Definition</h2>
+<p>An $n$th order <strong>linear differential equation (LDE)</strong> is an ODE<sup id="fnref:f1" role="doc-noteref"><a href="#fn:f1" class="footnote" rel="footnote">1</a></sup> that can be expressed as a linear combination of the first $n$ derivatives of some function $y$ and differentiable functions $a_i(t)$:
+$\newcommand{\der}[2][t]{\frac{d#2}{d#1}}\newcommand{\dern}[3][t]{\frac{d^{#3}#2}{d#1^{#3}}}$</p>
+
+\[a_0(t)y+a_1(t)\der y+a_2(t)\dern y2+\cdots+a_n(t)\dern yn=b(t)\]
+
+<p>Note that, since the quotient of differentiable functions is differentiable, we can express any such equation in explicit form:</p>
+
+\[\dern yn=a_{n-1}(t)\dern y{n-1}+\cdots+a_2(t)\dern y2+a_1(t)\der y+a_0(t)y+b(t)\]
+
+<h2 id="homogeneity">Homogeneity</h2>
+<p>When $b(x)=0$, the linear differential equation is dubbed <strong>homogeneous</strong>. Further, every LDE has an <strong>associated homogenous equation</strong> found by setting $b(x)=0$.</p>
+
+<p>Homogenous equations are an important subclass of LDEs as they are both easier to solve and, as we’ll see below, are used in deriving solutions to non-homogenous LDEs.</p>
+
+<h3 id="superposition-of-solutions">Superposition of Solutions</h3>
+<p>Homogenous LDE’s have the unique property that any linear combination, aka superposition, of its solutions is also a solution. That is to say, for any $k$ solutions to a homogenous LDE $y_i(t)$ and constants $c_i\in\mathbb R$ (or any field like $\mathbb C$) the following is also a solution:</p>
+
+\[y(x)=c_1y_1(x)+c_2y_2(x)+\cdots+c_ky_k(x)\]
+
+<p>We call this property <strong>linearity</strong>, or the <strong>superposition principle</strong>, and it immediately implies that the solution set $S$ to a homogenous differential equation forms a vector space $(S,+,\cdot)$ under function addition and scalar multiplication. As it turns out, the dimension of this vector space is equal to the order of the LDE.</p>
+
+<h2 id="extended-linearity">Extended Linearity</h2>
+<p>A useful fact, one that allows us to solve a wide variety of non-homogenous LDE’s, is that the general solution $y(t)$ to any LDE can be written as:</p>
+
+\[y(t)=y_p(t)+y_c(t)\]
+
+<p>Where $y_p(t)$ is any particular solution to the LDE and $y_c(t)$ is the general solution of its associated homogenous equation.</p>
+
+<h2 id="first-order-ldes">First Order LDEs</h2>
+<h3 id="homogeneous-case">Homogeneous Case</h3>
+<p>A first order homogenous LDE is one of the following form:</p>
+
+\[\der y=f(t)y\]
+
+<p>This is a <a href="/separable-equations"><strong>separable equation</strong></a> and thus its solution set, after some manipulation, is given by the following integral equation:</p>
+
+\[y(t)=Ce^{\int f(t)\mathop{dt}}\]
+
+<p><em>Where $C$ is some arbitrary constant.</em></p>
+
+<details><summary><strong>Proof</strong></summary>
+The ODE $\der y=f(t)y$ is separable, and so its equilibrium solutions are given by the roots of $y$, which is just $y=0$. The non-equilibrium solutions are given by:
+
+$$\begin{align*}
+\der y&amp;=f(t)y&amp;\text{(homogenous LDE)}\\
+\int\frac{dy}{y}&amp;=\int f(t)\mathop{dt}&amp;\text{(separable ODE)}\\
+\ln y&amp;=\int f(t)\mathop{dt} + C_1&amp;\text{(integration)}\\
+y&amp;=e^{\int f(t)\mathop{dt} + C_1}&amp;\text{(exponentiation)}\\
+y&amp;=C_2e^{\int f(t)\mathop{dt}}&amp;\\
+\end{align*}$$
+
+Notice that $C_2$ is a strictly positive constant over the reals (and non-zero over the complex numbers), but when we let it equal $0$ we arrive at the sole equilibrium solution. As such, the general solution to the LDE is the following indexed by an arbitrary constant $C$:
+
+$$\boxed{y=Ce^{\int f(t)\mathop{dt}}}$$
+</details>
+
+<details><summary><strong>Example: Discharging an RL Circuit</strong></summary>
+A real world example of a homogenous first order LDE with constant coefficients can be found in considering the current in an RL circuit after it has been fully charged and the source of emf has been removed. The circuit will then  discharge as given by <b>Kirchhoff's loop law</b>:
+
+$$-IR-L\dfrac{dI}{dt}=0$$
+
+We can rearrange the first order homogeneous LDE above as so:
+
+$$\der I = -\frac{R}{L}I$$
+
+And so our general solution is simply:
+
+$$\begin{align}
+I(t)&amp;=C_1e^{\int -R/L\mathop{dt}}\\
+&amp;=C_2e^{-Rt/L}
+\end{align}$$
+
+Recall that the RL circuit is initially fully charged, i.e $I(0)=\frac{\mathcal{E}}{R}$ (see charging example below). With this initial condition, we can solve for a particular $C_2$:
+
+$$\begin{align}
+\frac{\mathcal{E}}{R}&amp;=C_2e^{-R(0)/L}\\
+&amp;=C_2e^0\\
+&amp;=C_2
+\end{align}$$
+
+Plugging this back into our general solution, we can conclude that the current $I(t)$ of a fully charged discharing RL circuit is given by:
+
+$$\boxed{I(t)=\frac{\mathcal{E}}{R}e^{-Rt/L}}$$
+</details>
+
+<!-- The above equation is the **general solution** to any given first order homogeneous LDE. To arrive at a **particular solution**, that is solve for the constant $C$, one would need to be given an **initial condition** (i.e some pair $(x,y)$ on the function). -->
+
+<h3 id="general-case">General Case</h3>
+<p>A general first order LDE can be written as follows:</p>
+
+\[\der y+f(t)y=g(x)\]
+
+<p>The general solution of a first order LDE is given by:</p>
+
+\[y(t)=\frac{\int \mu(t)g(t)\mathop{dt}+C}{\mu(t)}=\frac{\int e^{\int f(t)\mathop{dt}}g(t)\mathop{dt}+C}{e^{\int f(t)\mathop{dt}}}\]
+
+<p><em>Where $C$ is some arbitrary constant, and the <strong>integrating factor</strong> $\mu(t)=e^{\int f(t)\mathop{dt}}$.</em></p>
+
+<details><summary><strong>Proof</strong></summary>
+I'll do it later.
+</details>
+
+<details><summary><strong>Example: Charging an RL Circuit</strong></summary>
+A real world example of a general first order LDE with constant coefficients can be found in considering the current of an RL circuit, which is given by Kirchhoff's loop law:
+
+$$\mathcal{E}-IR-L\dfrac{dI}{dt}=0$$
+
+<p><i>Where emf $\mathcal{E}$ and current $I$ are functions of time $t$, and resistance $R$ and inductance $L$ are constants.</i></p>
+
+<p>Rearranging the terms and isolating, we can put it in a more familiar form:</p>
+
+$$\dfrac{dI}{dt}+\frac{R}{L}I=\frac{\mathcal{E}}{L}$$
+
+To solve this first order LDE, we first compute the integrating factor:
+
+$$\mu(t)=e^{\int R/L\;dt}=Ce^{Rt/L}$$
+
+Plugging this into our general formula and simplifying we find the following general solution:
+$$\begin{align}
+I(t)&amp;=\frac{\int \mu(t)g(t)\mathop{dt}+C_1}{\mu(t)}\\
+&amp;=\frac{\frac{C\int e^{Rt/L}\mathcal{E}}{L}\mathop{dt}+C_1}{Ce^{Rt/L}}\\
+&amp;=\frac{\frac{\mathcal{E}}{L}\int e^{Rt/L}\mathop{dt}+C_2}{e^{Rt/L}}\\
+&amp;=\frac{\mathcal{E}e^{Rt/L}+C_3}{Re^{Rt/L}}
+\end{align}$$
+
+If we assume the current is intially 0, i.e. $I(0)=0$, we can solve for $C_3$:
+
+$$\begin{align}
+0&amp;=\frac{\mathcal{E}e^{R(0)/L}+C_3}{Re^{R(0)/L}}\\
+&amp;=\frac{\mathcal{E}e^0+C_3}{Re^0}\\
+&amp;=\frac{\mathcal{E}+C_3}{R}\\
+\rightarrow C_3&amp;=-\mathcal{E}
+\end{align}$$
+
+Plugging this back into our general solution we finally arrive at our particular solution:
+
+$$\begin{align}
+I(t)&amp;=\frac{\mathcal{E}e^{Rt/L}-\mathcal{E}}{Re^{Rt/L}}\\
+&amp;=\frac{\mathcal{E}}{R}\left(\frac{e^{Rt/L}-1}{e^{Rt/L}}\right)\\
+&amp;=\frac{\mathcal{E}}{R}\left(1-e^{-Rt/L}\right)
+\end{align}$$
+
+And so, we can conclude that the current $I(t)$ in an RL circuit as a function of time is given by:
+
+$$\boxed{I(t)=\frac{\mathcal{E}}{R}\left(1-e^{-Rt/L}\right)}$$
+
+As a side note, notice that as time increases the current asymptotes. In particular we have:
+
+$$\begin{align}
+\lim_{t\rightarrow\infty}{I(t)}&amp;=\lim_{t\rightarrow\infty}\frac{\mathcal{E}}{R}\left(1-e^{-Rt/L}\right)\\
+&amp;=\lim_{t\rightarrow\infty}\frac{\mathcal{E}}{R}\left(1-\frac{1}{e^{Rt/L}}\right)\\
+&amp;=\frac{\mathcal{E}}{R}\left(1-0\right)\\
+&amp;=\frac{\mathcal{E}}{R}
+\end{align}$$
+</details>
+
+<!-- ## Second Order Solution
+
+### Homogeneous w/ Constant Coefficients
+
+<details><summary><strong>Proof</strong></summary>
+</details>
+
+#### Real Roots
+#### Complex Roots
+#### Multiplicity of Roots -->
+
+<h2 id="nth-order-ldes">$n$th order LDEs</h2>
+<p>Higher order LDE’s are not solvable in general, and can only be solved in particular cases or with particular assumptions. Below are two such methods:</p>
+
+<ul>
+  <li><strong>Constant coefficient LDEs</strong> can be solved via the <em>method of undetermined coefficients</em>.</li>
+  <li><strong>Constant coefficient homogenous LDE’s</strong> can be solved by solving their <em>characteristic polynomial</em>.</li>
+</ul>
+
+<!-- One such example are homogenous LDE's with constant coefficients, which can be solved in a manner similar to that of the second order case detailed in the previous section. -->
+
+<h3 id="reduction-to-1st-order-system-of-ldes">Reduction to 1st Order System of LDEs</h3>
+<p>An common technique in solving $n$th order LDEs is to <strong>reduce</strong> them to a lower order system. Given an $n$th order LDE:</p>
+
+\[\dern yn=b(t)+a_0(t)y+a_1(t)\der y+a_2(t)\dern y2+\cdots+a_{n-1}(t)\dern y{n-1}\]
+
+<p><em>Where $a_i$, $b$ and $y$ are functions of $t$.</em></p>
+
+<p>We can <em>reduce</em> it to a first order system of $n$ LDEs. To do this, we first define the following $n$ variables:</p>
+
+\[\begin{align*}
+x_{n-1}&amp;=\dern y{n-1}\\
+x_{n-2}&amp;=\dern y{n-2}\\
+&amp;\phantom{a}\vdots\\
+x_{1}&amp;=\der y\\
+x_{0}&amp;=y\\
+\end{align*}\]
+
+<p>Recognizing that:</p>
+
+\[\dern y{i+1}=x_{i+1}=\der{x_i}\]
+
+<p>we can now rewrite the equation as the following system of $n$ LDEs:</p>
+
+\[\begin{cases}
+\der{x_{n-1}}=a_{n-1}x_{(n-1)}+a_{n-2}x_{(n-2)}+\cdots+a_1x_1+a_0x_0+b\\
+\der{x_{n-2}}=x_{n-1}\\
+\,\,\,\vdots\\
+\der{x_1}=x_2\\
+\der{x_0}=x_1
+\end{cases}\]
+
+<p>This system can be further represented via the following matrix equation:</p>
+
+\[\der{\mathbf{x}}=\mathbf{Ax}+\mathbf{b}\]
+
+\[\underbrace{\begin{bmatrix}
+\der{x_0}\\\der{x_1}\\\der{x_2}\\\vdots\\\der{x_{n-2}}\\\der{x_{n-1}}
+\end{bmatrix}}_{\der{\mathbf{x}}}=
+
+\underbrace{\begin{bmatrix}
+0&amp;1&amp;0&amp;0&amp;\cdots&amp;0\\0&amp;0&amp;1&amp;0&amp;\cdots&amp;0\\0&amp;0&amp;0&amp;1&amp;\cdots&amp;0\\\vdots&amp;\vdots&amp;\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\0&amp;0&amp;0&amp;0&amp;\cdots&amp;1\\a_0&amp;a_1&amp;a_2&amp;a_3&amp;\cdots&amp;a_{n-1}
+\end{bmatrix}}_{\mathbf{A}}
+
+\underbrace{\begin{bmatrix}
+x_0\\x_1\\x_2\\\vdots\\x_{n-2}\\x_{n-1}
+\end{bmatrix}}_{\mathbf{x}}+
+
+\underbrace{\begin{bmatrix}
+0\\0\\0\\\vdots\\0\\b
+\end{bmatrix}}_{\mathbf{b}}\]
+
+<p>Note that we could always cut short our variable defining and thus be left with a higher order system. That said, first order systems are usually easier to deal with than higher orders.</p>
+
+<!-- footer -->
+
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:f1" role="doc-endnote">
+      <p>The above definition only refers to linear <em>ODEs</em>, with linear <em>PDEs</em> being linear combinations of a function’s partial derivatives. This post deals only with the former. <a href="#fnref:f1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+    
+
+
+
+  
+
+  <p class="page__taxonomy">
+    <strong><i class="fas fa-fw fa-tags" aria-hidden="true"></i> Tags: </strong>
+    <span itemprop="keywords">
+    
+      <a href="/tags/#analysis" class="page__taxonomy-item p-category" rel="tag">analysis</a><span class="sep">, </span>
+    
+      <a href="/tags/#differential-equations" class="page__taxonomy-item p-category" rel="tag">differential-equations</a><span class="sep">, </span>
+    
+      <a href="/tags/#math" class="page__taxonomy-item p-category" rel="tag">math</a>
+    
+    </span>
+  </p>
+
+
+  
+
+  
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2019-10-15T00:00:00+00:00">October 15, 2019</time></p>
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

@@ -1,0 +1,566 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>  Ozaner’s Notes</title>
+<meta name="description" content="My notes on math, computer science, philosophy, personal projects, and more.">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="">
+<meta property="og:url" content="https://ozaner.github.io/hw/Spring%202019/Num%20Analysis/numerical-analysis-notes-2/">
+
+
+  <meta property="og:description" content="My notes on math, computer science, philosophy, personal projects, and more.">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/hw/Spring%202019/Num%20Analysis/numerical-analysis-notes-2/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person">
+
+  
+    <div class="author__avatar">
+      
+
+      
+        <img src="/assets/images/bio.gif" alt="Ozaner Hansha" itemprop="image">
+      
+    </div>
+  
+
+  <div class="author__content">
+    
+      <!-- <h3 class="author__name" itemprop="name">Ozaner Hansha</h3> -->
+      <p></p>
+      \(\displaystyle{\LARGE{\text {Oz}}\mkern-1mu{\tiny\underbrace{\LARGE {\text {∀n∈ℝ}}}_{\small {\text {For all real n...}}}}}\)
+    
+    
+      <p class="author__bio" itemprop="description">
+        My notes on math, computer science, philosophy, personal projects, and more.
+      </p>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">Follow</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+        <li>
+          <a href="https://github.com/ozaner" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+      
+
+      
+        <li>
+          <a href="https://medium.com/@ozanerhansha" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-medium" aria-hidden="true"></i> Medium
+          </a>
+        </li>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="https://ozaner.github.io/hw/Spring%202019/Num%20Analysis/numerical-analysis-notes-2/" itemprop="url">
+</a>
+          </h1>
+          
+
+
+
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+        <!-- ---
+layout: post
+title: Numerical Analysis Notes Ch. 2
+date: 2019-03-02
+tags: math computer-science numerical-analysis
+--- -->
+<p>My notes on Atkinson and Han’s <em>Elementary Numerical Analysis</em>. Chapter 2 - Error and Computer Arithmetic.</p>
+
+<h2 id="21-floating-point-numbers">2.1 Floating-Point Numbers</h2>
+<p>The binary floating point representation of a number $x$ is expressed in the following form:</p>
+
+\[x=\sigma\cdot\bar x\cdot 2^e\]
+
+<p>Where</p>
+<ul>
+  <li>$\sigma$ is the sign of $x$. i.e. $\operatorname{sign}(x)$</li>
+  <li>$\bar x$ is the significand. A binary fraction that satisfies $1_2\le\bar x\le10_2$.</li>
+  <li>$e$ is the exponent. It represents how many binary places to move the significand $e=\lfloor\log_2 x\rfloor$.</li>
+</ul>
+
+<!--more-->
+
+<h4 id="ieee-floating-point">IEEE Floating Point</h4>
+<p>The IEEE floating point standard defines what a 32 bit and 64 bit version of a floating point representation looks like and how many bits are allocated to each component of the number</p>
+
+<p>In the IEEE standard, the first digit of the significand is always a 1 so it is omitted (it is reinserted when the number is inserted into the ALU). Taking this into account, the 32 bit IEEE single precision float has a:</p>
+<ul>
+  <li>Precision of 24 bits (23 bit significand + 1st implied bit)</li>
+  <li>Exponent is a signed 8 bit integer. $e\in[-126,127]$.</li>
+</ul>
+
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/IEEE_754_Single_Floating_Point_Format.svg/618px-IEEE_754_Single_Floating_Point_Format.svg.png" alt="single" /></p>
+
+<p>The 64 bit IEEE double precision float, aka the double, has a:</p>
+<ul>
+  <li>Precision of 53 bits (52 bit significand + 1st implied bit)</li>
+  <li>Exponent is a signed 11 bit integer. $e\in[-1022,1023]$.</li>
+</ul>
+
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/IEEE_754_Double_Floating_Point_Format.svg/618px-IEEE_754_Double_Floating_Point_Format.svg.png" alt="double" /></p>
+
+<p>The 8/11 exponent bits actually represent a number $E$ which, when subtracted by 127/1023, represents the true exponent $e$:</p>
+
+\[\underbrace{E-127=e}_{\text{float}}\ \ \ \ \ \ \underbrace{E-1023=e}_{\text{double}}\]
+
+<p>This is done so that we can represent numbers of both extremely low and high magnitude. Also note that the sign bit is set to $0$ for positive numbers and $1$ for negative numbers.</p>
+
+<h4 id="special-values">Special Values</h4>
+<p>More on floats <a href="http://steve.hollasch.net/cgindex/coding/ieeefloat.html">here</a>.</p>
+
+<p><strong>Zero</strong>
+Since we include the implied 1 in the IEEE definitions to save bits on precision, its impossible to define the floating point 0 in the natural way. Instead we define zero to just be either sign bit followed string of 0’s:</p>
+
+\[fl(0)=0000\dots00_2=1000\dots00_2\]
+
+<p>This gives us both positive and negative zero, but they both evaluate and compare as if they were equivalent.</p>
+
+<p><strong>Infinity</strong>
+The values infinity, or Inf, are represented by an exponent of all 1’s and a significand of all 0’s. The sign of Inf is still represented by the sign bit:</p>
+
+\[+\infty=0\underbrace{1111\dots}_{e}\underbrace{0000\dots00}_{\bar x}{}_2\ \ \ \ -\infty=1\underbrace{1111\dots}_{e}\underbrace{0000\dots00}_{\bar x}{}_2\]
+
+<p><strong>NaN</strong>
+Not a number, or NaN, refer to floating point numbers that aren’t defined to represent any particular real number. These are numbers with an exponent of all 1’s and a fraction that is non-zero (oe else it would be infinity).</p>
+
+<p><strong>Denormalized Numbers</strong>
+When the exponent is all zeros, not representing zero but the actual exponent bits are zeroed out, the number is called denormalized and there is an implicit leading 0 rather than leading 1. These numbers are of the form:</p>
+
+\[\sigma\cdot 0.\bar x\cdot 2^{-126\text{ or } -1023}\]
+
+<h3 id="211-accuracy-of-floating-point-representation">2.1.1 Accuracy of Floating-Point Representation</h3>
+<h4 id="machine-epsilon">Machine Epsilon</h4>
+<p>One important way we can measure how accurately we can store a number in a particular floating point representation is via its <strong>machine epsilon</strong>. This value is the difference between 1 and the smallest numbers greater than 1 that can be stored in the format. In a single precision float, that number is:</p>
+
+\[1.\underbrace{000000000000000000001}_{23 \text{ places}}{}_2\]
+
+<p>Thus the machine epsilon of a float is:</p>
+
+\[\epsilon_{f}=2^{-23}\approx 1.19\times 10^{-7}\]
+
+<p>This tells us that a single precision float can only store 23 bits, or <strong>about 7 decimal digits</strong>, of accuracy. Likewise, for double precision floats, the machine epsilon is:</p>
+
+\[\epsilon_{d}=2^{-52}\approx 2.22\times 10^{-16}\]
+
+<p>Giving us 52 bits, or <strong>approximately 16 decimal digits</strong>, of numerical precision.</p>
+
+<h4 id="largest-integer-interval">Largest Integer Interval</h4>
+<p>Another way to quantify the accuracy of a float is to find the largest integer $M$ such that for any integer $x\in[0,M]$ can be represented exactly by a float. This is the following number:</p>
+
+\[2^n=1.\underbrace{000\dots00}_{n\text{ bits}}{}_2\times 2^n\]
+
+<p>Where $n$ is the number of bits in the significand. Note that larger integers can be stored in floating point, but it is no longer the case that <em>all</em> positive integers less than them can also be stored. That is to say, gaps begin to appear between the integers in floating point representations past the constant $M$.</p>
+
+<p>For a single precision float with a 24 bit significand (23 + an implicit bit), this gives us:</p>
+
+\[M_f=2^{24}=16777216\approx 1.7\times 10^7\]
+
+<p>And so all 7 digit integers are representable as a floats, and some 8 digit numbers as well. For example, the first integer not representable is $2^{24}+1=16777217$. For doubles we have:</p>
+
+\[M_d=2^{53}=9007199254740992\approx9.0\times 10^{15}\]
+
+<p>And so, likewise, a double can represent any 15 digit integer and most 16 digit integers.</p>
+
+<h3 id="212-rounding-and-truncating">2.1.2 Rounding and Truncating</h3>
+<p>When converting some real number to it’s floating point representation, there must be some lost in precision in order to have a finite representation of the number. We can phrase this as:</p>
+
+\[\operatorname{fl}(x)=x(1+\epsilon)\]
+
+<p><em>Where $\epsilon$ is a small number.</em></p>
+
+<p>Note that this makes $\operatorname{fl}(x)$ a <em>pertubation</em> of $x$. The floating point standard deals with this loss in precision past the last bit in two ways:</p>
+
+<p>The simplest method is to <strong>truncate</strong> the digits following the final bit of the significand. With $n$ being the bits of the significand (23/54), $\epsilon$ is bounded like so:</p>
+
+\[-2^{-(n-1)}\le\epsilon\le 0\]
+
+<p>Another option is to <strong>round</strong> the number to the nearest floating point representation. This would be the same as truncation but if the $n+1$th digit (the digit just after the truncation) is a 1, then add a 1 to the significand. Here $\epsilon$ is bounded like so:</p>
+
+\[-2^{-n}\le\epsilon\le 2^{-n}\]
+
+<details open="">
+<summary><h3 class="inline">Problems</h3></summary>
+
+<h4>Problem 1</h4>
+<b>Question:</b> Use MATLAB to find the binary IEEE double representation of the following numbers:
+
+$$8,12,1.5,0.5,1.25$$
+
+<b>Solution:</b> Using the following MATLAB command <code>dec2bin(typecast(x, 'uint64'),64)</code> where <code>x</code> is our input stored as a double, we get:
+
+<ul>
+<li>$fl(8)=0100000000100000000000000000000000000000000000000000000000000000$</li>
+<li>$fl(12)=0100000000101000000000000000000000000000000000000000000000000000$</li>
+<li>$fl(1.5)=0011111111111000000000000000000000000000000000000000000000000000$</li>
+<li>$fl(0.5)=0011111111100000000000000000000000000000000000000000000000000000$</li>
+<li>$fl(1.25)=0011111111110100000000000000000000000000000000000000000000000000$</li>
+</ul>
+
+</details>
+
+<h3 id="213-implications-of-float-representations">2.1.3 Implications of Float Representations</h3>
+
+<h2 id="22-error">2.2 Error</h2>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+
+  
+
+
+        
+
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

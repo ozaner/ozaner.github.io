@@ -1,0 +1,829 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>  Ozaner’s Notes</title>
+<meta name="description" content="My notes on math, computer science, philosophy, personal projects, and more.">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="">
+<meta property="og:url" content="https://ozaner.github.io/hw/Fall%202018/Calculus%20III/calc3hw1/">
+
+
+  <meta property="og:description" content="My notes on math, computer science, philosophy, personal projects, and more.">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/hw/Fall%202018/Calculus%20III/calc3hw1/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person">
+
+  
+    <div class="author__avatar">
+      
+
+      
+        <img src="/assets/images/bio.gif" alt="Ozaner Hansha" itemprop="image">
+      
+    </div>
+  
+
+  <div class="author__content">
+    
+      <!-- <h3 class="author__name" itemprop="name">Ozaner Hansha</h3> -->
+      <p></p>
+      \(\displaystyle{\LARGE{\text {Oz}}\mkern-1mu{\tiny\underbrace{\LARGE {\text {∀n∈ℝ}}}_{\small {\text {For all real n...}}}}}\)
+    
+    
+      <p class="author__bio" itemprop="description">
+        My notes on math, computer science, philosophy, personal projects, and more.
+      </p>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">Follow</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+        <li>
+          <a href="https://github.com/ozaner" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+      
+
+      
+        <li>
+          <a href="https://medium.com/@ozanerhansha" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-medium" aria-hidden="true"></i> Medium
+          </a>
+        </li>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="https://ozaner.github.io/hw/Fall%202018/Calculus%20III/calc3hw1/" itemprop="url">
+</a>
+          </h1>
+          
+
+
+
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+        <p><b>Ozaner Hansha</b>
+September 17th, 2018<br /></p>
+
+<h2 id="honors-calculus-iii-hw-1">Honors Calculus III HW 1</h2>
+<h3 id="exercise-12">Exercise 1.2</h3>
+<p>$\mathbf a:=(5,2)\ \ \mathbf b:=(2,-1)\ \ \mathbf c:=(1,1)$</p>
+
+<h4 id="part-1">Part 1</h4>
+<p>Express $\mathbf a$ as a linear combination of $\mathbf b$ and $\mathbf c$:</p>
+
+\[\begin{align}
+\mathbf a&amp;=s\mathbf b+t\mathbf c\\
+(5,2)&amp;=s(2,-1)+t(1,1)\\
+&amp;=(2s,-s)+(t,t)\\
+&amp;=(2s+t,t-s)
+\end{align}\]
+
+<p>As the components of the vectors are independent under addition, this implies the following two scalar equations:</p>
+
+\[\begin{align}
+2s+t&amp;=5\tag{1st Component}\\
+t-s&amp;=2\tag{2nd Component}
+\end{align}\]
+
+<p>Which can then be solved via some simple algebraic manipulations:</p>
+
+\[\begin{align}
+2s+t&amp;=5 \\
++\ \ 2(t-s&amp;=2)\\
+\hline
+3t&amp;=9\\
+\rightarrow t&amp;=3
+\end{align}\]
+
+<p>Plugging this back in the first equation we find that:</p>
+
+\[\begin{align}
+2s+3=5\rightarrow s=1
+\end{align}\]
+
+<p>And so $\mathbf a$ can be written as the following linear combination:</p>
+
+\[\mathbf a=\mathbf b+3\mathbf c\tag*{$\square$}\]
+
+<h4 id="part-2">Part 2</h4>
+<p>Express $\mathbf b$ as a linear combination of $\mathbf a$ and $\mathbf c$.</p>
+
+<p>We know the following is true from <strong>Part 1</strong>:</p>
+
+\[\mathbf a=\mathbf b+3\mathbf c\]
+
+<p>Subtracting $-3\mathbf c$ from both sides (which is valid as all vectors have an additive inverse) we see that we are done:</p>
+
+\[\mathbf b=\mathbf a-3\mathbf c\tag*{$\square$}\]
+
+<h4 id="part-3">Part 3</h4>
+<p>Express $\mathbf c$ as a linear combination of $\mathbf a$ and $\mathbf b$.</p>
+
+<p>Again, we can leverage a previous result to prove the above. Here I use <strong>Part 1</strong> once more:</p>
+
+\[\begin{align}
+&amp;\ \mathbf a=\mathbf b+3\mathbf c \\
+\rightarrow&amp;\ 3\mathbf c=\mathbf a-\mathbf b \\
+\rightarrow&amp;\ \mathbf c=\frac{1}{3}\mathbf a-\frac{1}{3}\mathbf b \tag*{$\square$}
+
+\end{align}\]
+
+<h3 id="exercise-14">Exercise 1.4</h3>
+<p>$\mathbf x:=(4,7,-4,1,2,-2)\ \ \mathbf y:=(2,1,2,2,-1,-1)$</p>
+
+<h4 id="part-1-1">Part 1</h4>
+<p>Compute $|\mathbf x|$ where $\operatorname{dim}(\mathbf x)=6$:</p>
+
+\[\|\mathbf x\|=\sqrt{\mathbf x\cdot \mathbf x}=\sqrt{\sum_{i=1}^{6}x_i^2}\\
+=\sqrt{4^2+7^2+(-4)^2+1^2+2^2+(-2)^2}=3\sqrt{10}\approx 9.487\]
+
+<h4 id="part-2-1">Part 2</h4>
+<p>Compute $|\mathbf y|$ where $\operatorname{dim}(\mathbf y)=6$:</p>
+
+\[\|\mathbf y\|=\sqrt{\mathbf y\cdot \mathbf y}=\sqrt{\sum_{i=1}^{6}y_i^2}\\
+=\sqrt{2^2+1^2+2^2+2^2+(-1)^2+(-1)^2}=\sqrt{15}\approx 3.872\]
+
+<h4 id="part-3-1">Part 3</h4>
+<p>Compute the angle $\theta$ between $\mathbf x$ and $\mathbf y$.</p>
+
+<p>First we compute the dot product between $\mathbf x$ and $\mathbf y$:</p>
+
+\[\mathbf x\cdot \mathbf y=\sum_{i=1}^{6}x_iy_i\\=4(2)+7(1)-4(2)+1(2)+2(-1)-2(-1)=9\]
+
+<p>Now, given the geometric definition of the dot product:</p>
+
+\[\mathbf x\cdot \mathbf y=\|x\|\|y\|\cos \theta\]
+
+<p>We can plug in the value for $\mathbf x\cdot \mathbf y$ we found above along with the values of $|x|$ and $|y|$ we found in <strong>Part 1</strong> and <strong>Part 2</strong> respectively:</p>
+
+\[\begin{align}
+9&amp;=3\sqrt{10}\cdot \sqrt{15}\cos \theta\\
+&amp;=15\sqrt{6}\cos \theta\\
+\rightarrow 3&amp;=5\sqrt{6}\cos \theta
+\rightarrow \frac{\sqrt 6}{10}=\cos \theta\\
+\end{align}\]
+
+<p>Now we can simply take the $\cos^{-1}$ of both sides to solve for $\theta$:</p>
+
+\[\begin{align}
+\cos^{-1}\cos \theta&amp;=\cos^{-1}\frac{\sqrt 6}{10}\\
+\theta&amp;\approx 1.3233\tag*{$\square$}
+\end{align}\]
+
+<h3 id="exercise-16">Exercise 1.6</h3>
+<p>$\mathbf x:=(-5,2,5)\ \ \mathbf y:=(1,2,1)$</p>
+
+<p>Is the angle $\theta$ between $\mathbf x$ and $\mathbf y$ acute or obtuse?</p>
+
+<p>We first need to compute $|x|, |y|,$ and $\mathbf x\cdot \mathbf y$:</p>
+
+\[\begin{align}
+\|x\|&amp;=\sqrt{(-5)^2+2^2+5^2}&amp;&amp;=3\sqrt 6\\
+\|y\|&amp;=\sqrt{1^2+2^2+1^2}&amp;&amp;=\sqrt 6\\
+\mathbf x \cdot \mathbf y&amp;=-5(1)+2(2)+5(1)&amp;&amp;=4\\
+\end{align}\]
+
+<p>Now we can plug these into the formula for $\cos \theta$:</p>
+
+\[\begin{align}
+\cos \theta&amp;=\frac{\mathbf x\cdot\mathbf y}{\|x\|\|y\|}\\
+&amp;=\frac{4}{3\sqrt 6\cdot \sqrt 6}=\frac{2}{9}
+\end{align}\]
+
+<p>Now we can get the angle by taking the $\cos^{-1}$ of both sides:</p>
+
+\[\begin{align}
+\cos^{-1}\cos \theta&amp;=\cos^{-1}\frac{2}{9}\\
+\theta&amp;\approx 1.3467\\
+\end{align}\]
+
+<p>An acute angle is any element of the interval $(0,\frac{\pi}{2})$ and an obtuse angle is any element of $(\frac{\pi}{2},\pi)$. Notice that $\frac{\pi}{2}\approx 1.571\gt 1.347\approx\theta$ and thus the angle between $\mathbf x$ and $\mathbf y$ is acute. $\tag*{(\square)}$</p>
+
+<h3 id="exercise-18">Exercise 1.8</h3>
+<p>Prove that for any 3 vectors $\mathbf a,\mathbf b,\mathbf c\in\mathbb{R^3}$ where $\mathbf a\not=\mathbf0$, that $\mathbf b=\mathbf c$ iff $\mathbf a\cdot \mathbf b=\mathbf a\cdot \mathbf c$ and $\mathbf a\times \mathbf b=\mathbf a\times \mathbf c$</p>
+
+<p>First we use the distributive rules of the dot and cross product, respectively, to establish the following equivalent statements:</p>
+
+\[\begin{align}
+\mathbf a\cdot \mathbf b=\mathbf a\cdot \mathbf c&amp;\iff \mathbf a\cdot \mathbf b-\mathbf a\cdot \mathbf c=0\\&amp;\iff\mathbf a\cdot(\mathbf b-\mathbf c)=0\tag{1}\\
+\mathbf a\times \mathbf b=\mathbf a\times \mathbf c&amp;\iff \mathbf a\times \mathbf b-\mathbf a\times \mathbf c=\mathbf 0\\&amp;\iff\mathbf a\times(\mathbf b-\mathbf c)=\mathbf 0\tag{2}\\
+\end{align}\]
+
+<p>Notice that Eq. 1 implies that $\mathbf b-\mathbf c$ is either $\mathbf 0$ or orthogonal to $\mathbf a$ (because $\mathbf a\not=\mathbf 0$). However notice that Eq. 2 implies that $\mathbf b-\mathbf c$ is either $\mathbf 0$ or parallel to $\mathbf a$ (again because $\mathbf a\not=\mathbf 0$).</p>
+
+<p>The only way for both these conditions to be true is if $\mathbf b-\mathbf c=\mathbf 0$ which is logically equivalent to the statement $\mathbf b=\mathbf c$.</p>
+
+<p><em>We could also phrase it as the zero vector being vacuously orthogonal and parallel to every other vector.</em> $\tag*{(\square)}$</p>
+
+<h3 id="exercise-110">Exercise 1.10</h3>
+<p>$\mathbf a:=(-1,1,2)\ \ \mathbf b:=(2,-1,1)$</p>
+<h4 id="part-1-2">Part 1</h4>
+<p>Find the set of vectors $\mathbf x$ such that $\mathbf a\times \mathbf x=(-2,4,-3)$ and $\mathbf b\cdot\mathbf x=2$</p>
+
+<p>From the explicit definition of the cross product we find that, given a vector $\mathbf x=(x_1,x_2,x_3)$ it’s cross product with $\mathbf a$ should be in the following form:</p>
+
+\[\mathbf a\times\mathbf x=(x_3-2x_2,2x_1+x_3,-x_2-x_1)=(-2,4,3)\]
+
+<p>We can also construct another equation using the dot product of $\mathbf b$ and $\mathbf x$:</p>
+
+\[\mathbf a\cdot\mathbf x=2x_1-x_2+x_3=2\]
+
+<p>Now we can split up the vector equation given by the cross product into 3 separate scalar ones and write it along side the scalar equation given by the dot product condition:</p>
+
+\[\begin{align}
+x_3-2x_2=-2\tag{1}\\
+2x_1+x_3=4\tag{2}\\
+-x_2-x_1=-3\tag{3}\\
+2x_1-x_2+x_3=2\tag{4}
+\end{align}\]
+
+<p>Notice that we have a set of 4 equations for 3 unknowns, implying that the system has no solution unless one or more of the equations is a linear combination of the others.</p>
+
+<p>We’ll just slog through some algebra to show that no contradiction arises when we take all 4 equations to be true. Here we subtract Eq. 2 from Eq. 4:</p>
+
+\[\begin{align}
+2x_1+x_3=4\\
+-\hspace{14pt}2x_1-x_2+x_3=2\\
+\hline
+\boxed{x_2=2}
+\end{align}\]
+
+<p>Plugging $x_2$ into Eq. 1 we find:</p>
+
+\[x_3-2(2)=-2\rightarrow \boxed{x_3=2}\]
+
+<p>Now plugging this into Eq. 2 we arrive at:</p>
+
+\[2x_1+2=4\rightarrow \boxed{x_1=1}\]
+
+<p>Now to verify that there is no contradiction we plug $x_1$ and $x_2$ into Eq. 3:</p>
+
+\[-x_2-x_1=-3\\
+-2-1=-3\\\]
+
+<p>And so all 4 equations can be simultaneously satisfied by a single vector: $(1,2,2)$.</p>
+
+<h4 id="part-2-2">Part 2</h4>
+<p>Find the set of vectors $\mathbf x$ such that $\mathbf a\times \mathbf x=(2,4,3)$ and $\mathbf b\cdot\mathbf x=2$</p>
+
+<p>We can set up a set of equations similar to the ones used in part 1:</p>
+
+\[\mathbf a\times\mathbf x=(x_3-2x_2,2x_1+x_3,-x_2-x_1)=(2,4,3)\]
+
+\[\mathbf a\cdot\mathbf x=2x_1-x_2+x_3=2\]
+
+<p>Now we just split them into 4 scalar equations:</p>
+
+\[\begin{align}
+x_3-2x_2=2\tag{1}\\
+2x_1+x_3=4\tag{2}\\
+-x_2-x_1=3\tag{3}\\
+2x_1-x_2+x_3=2\tag{4}
+\end{align}\]
+
+<p>Again, we’ll assume that all 4 equations are true until we find a contradiction:</p>
+
+\[\begin{align}
+2x_1+x_3=4\\
+-\hspace{14pt}2x_1-x_2+x_3=2\\
+\hline
+\boxed{x_2=2}
+\end{align}\]
+
+<p>Plugging $x_2$ into Eq. 1 we find:</p>
+
+\[x_3-2(2)=2\rightarrow \boxed{x_3=6}\]
+
+<p>Now plugging this into Eq. 2 we arrive at:</p>
+
+\[2x_1+6=4\rightarrow \boxed{x_1=-1}\]
+
+<p>Now to verify that there is no contradiction we plug $x_1,x_2$ into Eq. 3:</p>
+
+\[-x_2-x_1=3\\
+-2-(-1)=-1\\
+-1\not=3\]
+
+<p>We’ve come across a contradiction which means our assumptions that all 4 equations could be simultaneously satisfied was false. Thus the set of vectors that satisfy the given conditions is the null set $\emptyset$.</p>
+
+<h4 id="part-3-2">Part 3</h4>
+<p>What vector from the set ${\mathbf x\in\mathbb{R}^3\mid\mathbf a\times\mathbf x=(-2,4,-3)}$ is closest to $(1,1,1)$?</p>
+
+<p>Any vector $\mathbf x$ in the above set will satisfy the following equations (which we got from part 1):</p>
+
+\[\begin{align}
+x_3-2x_2=2\tag{1}\\
+2x_1+x_3=4\tag{2}\\
+-x_2-x_1=-3\tag{3}\\
+\end{align}\]
+
+<p>Now we solve for $x_1,x_2$ and $x_3$ in terms of a single variable. Here I’ll use $x_1$</p>
+
+\[\boxed{x_1=x_1}\]
+
+\[-x_2-x_1=-3\rightarrow \boxed{x_2=3-x_1}\]
+
+\[2x_1+x_3=4\rightarrow \boxed{x_3=4-2x_1}\]
+
+<p>And so the vector $\mathbf x$ has one degree of freedom and we have parameterized it to the variable $x_1$:</p>
+
+\[\mathbf x=(x_1,3-x_1,4-2x_1)\]
+
+<p>Now to find the vector closest to $(1,1,1)$ we simply find the norm of $\mathbf x - (1,1,1)$:</p>
+
+\[\begin{align}
+\|\mathbf x - (1,1,1)\|&amp;=\sqrt{(x_1-1)^2+(3-x_1-1)^2+(4-2x_1-1)^2}\\
+&amp;=\sqrt{(x_1-1)^2+(2-x_1)^2+(3-2x_1)^2}\\
+&amp;=\sqrt{6x_1^2-18x_1+14}\tag{foiling}
+\end{align}\]
+
+<p>Now our problem is equivalent to minimizing the function defined above. We can rename it $f(x)$ and remove the subscript for clarity:</p>
+
+\[f(x)=\sqrt{6x^2-18x+14}\]
+
+<p>To find the minimum we must take the derivative of the function and set it equal to $0$ to find it’s critical points:</p>
+
+\[\begin{align}
+0&amp;=\frac{d}{dx}\sqrt{6x^2-18x+14}\\
+&amp;=\frac{1}{2\sqrt{6x^2-18x+14}}\cdot\frac{d}{dx}(6x^2-18x+14)\\
+&amp;=\frac{1}{2\sqrt{6x^2-18x+14}}\cdot(12x-18)\\
+&amp;=\frac{6x-9}{\sqrt{6x^2-18x+14}}
+\end{align}\]
+
+<p>Note that a fraction can only equal $0$ if it’s numerator does, thus:</p>
+
+\[\begin{align}
+\frac{6x-9}{\sqrt{6x^2-18x+14}}=0&amp;\rightarrow 6x-9=0\\
+&amp;\rightarrow x=\frac{3}{2}
+\end{align}\]
+
+<p>Testing for values after and before $x=\frac{3}{2}$ will verify that it is indeed a minimum:</p>
+
+<p><em>even though we know that $x=\frac{3}{2}$ must be a minimum given that the equation models the distances of vectors, which certainly have a minimum but not a maximum</em></p>
+
+\[f(1)=\sqrt{14}\approx3.741\\
+f\left(\frac{3}{2}\right)=\frac{1}{2}=0.5\\
+f(2)=\sqrt{2}\approx1.414\]
+
+<p>And so $x=\frac{3}{2}$ is indeed a minimum. The vector is then given by the parametrization shown above:</p>
+
+\[\mathbf x=(x_1,3-x_1,4-2x_1)=\boxed{\left(\frac{3}{2},\frac{3}{2},1\right)}\]
+
+<h3 id="exercise-112">Exercise 1.12</h3>
+<p>Show that for any 4 vectors $\mathbf a,\mathbf b,\mathbf c,\mathbf x\in\mathbb{R}^3$, where $\mathbf a,\mathbf b,\mathbf c$ are non-zero, that the following is true:</p>
+
+\[\mathbf a\times(\mathbf b\times(\mathbf c\times \mathbf x))=\mathbf 0\leftrightarrow \mathbf b \perp \mathbf c\wedge (\exists\lambda\in\mathbb{R})\ \mathbf a=\lambda\mathbf c\]
+
+<p>To simplify this proof we’ll first split this proposition $P$ into 3 propositions:</p>
+
+\[\begin{align}
+P_1&amp;\equiv\mathbf a\times(\mathbf b\times(\mathbf c\times \mathbf x))=\mathbf 0\\
+P_2&amp;\equiv\mathbf b \perp \mathbf c\\
+P_3&amp;\equiv(\exists\lambda\in\mathbb{R})\ \mathbf a=\lambda\mathbf c
+\end{align}\]
+
+<p>Now we have to prove the following:</p>
+
+\[P_1\leftrightarrow P_2\wedge P_3\]
+
+<p>Which is equivalent to proving the following two statements:</p>
+
+\[\begin{align}
+P_1&amp;\rightarrow P_2\wedge P_3\tag{Lemma 1}\\
+P_1&amp;\leftarrow P_2\wedge P_3\tag{Lemma 2}
+\end{align}\]
+
+<p>Which we’ll call lemma 1 and 2 respectively.</p>
+
+<h4 id="rephrasing-the-propositions">Rephrasing the Propositions</h4>
+<p>Let’s start off by rewriting $P_1$:</p>
+
+\[\begin{align}
+P_1&amp;\equiv\mathbf a\times(\mathbf b\times(\mathbf c\times \mathbf x))=\mathbf 0\\
+&amp;\equiv\mathbf a\times((\mathbf b\cdot\mathbf x)\mathbf c-(\mathbf b\cdot \mathbf c)\mathbf x)=\mathbf 0\tag{Lagrange's formula}\\
+&amp;\equiv(\mathbf b\cdot\mathbf x)(\mathbf a\times\mathbf c)-(\mathbf b\cdot \mathbf c)(\mathbf a\times\mathbf x)=\mathbf 0\tag{Distributive Prop.}\\
+&amp;\equiv(\mathbf b\cdot\mathbf x)(\mathbf a\times\mathbf c)=(\mathbf b\cdot \mathbf c)(\mathbf a\times\mathbf x)\\
+\end{align}\]
+
+<p>Now notice that we can rephrase $P_2$ as:</p>
+
+\[\begin{align}
+P_2&amp;\equiv\mathbf b \perp \mathbf c\\
+&amp;\equiv\mathbf b \cdot \mathbf c=0
+\end{align}\]
+
+<p>And finally, we can express $P_3$ as:</p>
+
+\[\begin{align}
+P_3&amp;\equiv(\exists\lambda\in\mathbb{R})\ \mathbf a=\lambda\mathbf c\\
+&amp;\equiv\mathbf a\parallel\mathbf c\\
+&amp;\equiv\mathbf a\times\mathbf c=\mathbf 0\\
+\end{align}\]
+
+<h4 id="lemma-1">Lemma 1</h4>
+<p>Proving the first half of the proposition is simply a matter of substitution. Given that $\mathbf b \cdot \mathbf c=0$ ($P_2$) and that $\mathbf a\times\mathbf c=\mathbf 0$ ($P_3$):</p>
+
+\[\begin{align}
+P_1&amp;\equiv \left(\mathbf b\cdot\mathbf x\right)\left(\mathbf a\times\mathbf c\right)=\left(\mathbf b\cdot \mathbf c\right)\left(\mathbf a\times\mathbf x\right)\\
+&amp;\equiv\left(\mathbf b\cdot\mathbf x\right)\left(\mathbf 0\right)=\left(0\right)\left(\mathbf a\times\mathbf x\right)\\
+&amp;\equiv\mathbf 0=\mathbf 0\\
+&amp;\equiv T
+\end{align}\]
+
+<p>And so we have shown that $P_1$ is true assuming $P_2$ and $P_3$. More formally:</p>
+
+\[P_2\wedge P_3\rightarrow P_1\]
+
+<h4 id="lemma-2">Lemma 2</h4>
+<!-- ~~No *fucking* clue~~ This lemma is a bit harder to prove than the last... -->
+
+<p>Notice that we can rewrite $P_1$ by distributing the constants into the cross product:</p>
+
+\[\begin{align}
+P_1&amp;\equiv \left(\mathbf b\cdot\mathbf x\right)\left(\mathbf a\times\mathbf c\right)=\left(\mathbf b\cdot \mathbf c\right)\left(\mathbf a\times\mathbf x\right)\\
+&amp;\equiv \left(\mathbf a\times\left(\mathbf b\cdot\mathbf x\right)\mathbf c\right)=\left(\mathbf a\times\left(\mathbf b\cdot \mathbf c\right)\mathbf x\right)\\
+\end{align}\]
+
+<p>We can further simplify this by calling $s:=(\mathbf b\cdot\mathbf x)$ and $t:=(\mathbf b\cdot\mathbf c)$, subtracting one side from the other and using the distributive property:</p>
+
+\[\begin{align}
+P_1&amp;\equiv\left(\mathbf a\times s\mathbf c\right)=\left(\mathbf a\times t\mathbf x\right)\\
+&amp;\equiv\left(\mathbf a\times s\mathbf c\right)-\left(\mathbf a\times t\mathbf x\right)=0\\
+&amp;\equiv\mathbf a\times \left(s\mathbf c-t\mathbf x\right)=0\\
+\end{align}\]
+
+<p>Notice because $\mathbf a\not=\mathbf 0$, and that $\mathbf c-\mathbf x$ is coplanar to $s\mathbf c-t\mathbf x$, then $\mathbf c-\mathbf x$ is parallel to $\mathbf a$. So $(\mathbf a\times \mathbf c)=0\equiv P_3$</p>
+
+<p>This means that $\mathbf b\cdot\mathbf c$ must equal $0$ because there are some $\mathbf x$ such that $(\mathbf a\times\mathbf x)$ is not $\mathbf 0$. Thus for $P_1$ to be true $\mathbf b\cdot \mathbf c=0$ thus $P_2$.</p>
+
+<!-- Now note that if two vectors, in this case $\mathbf a\times s\mathbf c$ and $\mathbf a\times t\mathbf x$, cancel out to $\mathbf 0$ then they must be additive inverses of each other. All additive inverses are parallel to each other (they are scaled by -1). As such the cross product of these two vectors must also be $\mathbf 0$:
+
+$$\left(\mathbf a\times s\mathbf c\right)\times \left(\mathbf a\times t\mathbf x\right)=0$$
+
+Now, using the distributive property twice over, we can show:
+
+$$\begin{align}
+s\left(\mathbf a\times \mathbf c\right)&\times t\left(\mathbf a\times\mathbf x\right)=0\\
+(st)\left(\mathbf a\times \mathbf c\right)&\times \left(\mathbf a\times\mathbf x\right)=0\\
+\end{align}$$
+ -->
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+
+  
+
+
+        
+
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

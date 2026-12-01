@@ -1,0 +1,707 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>  Ozaner’s Notes</title>
+<meta name="description" content="My notes on math, computer science, philosophy, personal projects, and more.">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="">
+<meta property="og:url" content="https://ozaner.github.io/hw/Spring%202019/Num%20Analysis/classnotes1/">
+
+
+  <meta property="og:description" content="My notes on math, computer science, philosophy, personal projects, and more.">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/hw/Spring%202019/Num%20Analysis/classnotes1/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person">
+
+  
+    <div class="author__avatar">
+      
+
+      
+        <img src="/assets/images/bio.gif" alt="Ozaner Hansha" itemprop="image">
+      
+    </div>
+  
+
+  <div class="author__content">
+    
+      <!-- <h3 class="author__name" itemprop="name">Ozaner Hansha</h3> -->
+      <p></p>
+      \(\displaystyle{\LARGE{\text {Oz}}\mkern-1mu{\tiny\underbrace{\LARGE {\text {∀n∈ℝ}}}_{\small {\text {For all real n...}}}}}\)
+    
+    
+      <p class="author__bio" itemprop="description">
+        My notes on math, computer science, philosophy, personal projects, and more.
+      </p>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">Follow</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+        <li>
+          <a href="https://github.com/ozaner" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+      
+
+      
+        <li>
+          <a href="https://medium.com/@ozanerhansha" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-medium" aria-hidden="true"></i> Medium
+          </a>
+        </li>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="https://ozaner.github.io/hw/Spring%202019/Num%20Analysis/classnotes1/" itemprop="url">
+</a>
+          </h1>
+          
+
+
+
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+        <p>#Num Analysis</p>
+
+<h2 id="order-of-magnitude">Order of magnitude</h2>
+<p>We use $O(n^\alpha)$ to denote a variable that grows at rate $\alpha$. For example:</p>
+
+\[x_n=O(n^3)\implies \lim_{n\to\infty} \frac{x_n}{n^3}=c\not=0\]
+
+<p>Ex: Let $A$ be an $n\times n$ matrix and $\vec v$ an $n$-dim vector. Find the order of complexity of the following matrix multiplication:</p>
+
+\[A\cdot\vec v=
+\begin{bmatrix}
+    a_{11}&amp;\cdots &amp;a_{1n}\\
+    \vdots&amp;\ddots &amp;\vdots\\
+    a_{n1}&amp;\cdots &amp;a_{nn}\\
+\end{bmatrix}\begin{bmatrix}
+    a_{1}\\
+    \vdots\\
+    a_{n}\\
+\end{bmatrix}\]
+
+<p>Each row requires $n$ multiplications and $n-1$ additions. So the complexity of all $n$ rows means that the time complexity of $A\cdot\vec v$ is:</p>
+
+\[n\cdot(n+(n-1))=2n^2-n=O(n^2)\]
+
+<p>When the time complexity of an numerical algorithm is polynomial, we call its <strong>order of magnitude</strong> the degree of that polynomial. In  this case this algorithm has a second order of magnitude.</p>
+
+<h2 id="order-of-convergence">Order of Convergence</h2>
+<p>The <strong>order of convergence</strong> of a numerical algorithm is the degree of its error term (which will be a polynomial). Below is an example.</p>
+
+<h2 id="finite-difference-method">Finite Difference Method</h2>
+<p>Used to approximate the derivative of a function $f(x)$. Consider the definition of the derivative:</p>
+
+\[f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}\]
+
+<p>So it would seem that by simply choosing a small value of $h$, called the <em>step size</em>, we can approximate the derivative of $f$ at some point $x_0$. We can either add, or subtract for negative, $h$ to attain the <em>forward difference</em>:</p>
+
+\[f'(x_0)\approx\frac{f(x_0+h)-f(x_0)}{h}\]
+
+<p>or the average of adding and subtracting the two, <em>the central difference</em>:</p>
+
+\[f'(x_0)\approx\frac{f(x_0+h)-f(x_0-h)}{2h}\]
+
+<p>Which method is better? Assuming $f(x)$ is smooth, we can write the McLaurin series of both $f(x+h)$ and $f(x-h)$:</p>
+
+<p>\(f(x+h)=f(x)+f'(x)h+\frac{f''(x)}{2!}h^2+\cdots\)
+\(f(x-h)=f(x)-f'(x)h+\frac{f''(x)}{2!}h^2+\cdots\)</p>
+
+<p>Now we see that the first method equals:</p>
+
+\[\frac{f(x+h)-f(x)}{h}=\underbrace{f'(x)}_{\text{derivative}}+\underbrace{\frac{f''(x)}{2!}h+\frac{f'''(x)}{3!}h^2+\cdots}_{\text{error(h)}}\]
+
+<p>As we can see the complexity of the error is linear in $h$:</p>
+
+\[\text{error(h)}\in O(h)\]
+
+<p>We call this <em>first order convergence</em>. However, when we compute the error of the central difference:</p>
+
+\[\frac{f(x+h)-f(x-h)}{2h}=\underbrace{f'(x)}_{\text{derivative}}+\underbrace{\frac{f'''(x)}{3!}h^2+\frac{f^{(5)}(x)}{5!}h^4+\cdots}_{\text{error(h)}}\]
+
+<p>In this case, the complexity of the error is quadratic in $h$:</p>
+
+\[\text{error(h)}\in O(h^2)\]
+
+<p>We call this a <em>second order convergence</em>. We can conclude then that with the same step-size $h$, the central difference method gives a better approximation than that of the forward difference, despite both methods having the same runtime complexity.</p>
+
+<h2 id="floating-point-standard">Floating Point Standard</h2>
+<p>The floating point representation of a number $x\in\mathbb R$ has 3 parts:</p>
+<ul>
+  <li>The <strong>sign bit</strong> $\sigma=\operatorname{sign}(x)$. The bit’s value is given by $[x\lt 0]$.</li>
+  <li>
+    <table>
+      <tbody>
+        <tr>
+          <td>The <strong>mantissa</strong> ${(a_1a_2a_3a_4\cdots a_i)}_{2}$. This is the binary form of $</td>
+          <td>x</td>
+          <td>$ up to $i$ bits scaled such that it is between $0$ and $1$.</td>
+        </tr>
+      </tbody>
+    </table>
+  </li>
+  <li>The <strong>exponential</strong> $e=\log_2x$. This is how many binary places $x$ was scaled by to get the mantissa.</li>
+</ul>
+
+<p>This means the formula for a floating point number with $n$ bits of precision is:</p>
+
+\[\operatorname{fl}(x)=\sigma\cdot(.a_1a_2a_3\cdots a_n)_ 2\cdot 2^e\]
+
+<h4 id="error">Error</h4>
+<p>This approximation $\bar x$ introduces error in our representation of $x$. Recall that the absolute error is given by:</p>
+
+\[\text{absolute error}=x - \bar x\]
+
+<p>And the relative error is given by:</p>
+
+\[\text{relative error}=\frac{x - \bar x}{x}=\epsilon\]
+
+<p>Using this, we can bound the error introduced by the floating point standard:</p>
+
+\[\begin{align*}
+\epsilon=\frac{x-\operatorname{fl}(x)}{x}&amp;=\frac{\sigma\cdot(.000\cdots a_{n+1}a_{n+2}\cdots)_2\cdot 2^e}{\sigma\cdot(.a_1a_2a_3\cdots)_ 2\cdot 2^e}\\
+&amp;=\frac{(.000\cdots a_{n+1}a_{n+2}\cdots)_2 }{(.a_1a_2a_3\cdots)_ 2}
+\end{align*}\]
+
+<p><em>Note that the true binary representation of $x$ is an infinite bitstring.</em></p>
+
+<p>We can bound this error by considering $a_n$ to be equal to $1$ and setting the rest of the bits to $0$:</p>
+
+\[(.000\cdots a_{n+1}a_{n+2}\cdots)_2\le(.000\cdots 100\cdots)_ 2=2^{-n-1}\]
+
+<p>This gives us:</p>
+
+\[\epsilon=\frac{2^{-n-1}}{(.a_1a_2a_3\cdots)_ 2}\ge 2^{-n-1}\]
+
+<h4 id="double-prescision">Double Prescision</h4>
+<p>Scientific computing mostly uses the $64$-bit double precision float which allocates $n=52$ bits to the mantissa. Thus, the minimum error of this scheme, or its <strong>unit roundoff</strong>, is:
+\(\epsilon=\frac{x-\operatorname{fl}(x)}{x}\ge2^{-53}\approx 10^{-16}\)</p>
+
+<h2 id="root-finding-w-mvt">Root Finding w/ MVT</h2>
+<h3 id="mean-value-theorem">Mean Value Theorem</h3>
+<p>Recall that, given some continuous function $f:\mathbb R\to\mathbb R$, the mean value theorem says that $f$ must have a root in the interval $[a,b]$ if $f(a)&gt;0$ and $f(b)&lt;0$ or vice versa. In other words:</p>
+
+\[f(a)\cdot f(b)&lt;0\implies(\exists x_0\in[a,b])\ f(x_0)=0\]
+
+<h3 id="bisection-method">Bisection Method</h3>
+<p>The bisection method uses the MVT to approach the roots of a function. Given a function $f(x)$:</p>
+
+<ol>
+  <li>Find two points $a$ and $b$, such that $f(a)\cdot f(b)&lt;0$.</li>
+  <li>Let $c:=\frac{a+b}{2}$</li>
+  <li>if $\ \ \ \ \ \ \ f(c)\cdot f(a)&lt;0$, then set $b:=c$,<br />
+  else if $f(c)\cdot f(b)&lt;0$, then set $a:=c$,<br />
+  else if $f(c)\cdot f(b)=0$, then return $c$</li>
+  <li>
+    <table>
+      <tbody>
+        <tr>
+          <td>Repeat step 2 until: $</td>
+          <td>a-b</td>
+          <td>&lt;\text{tol}$.</td>
+        </tr>
+      </tbody>
+    </table>
+  </li>
+</ol>
+
+<p><em>Where $\text{tol}$ is some prescribed tolerance like $10^{-4}$ i.e. 4 decimal digits of accuracy.</em></p>
+
+<p>For example, computing $\sqrt a$, where $a&gt;0$, can be equivalently stated as finding the positive root of $f(x)=x^2-a$.</p>
+
+<h4 id="error-1">Error</h4>
+<p>Let $(a_n,b_n)$ be the $n$th interval, let $x_n=\frac{a_n+b_n}{2}$ be the $n$th guess, and let $p$ be the true solution of $f(x)=0$.</p>
+
+<p>The error at step $n$ is always at the most $\frac{1}{2}$ the intervals size. Working backwards to each iteration we find:</p>
+
+\[\begin{align*}
+|p-x_n|&amp;\le\frac{1}{2}|a_0-b_0|\\
+&amp;\le\frac{1}{4}|a_1-b_1|\\
+&amp;\vdots\\
+&amp;\le\frac{1}{2^{n+1}}|a_n-b_n|\\
+\end{align*}\]
+
+<p>For example, the number of iterations to get within a tolerance of $2^{-53}$ is determined by how far the initial bounds are form each other:</p>
+
+\[\underbrace{|p-x_n|}_{\text{error}}\le\underbrace{\frac{1}{2^{n+1}}|a_n-b_n|=2^{-53}}_{\text{tolerance}}\]
+
+<h3 id="newtons-method">Newton’s Method</h3>
+<p>Given a differentiable function $f:\mathbb R\to\mathbb R$ and an initial guess $x_0$, we can perform the following algorithm to approximate a root:</p>
+
+<ol>
+  <li>do $x_n:=x_{n-1}-\frac{f’(x_{n-1})}{f(x_{n-1})}$</li>
+  <li>
+    <table>
+      <tbody>
+        <tr>
+          <td>while $</td>
+          <td>x_{n}-x_{n-1}</td>
+          <td>&lt;\text{tol}$</td>
+        </tr>
+      </tbody>
+    </table>
+  </li>
+  <li>return $x_n$</li>
+</ol>
+
+<p><em>Of course, when actually implementing this we only need 2 variables not $n$.</em></p>
+
+<p>The algorithm uses a sequence of tangent lines that get arbitrarily closer to the true root. As such the tolerance in this case refers to how little change has happened between the current and last iterations.</p>
+
+<p>Note that under certain conditions, this method may not always converge for certain functions, intervals, etc.</p>
+
+<h4 id="error-2">Error</h4>
+<p>The error at a step $n$ is:</p>
+
+\[|p-x_n|\le c|p-x_n|^2\]
+
+<p>Where the constant $c$ depends on</p>
+
+\[\frac{f''(\theta_n)}{2f'(x_n)},\ \theta_n\in(p,x_n)\]
+
+<h4 id="order-of-convergence-1">Order of Convergence</h4>
+<p>When newton’s method works right, it has a quadratic convergence.</p>
+
+<h3 id="secant-method">Secant Method</h3>
+<p>Given two initial points $x_0$ and $x_1$, find their secant line, and then find its x-intercept $x_2$. Repeat process with previous two points up to desired accuracy. The algorithm:</p>
+
+<ol>
+  <li>do $x_n:=x_{n-1}-\frac{x_{n-1}-x_{n-2}}{f(x_{n-1})-f(x_{n-2})}f(x_{n-1})$</li>
+  <li>
+    <table>
+      <tbody>
+        <tr>
+          <td>while $</td>
+          <td>x_{n}-x_{n-1}</td>
+          <td>&lt;\text{tol}$</td>
+        </tr>
+      </tbody>
+    </table>
+  </li>
+  <li>return $x_n$</li>
+</ol>
+
+<h4 id="error-3">Error</h4>
+<p>The error at step $n$ can be shown to be bounded by:</p>
+
+\[p-x_n\le c|p-x_{n-1}|^r,\ \ \ r=\frac{\sqrt 5+1}{2}\approx 1.62\]
+
+<p>Where the constant $c$ depends on:</p>
+
+\[\left|\frac{f''(\theta_n)}{2f'(x_n)}\right|,\ \theta_n\in(p,x_{n-1})\]
+
+<h4 id="order-of-convergence-2">Order of Convergence</h4>
+<p>Recall that the error converges in order $r$ means:</p>
+
+\[|x_{n-1}-p|\le c|x_n-p|^r\]
+
+<h2 id="fixed-point-iteration">Fixed Point Iteration</h2>
+<p>Recall that a fixed point of a function $f$ is one which satisfies:</p>
+
+\[f(x)=x\]
+
+<p>Consider $x_{n+1}=f(x_n)$. Note that finding a fixed point of $f(x)$ is equivalent to finding a root of $f(x)-x$. Newton’s method can be viewed as a fixed point iteration.</p>
+
+<h4 id="fixed-point-theorem">Fixed Point Theorem</h4>
+<p>For sequence $x_{n+1}=f(x_n)$ for which $f:I=\to\mathbb R$ satisfies the following:</p>
+<ul>
+  <li>$f(x)$ is continuous on $I=[a,b]$</li>
+  <li>$(\forall x\in I)\ a\le f(x)\le b$</li>
+  <li>
+    <table>
+      <tbody>
+        <tr>
+          <td>$(\forall x\in I)\</td>
+          <td>f’(x)</td>
+          <td>&lt;1$</td>
+        </tr>
+      </tbody>
+    </table>
+  </li>
+</ul>
+
+<p>Then $G(x)$ has a unique fixed point $s$. Moreover, the sequence will approach it:</p>
+
+\[\lim_{n\to\infty}x_n=\lim_{n\to\infty}f(x_n)=s\]
+
+<h4 id="example">Example</h4>
+<p>Root of $x^2+x+6=0\to x=\frac{6}{x^2}\to x_{n+1}=\frac{6}{x_n^2}$. If this recurrence relation satisfies the fixed point theorem then it will converge. If not then it won’t.</p>
+
+<h4 id="order-of-convergence-3">Order of Convergence</h4>
+<p>If $x_n\to s$ and:</p>
+<ul>
+  <li>$f(s)=s$</li>
+  <li>$f’(s)=f’‘(s)=\cdots=f^{(p-1)}(s)=0$</li>
+  <li>$f^{(p)}(s)\not= 0$</li>
+</ul>
+
+<p>then the Taylor series tells us:</p>
+
+\[|x_{n+1}-s|=\frac{f^{(p)}(s)}{p!}(x_n-s)^p+O(|x_n-s|^{p+1})\]
+
+<p>or in other words:</p>
+
+\[|x_{n+1}-s|\le \alpha|x_n-s|^p\]
+
+<p>And so the function has an order $p$ convergence. That is, the order of convergence is the first $p$ such that $f^{(p)}(s)\not=0$.</p>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+
+  
+
+
+        
+
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>

@@ -1,0 +1,703 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Superfactorial and Hyperfactorial - Ozaner’s Notes</title>
+<meta name="description" content="A brief introduction to two interesting variations of the factorial function: the superfactorial and hyperfactorial.">
+
+
+  <meta name="author" content="Ozaner Hansha">
+  
+  <meta property="article:author" content="Ozaner Hansha">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ozaner&#39;s Notes">
+<meta property="og:title" content="Superfactorial and Hyperfactorial">
+<meta property="og:url" content="https://ozaner.github.io/superfactorial-and-hyperfactorial/">
+
+
+  <meta property="og:description" content="A brief introduction to two interesting variations of the factorial function: the superfactorial and hyperfactorial.">
+
+
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2018-04-18T00:00:00+00:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://ozaner.github.io/superfactorial-and-hyperfactorial/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Ozaner's Notes Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Ozaner&#39;s Notes
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/portfolio/"
+                
+                
+              >Projects</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/coursework/"
+                
+                
+              >Coursework</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/tags/"
+                
+                
+              >All Posts</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person">
+
+  
+    <div class="author__avatar">
+      
+
+      
+        <img src="/assets/images/bio.gif" alt="Ozaner Hansha" itemprop="image">
+      
+    </div>
+  
+
+  <div class="author__content">
+    
+      <!-- <h3 class="author__name" itemprop="name">Ozaner Hansha</h3> -->
+      <p></p>
+      \(\displaystyle{\LARGE{\text {Oz}}\mkern-1mu{\tiny\underbrace{\LARGE {\text {∀n∈ℝ}}}_{\small {\text {For all real n...}}}}}\)
+    
+    
+      <p class="author__bio" itemprop="description">
+        My notes on math, computer science, philosophy, personal projects, and more.
+      </p>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">Follow</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+        <li>
+          <a href="https://github.com/ozaner" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+      
+
+      
+        <li>
+          <a href="https://medium.com/@ozanerhansha" itemprop="sameAs" rel="nofollow noopener noreferrer">
+            <i class="fab fa-fw fa-medium" aria-hidden="true"></i> Medium
+          </a>
+        </li>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Superfactorial and Hyperfactorial">
+    <meta itemprop="description" content="A brief introduction to two interesting variations of the factorial function: the superfactorial and hyperfactorial.">
+    <meta itemprop="datePublished" content="2018-04-18T00:00:00+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="https://ozaner.github.io/superfactorial-and-hyperfactorial/" itemprop="url">Superfactorial and Hyperfactorial
+</a>
+          </h1>
+          
+
+
+
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc" aria-label="Table of contents">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Overview</h4></header>
+              <ul class="toc__menu"><li><a href="#variants-of-factorial">Variants of Factorial</a><ul><li><a href="#factorial">Factorial</a></li><li><a href="#superfactorial">Superfactorial</a></li><li><a href="#hyperfactorial">Hyperfactorial</a></li></ul></li><li><a href="#calculator">Calculator</a></li><li><a href="#domains--generalizations">Domains &amp; Generalizations</a></li><li><a href="#factorial-identity">Factorial Identity</a></li></ul>
+            </nav>
+          </aside>
+        
+        <h2 id="variants-of-factorial">Variants of Factorial</h2>
+<h3 id="factorial">Factorial</h3>
+<p>Recall that the factorial function $n!$ is the product of the first $n$ <a href="/natural-numbers">natural numbers</a>:</p>
+
+\[n!=\prod_{k=1}^{n}k=1\times2\times3\times\cdots\times n\]
+
+<p>While there is much to discuss about the factorial function, this post concerns itself with two particular variations of the factorial. Namely the superfactorial and the hyperfactorial.</p>
+
+<h3 id="superfactorial">Superfactorial</h3>
+<p>We denote the superfactorial of $n$ as $n{$}$. It is defined<sup id="fnref:f1" role="doc-noteref"><a href="#fn:f1" class="footnote" rel="footnote">1</a></sup> as the product of the first $n$ factorials:</p>
+
+\[n$=\prod_{k=1}^{n}k!=1!\times2!\times3!\times\cdots\times n!\]
+
+<h3 id="hyperfactorial">Hyperfactorial</h3>
+<p>The hyperfactorial of $n$ is denoted $H(n)$ and is defined as:</p>
+
+\[H(n)=\prod_{k=1}^{n}k^k=1^1\times2^2\times3^3\times\cdots\times n^n\]
+
+<h2 id="calculator">Calculator</h2>
+<p>Below is a calculator for computing these factorials. Note that it accepts non-integer arguments as well, in which case it uses the generalizations discussed in the next section.</p>
+
+<script type="text/javascript" id="WolframAlphaScriptb7ab1f3f563599d85d9d08eade4d504c" src="//www.wolframalpha.com/widget/widget.jsp?id=b7ab1f3f563599d85d9d08eade4d504c"></script>
+
+<h2 id="domains--generalizations">Domains &amp; Generalizations</h2>
+<p>The domain of these three functions is the natural numbers, which includes $0$. As such, it’s important to note that $0!,0{$}$, and $H(0)$ all equal $1$ by their above definitions because they are <a href="https://en.wikipedia.org/wiki/Empty_product">empty products</a>, i.e. a product of 0 factors.</p>
+
+<p>On another note, you might recall that the factorial function can be generalized to the complex plane via <a href="https://en.wikipedia.org/wiki/Analytic_continuation">analytic continuation</a>, resulting in the <a href="https://en.wikipedia.org/wiki/Gamma_function">gamma function</a> $\Gamma(z)$.</p>
+
+<p>Like the factorial, the superfactorial and hyperfactorial can also be generalized to the complex numbers, resulting in the <a href="https://en.wikipedia.org/wiki/Barnes_G-function">Barnes G-function</a> $G(z)$, and <a href="https://en.wikipedia.org/wiki/K-function">K-function</a> $K(z)$ respectively.</p>
+
+<p>We can summarize this information with the following table:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Notation</th>
+      <th>Name</th>
+      <th>Definition</th>
+      <th>OEIS Entry</th>
+      <th>Analytic Continuation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>$n!$</td>
+      <td>Factorial</td>
+      <td>$\prod_{k=1}^{n}k$</td>
+      <td><a href="https://oeis.org/A000142">A000142</a></td>
+      <td>$\Gamma(n+1)$ gamma function</td>
+    </tr>
+    <tr>
+      <td>$n{$}$</td>
+      <td>Superfactorial</td>
+      <td>$\prod_{k=1}^{n}k!$</td>
+      <td><a href="https://oeis.org/A000178">A000178</a></td>
+      <td>$G(n+2)$ Barnes G-function</td>
+    </tr>
+    <tr>
+      <td>$H(n)$</td>
+      <td>Hyperfactorial</td>
+      <td>$\prod_{k=1}^{n}k^k$</td>
+      <td><a href="https://oeis.org/A002109">A002109</a></td>
+      <td>$K(n+1)$ K-function</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="factorial-identity">Factorial Identity</h2>
+<p>We can relate all three of the discussed factorial variants with the following identity:</p>
+
+\[n{$}\cdot H(n)=n!^{n+1}\]
+
+<details class="bordered">
+<summary><strong>Proof</strong></summary>
+
+We can prove the above statement, which we'll call $P(n)$, by induction:
+
+$$P(n)\equiv n{$}\cdot H(n)=n!^{n+1}$$
+
+First we multiply both sides of the equation by $(n+1)!(n+1)^{n+1}$:
+
+$$\begin{align}n{$}\cdot H(n)&amp;=n!^{n+1}\\
+(n+1)!(n+1)^{n+1}&amp; \ \ \ \ \ (n+1)!(n+1)^{n+1}
+\end{align}$$
+
+Now let's simplify the left hand side first. Notice that $n{\$}\cdot(n+1)!=(n+1){\$}$ and that $H(n)\cdot(n+1)^{n+1}=H(n+1)$. From this the left hand side simply becomes:
+
+$$(n+1){$}\cdot H(n+1)$$
+
+Now let's deal with right hand side. Notice that the expression can be rewritten as:
+
+$$\begin{align}
+n!^{n+1} \color{green}{(n+1)!}(n+1)^{n+1}&amp;=n!^{n+1}\color{green}{n!(n+1)}(n+1)^{n+1}\\
+&amp;=n!^{n+2}(n+1)^{n+2}\\
+&amp;=(n+1)!^{n+2}\\
+\end{align}$$
+
+Putting the right and left hand sides back together we can see that we just proved $P(n+1)$:
+
+$$P(n+1)\equiv(n+1){$}\cdot H(n+1)=(n+1)!^{n+2}$$
+
+However $P(n+1)$ was proved under the assumption that $P(n)$ was true. Thus:
+
+$$P(n)\implies P(n+1)$$
+
+But, notice that $P(0)$ is true:
+
+$$\begin{align}
+P(0)&amp;\equiv 0{$}\cdot H(0)=(0!)^{0+1}&amp;\\
+&amp;\equiv1\cdot1=1&amp;\text{(empty product is $1$)}\\
+&amp;\equiv T&amp;
+\end{align}$$
+
+We thus have by induction:
+
+$$\begin{align}
+&amp;P(n)\implies P(n+1)\\
+&amp;P(0)\\
+\therefore\ &amp;\hline{\forall n\in \mathbb{N},\ P(n)}\\
+\end{align}$$
+</details>
+<p></p>
+
+<p>This identity also holds more generally for the analytic continuations of these functions, although we’ll refrain from trying to prove this here:</p>
+
+\[G(n+1)K(n)=\Gamma(n)^{n}\]
+
+<!-- footer -->
+
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:f1" role="doc-endnote">
+      <p>While this is the most common usage of the term <em>superfactorial</em>, this definition, created by Neil J.A. Sloane and Simon Plouffe (co-authors of the OEIS), isn’t the only one. Another definition exists: $n{$}=n!\uparrow\uparrow n!$ where the double arrows denote <a href="https://en.wikipedia.org/wiki/Tetration">tetration</a>. <a href="#fnref:f1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+    
+
+
+
+  
+
+  <p class="page__taxonomy">
+    <strong><i class="fas fa-fw fa-tags" aria-hidden="true"></i> Tags: </strong>
+    <span itemprop="keywords">
+    
+      <a href="/tags/#analysis" class="page__taxonomy-item p-category" rel="tag">analysis</a><span class="sep">, </span>
+    
+      <a href="/tags/#math" class="page__taxonomy-item p-category" rel="tag">math</a>
+    
+    </span>
+  </p>
+
+
+  
+
+  
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2018-04-18T00:00:00+00:00">April 18, 2018</time></p>
+
+
+      </footer>
+
+      
+
+      
+    </div>
+
+    
+  </article>
+
+  
+  
+    
+
+<div class="page__related">
+  
+  <h2 class="page__related-title">You May Also Enjoy</h2>
+  <div class="grid__wrapper">
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/binomial-coefficient/" rel="permalink">Combinations &amp; Binomial Coefficients
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Notes on combinations, binomial coefficients, and their variants.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/inclusion-exclusion-principle/" rel="permalink">The Inclusion-Exclusion Principle
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Generalizing a key theorem of set theory and probability theory to measure theory.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/permutations/" rel="permalink">Permutations
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Notes on the definition, notation, and variants of the permutation.
+</p>
+  </article>
+</div>
+
+    
+      
+      
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/autonomous-equations/" rel="permalink">Autonomous Differential Equations
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">An overview of the class of differential equations that are invariant over time.
+</p>
+  </article>
+</div>
+
+    
+  </div>
+</div>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ozaner.github.io">Ozaner&#39;s Notes</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="https://ozaner.github.io/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+  <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-111962015-1']);
+  
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+
+
+
+
+
+
+
+
+<!-- 
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$', '$$']],
+      processEscapes: true
+    }
+  });
+</script>
+<script type="text/javascript" async
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+ -->
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script
+  type="text/javascript"
+  charset="utf-8"
+  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+<script src="https://use.fontawesome.com/releases/v5.0.6/js/all.js"></script>
+
+
+
+  </body>
+</html>
